@@ -269,11 +269,11 @@ export default {
   // The original item detail pages and rare-mob pages are public again.
   // Keep unknown item slugs as real 404 responses instead of soft-404s.
   const isItemDetail=url.pathname.startsWith('/minecraft/strategy/items/detail/');
-  const isRareMobDetail=/^\\/minecraft\\/strategy\\/rare-mobs\\/[^/]+(?:\\.html)?$/.test(url.pathname)
-    && !/^\\/minecraft\\/strategy\\/rare-mobs\\/index(?:\\.html)?$/.test(url.pathname);
+  const isRareMobDetail=/^\/minecraft\/strategy\/rare-mobs\/[^/]+(?:\.html)?$/.test(url.pathname)
+    && !/^\/minecraft\/strategy\/rare-mobs\/index(?:\.html)?$/.test(url.pathname);
   if(isItemDetail && (request.method==='GET'||request.method==='HEAD')) {
     const raw=url.pathname.slice('/minecraft/strategy/items/detail/'.length);
-    const slug=(raw==='new'||raw==='new.html') ? url.searchParams.get('item') : raw.replace(/\\.html$/,'');
+    const slug=(raw==='new'||raw==='new.html') ? url.searchParams.get('item') : raw.replace(/\.html$/,'');
     if(!slug||!VALID_ITEM_SLUGS.has(slug))
       return new Response('指定されたアイテムは見つかりませんでした。',{
         status:404,headers:{'content-type':'text/plain; charset=utf-8','x-robots-tag':'noindex'}
