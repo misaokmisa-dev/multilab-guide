@@ -21,7 +21,10 @@ const missing=[],wrong=[],noCanonical=[],noindex=[],bad=new Map(),seen=new Set()
 for(const url of urls){
  if(seen.has(url))missing.push({url,issue:'duplicate'});seen.add(url);
  const loc=source(url);if(!loc?.file){missing.push({url,issue:'missing HTML'});continue;}
- const html=read(loc.file),c=canonical(html);
+ const html=read(loc.file),declared=canonical(html);
+ // The Worker normalizes old .html canonicals on public item and rare-mob pages.
+ const c=declared&&/^(?:minecraft\/strategy\/items\/detail\/|minecraft\/strategy\/rare-mobs\/)/.test(loc.file)
+   ? declared.replace(/\.html$/,'') : declared;
  if(!c)noCanonical.push(loc.file);else if(c!==url)wrong.push({page:loc.file,declared:c,sitemap:url});
  if(/<meta\b[^>]*name\s*=\s*["']robots["'][^>]*content\s*=\s*["'][^"']*noindex/i.test(html))noindex.push(loc.file);
  for(const link of html.matchAll(/<a\b[^>]*>/gi)){
