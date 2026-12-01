@@ -5,7 +5,7 @@
  */
 (function(){
   "use strict";
-  var PAUSED = true;
+  var PAUSED = false;
   if(PAUSED)return;
   var script=document.currentScript;
   var id=script&&script.getAttribute("data-admax-id");

@@ -1,10 +1,4 @@
-/* AdSense review: prevent banners / overlays from obstructing original guides.
-   Editorial articles, tools and labeled affiliate links remain visible. */
-.as-slot,.as-rail,.as-fixed-bottom,.as-mosaic,.as-interstitial,
-.as-rail-right,.as-rail-left,.as-ad-content,.mlg-ad-rail,.mlg-auto-ninja,
-.mlg-ad-placeholder,.mlg-ad-slot{display:none!important}
-html,body{scroll-padding-bottom:0!important}
-body{padding-bottom:0!important}
+/* Keep original guide styling without hiding advertising placements. */
 /* Original instructional blocks added during the quality review. */
 .mlg-review-guide{max-width:1140px;margin:32px auto 45px;padding:clamp(22px,4vw,38px);border:1px solid #d6e3db;border-radius:18px;background:linear-gradient(135deg,#fff,#f2f8f3);color:#20352a;line-height:1.95;box-shadow:0 8px 22px #173d2810}
 .mlg-review-guide h2{font-size:clamp(21px,2.8vw,27px);margin:0 0 14px;font-weight:850;color:#163e29}
