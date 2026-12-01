@@ -392,3 +392,15 @@
   background:#f8fafc;
   border-color:#e1e8f1;
 }
+
+/* Shopping UX: readable specifications and touch-sized ranking links. */
+.ranking-page .rank-tab{min-height:44px}
+.ranking-page .amazon-cta{min-height:44px}
+@media(max-width:680px){
+ .ranking-page .rank-tab{min-height:44px;font-size:12px;padding:9px 12px}
+ .ranking-page .dv-top nav a{min-height:44px;font-size:12px;padding:8px 11px}
+ .ranking-page .rank-details h3,.ranking-page .rank-details.rank-price-priority h3{font-size:14px;line-height:1.45}
+ .ranking-page .rank-spec{font-size:12px;line-height:1.6}
+ .ranking-page .rank-details.rank-price-priority .rank-price-source,.ranking-page .rank-details.rank-price-priority .rank-price-small{font-size:11px}
+ .ranking-page .rank-list{gap:10px}
+}

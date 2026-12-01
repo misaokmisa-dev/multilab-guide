@@ -248,3 +248,9 @@
 .as-slot,.as-rail,.as-rail-right,.as-fixed-bottom,.as-mosaic,
 .as-interstitial,.mlg-ad-rail,.mlg-auto-ninja,.as-ad-content{display:none!important}
 body{padding-bottom:0!important}
+
+/* Ads remain enabled; allow close controls to be hit reliably. */
+.as-close{display:grid;place-items:center;min-width:44px;min-height:44px;font-size:21px;line-height:1}
+.as-fixed-bottom-close{display:grid;place-items:center;width:44px;height:44px;top:-44px;border-radius:9px 9px 0 0;font:22px/1 system-ui,sans-serif}
+.as-close:focus-visible,.as-fixed-bottom-close:focus-visible{outline:3px solid #ffcb62;outline-offset:2px}
+@media(max-width:760px){.as-fixed-bottom-close{top:-44px}}

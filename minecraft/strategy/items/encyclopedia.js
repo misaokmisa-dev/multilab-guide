@@ -174,6 +174,7 @@ function initListings(){
  renderCategories(document.querySelector("#ency-categories"),category);
  if(!result||!input)return;
  const q=new URLSearchParams(location.search).get("q")||"";input.value=q;
+ if(count){count.setAttribute("role","status");count.setAttribute("aria-live","polite");count.setAttribute("aria-atomic","true");input.setAttribute("aria-describedby","ency-count");}
  let found=[],limit=60;
  function draw(){
   let query=input.value.trim(),base=category&&!query?items.filter(i=>i.cat===category):items;
@@ -188,6 +189,9 @@ function initListings(){
   if(!found.length){const p=document.createElement("p");p.className="ency-empty";p.textContent="該当するアイテムは見つかりませんでした。名前の一部・別名・用途など、別の言葉でも検索してみてください。";result.append(p);}
   found.slice(0,limit).forEach(x=>result.append(itemAnchor(x.i)));
   if(more){more.hidden=found.length<=limit;more.textContent="もっと表示（残り"+(found.length-limit).toLocaleString("ja-JP")+"件）";}
+  const url=new URL(location.href);
+  if(query)url.searchParams.set("q",query);else url.searchParams.delete("q");
+  if(url.href!==location.href)history.replaceState(history.state,"",url.pathname+url.search+url.hash);
  }
  let timer;
  input.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>{limit=60;draw();},90);});

@@ -17,6 +17,15 @@ on:
       - '.assetsignore'
       - 'minecraft/strategy/items/view.html'
       - 'minecraft/strategy/items/encyclopedia.js'
+      - 'home-hero-slider.js'
+      - 'home-hero-slider.css'
+      - 'editorial-home.css'
+      - 'minecraft/strategy/items/encyclopedia.css'
+      - 'roblox/roblox.css'
+      - 'devices/ranking-theme.css'
+      - 'devices/device-choice.css'
+      - 'ad-system.css'
+      - 'tests/daily-ux-smoke.test.cjs'
       - 'tests/adsense-item-consolidation.test.cjs'
       - 'wrangler.jsonc'
       - 'devices/*.html'
@@ -36,3 +45,4 @@ jobs:
       - name: Verify item page routes and enabled advertising
         run: |
           node tests/adsense-item-consolidation.test.cjs
+          node tests/daily-ux-smoke.test.cjs

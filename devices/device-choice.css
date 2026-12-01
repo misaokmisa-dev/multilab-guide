@@ -73,3 +73,9 @@
 .dv-body.ranking-page .rank-choice-checklist.rank-choice-checklist-below h3{margin:0 0 12px}
 .dv-body.ranking-page .rank-ad-note{margin:10px 0 22px}
 @media(max-width:600px){.dv-body.ranking-page .rank-choice-checklist.rank-choice-checklist-below{padding:16px 13px;margin:17px 0 12px}}
+
+/* Buyer decision links and labels must remain readable. */
+.dv-body .mlg-purpose-button strong{font-size:14px;line-height:1.45}
+.dv-body .mlg-purpose-button small{font-size:12px;line-height:1.55}
+.dv-body .mlg-rank-shortcuts a{min-height:44px;font-size:13px}
+@media(max-width:600px){.dv-body .mlg-rank-shortcuts a{min-height:44px;font-size:12px;padding:9px}}

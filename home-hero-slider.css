@@ -99,7 +99,7 @@
 .mlg-home-rotator.is-paused .mlg-home-slide-step.is-active .mlg-home-step-fill{animation-play-state:paused}
 @keyframes mlg-fill-line{from{width:0}to{width:100%}}
 .mlg-home-slide-cta:focus-visible,.mlg-home-slide-arrow:focus-visible,.mlg-home-slide-step:focus-visible{outline:2px solid #ffca5e;outline-offset:3px}
-@media(min-width:901px){#categories .portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:901px){#categories .portal-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(min-width:691px) and (max-width:900px){#categories .portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:690px){#categories .portal-grid{grid-template-columns:1fr!important}}
 @media(max-width:760px){
@@ -297,3 +297,18 @@
 @media(prefers-reduced-motion:reduce){
  .mlg-home-autoplay-pulse{animation:none!important}
 }
+
+/* Real touch targets and explicit autoplay control. */
+.mlg-home-slide-arrow{width:44px;height:44px}
+.mlg-home-slide-step{width:44px!important;height:44px!important;padding:16px 5px}
+.mlg-home-pause{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #ffffff65;border-radius:9px;background:#233a4f;color:#fff;font:800 17px/1 system-ui,sans-serif;cursor:pointer}
+.mlg-home-pause[aria-pressed="true"]{background:#165a41;border-color:#89dc9b}
+.mlg-home-pause[hidden]{display:none!important}
+.mlg-home-pause:hover{background:#30634e}
+.mlg-home-pause:focus-visible{outline:3px solid #ffca5e;outline-offset:2px}
+@media(max-width:760px){
+ .mlg-home-slide-step{width:44px!important;height:44px!important;padding:16px 5px!important}
+ .mlg-home-slide-cta{min-height:44px!important;padding:10px 15px!important;font-size:12px!important}
+ .mlg-home-slide-status{gap:6px!important;padding:3px 6px!important;right:8px!important;bottom:6px!important}
+}
+@media(max-width:600px){.mlg-home-slide-counter,.mlg-home-autoplay-indicator{display:none!important}}

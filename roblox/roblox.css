@@ -156,3 +156,15 @@
 .rb-body .rb-popular-after20 .as-inline-single {margin:15px auto;flex:0 0 300px}
 .rb-body .rb-popular-mid-ads{margin:25px 0 30px}
 .rb-body [hidden]{display:none!important}
+
+/* Touch-safe filters, readable categories, and scrollable mobile tabs. */
+.rb-body .rb-search-label input,.rb-body .rb-select-label select{min-height:48px;font-size:16px}
+.rb-body .rb-reset{min-height:44px;font-size:13px}
+.rb-body .rb-suggestion{display:inline-flex;align-items:center;min-height:44px;padding:9px 2px}
+@media(max-width:560px){
+ .rb-body .rb-tabs{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding-bottom:8px;scrollbar-width:thin}
+ .rb-body .rb-tab{flex:0 0 125px;min-height:48px;padding:9px 12px;scroll-snap-align:start}
+ .rb-body .rb-tab span{font-size:13px}
+ .rb-body .rb-tab small{font-size:10px}
+ .rb-body .rb-game .rb-desc{font-size:12px;line-height:1.55}
+}

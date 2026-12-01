@@ -9,20 +9,22 @@
  const prev=root.querySelector("#mlg-home-prev"),next=root.querySelector("#mlg-home-next");
  const count=root.querySelector("#mlg-home-slide-current");
  const statusLabel=root.querySelector(".mlg-home-autoplay-text");
+ const pauseButton=root.querySelector("#mlg-home-pause");
  if(slides.length<2||steps.length!==slides.length||!viewport)return;
  const duration=2600;
  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches??false;
  root.style.setProperty("--mlg-cycle",duration+"ms");
- let index=0,clock=null,hover=false,focused=false,gesture=null,settling=false,cleanup=null,suppressClickUntil=0;
+ let index=0,userPaused=false,clock=null,hover=false,focused=false,gesture=null,settling=false,cleanup=null,suppressClickUntil=0;
  const total=slides.length;
  const norm=n=>(n%total+total)%total;
  function clearTimer(){if(clock!==null){clearInterval(clock);clock=null}}
- function isPaused(){return hover||focused||gesture!==null||settling||document.hidden||reduced}
+ function isPaused(){return userPaused||hover||focused||gesture!==null||settling||document.hidden||reduced}
  function updateProgress(){
   const paused=isPaused();
   root.classList.toggle("is-playing",!paused);
   root.classList.toggle("is-paused",paused);
-  if(statusLabel)statusLabel.textContent=reduced?"手動切替":paused?"一時停止":"自動切替";
+  if(statusLabel)statusLabel.textContent=reduced?"手動切替":userPaused?"停止中":paused?"一時停止":"自動切替";
+  if(pauseButton){pauseButton.hidden=reduced;pauseButton.textContent=userPaused?"▶":"Ⅱ";pauseButton.setAttribute("aria-pressed",String(userPaused));pauseButton.setAttribute("aria-label",userPaused?"自動切替を再開":"自動切替を停止");}
  }
  function restart(){
   clearTimer();
@@ -64,6 +66,7 @@
  prev?.addEventListener("click",()=>manual(index-1));
  next?.addEventListener("click",()=>manual(index+1));
  steps.forEach((b,i)=>b.addEventListener("click",()=>manual(i)));
+ pauseButton?.addEventListener("click",()=>{userPaused=!userPaused;focused=false;restart()});
  function discardSwipe(){
   slides.forEach(slide=>{slide.classList.remove("is-swipe-target","is-swipe-out");slide.style.opacity=""});
  }
@@ -128,7 +131,7 @@
  },true);
  // Do not freeze autoplay merely because the cursor rests on the hero.
  // Pause only when a visitor hovers an actual interactive control.
- root.querySelectorAll(".mlg-home-slide-cta,.mlg-home-slide-arrow,.mlg-home-slide-step").forEach(control=>{
+ root.querySelectorAll(".mlg-home-slide-cta,.mlg-home-slide-arrow,.mlg-home-slide-step,.mlg-home-pause").forEach(control=>{
   control.addEventListener("mouseenter",()=>{hover=true;clearTimer();updateProgress()});
   control.addEventListener("mouseleave",()=>{hover=false;restart()});
  });

@@ -191,3 +191,15 @@ body.mc-ambient a.ency-button:hover,body.mc-ambient a.ency-button:focus-visible{
 
 /* Explicitly label unavailable genuine inventory icons, rather than showing a wrong item. */
 body.mc-ambient .ency-icon .ency-icon-alt{font-size:10px;line-height:1.25;text-align:center;padding:3px;color:#607967;}
+
+/* Readable item listings and complete touch targets on narrow phones. */
+body.mc-ambient .ency-item-link small{color:#395c44!important}
+body.mc-ambient button.ency-button{min-height:44px}
+@media(max-width:560px){
+ body.mc-ambient .ency-grid{gap:9px}
+ body.mc-ambient a.ency-item-link{min-height:94px;padding:12px 8px}
+ body.mc-ambient .ency-item-link strong{font-size:14px;line-height:1.45}
+ body.mc-ambient .ency-item-link small{font-size:11px;line-height:1.5}
+ body.mc-ambient .ency-category-copy b{font-size:13px}
+ body.mc-ambient .ency-category-copy small{font-size:11px}
+}
