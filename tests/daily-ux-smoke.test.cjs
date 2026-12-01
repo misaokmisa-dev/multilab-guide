@@ -31,3 +31,11 @@ test("ad close affordances do not disable advertising",()=>{
  assert.match(css,/\.as-fixed-bottom-close\{display:grid;place-items:center;width:44px;height:44px/);
  assert.doesNotMatch(css,/\.as-fixed-bottom\s*\{display:none!important\}/);
 });
+
+test("site map can filter 80+ links by Japanese keywords",()=>{
+ const html=read("sitemap.html"),js=read("sitemap-search.js");
+ assert.match(html,/id="mlg-sitemap-query"/);
+ assert.match(html,/ゲーミングノートPC 売れ筋ランキング TOP10/);
+ assert.match(js,/li\.hidden=!match/);
+ assert.match(js,/clear\.addEventListener\("click"/);
+});

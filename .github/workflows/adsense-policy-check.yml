@@ -26,6 +26,8 @@ on:
       - 'devices/device-choice.css'
       - 'ad-system.css'
       - 'tests/daily-ux-smoke.test.cjs'
+      - 'sitemap-search.js'
+      - 'sitemap-search.css'
       - 'tests/adsense-item-consolidation.test.cjs'
       - 'wrangler.jsonc'
       - 'devices/*.html'

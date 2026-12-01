@@ -1,0 +1,12 @@
+/* Human-first full article index: scoped search without hiding links from non-JS visitors. */
+.mlg-sitemap-search{margin:21px 0 25px;padding:20px 22px;border-radius:15px;border:2px solid #b9cee8;background:#eff6ff;color:#142e4c;box-shadow:0 5px 17px #0c346318}
+.mlg-sitemap-search>label{display:block;font-size:17px;font-weight:900;line-height:1.45;margin-bottom:11px}
+.mlg-sitemap-search-row{display:flex;gap:9px}
+.mlg-sitemap-search-row input{flex:1;min-width:0;min-height:48px;box-sizing:border-box;padding:10px 14px;background:#fff;border:2px solid #87a7cc;border-radius:9px;color:#122d46;font:600 16px/1.4 system-ui,"Noto Sans JP",sans-serif}
+.mlg-sitemap-search-row input:focus-visible{outline:3px solid #ffbb45;outline-offset:2px}
+.mlg-sitemap-search-row button{min-height:48px;padding:9px 20px;background:#174e89;color:#fff;border:0;border-radius:9px;font-weight:850;cursor:pointer}
+.mlg-sitemap-search-row button:hover,.mlg-sitemap-search-row button:focus-visible{background:#073768;outline:3px solid #ffbb45;outline-offset:2px}
+.mlg-sitemap-search-row button:disabled{background:#71859c;cursor:default}
+.mlg-sitemap-search p{color:#2b496c;font-size:13px;line-height:1.6;margin:10px 0 0}
+main .sitemap-group[hidden],main .sitemap-group li[hidden]{display:none!important}
+@media(max-width:540px){.mlg-sitemap-search{padding:16px 13px}.mlg-sitemap-search-row{flex-direction:column}.mlg-sitemap-search-row button{width:100%}}
