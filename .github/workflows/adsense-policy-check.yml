@@ -1,4 +1,4 @@
-name: AdSense review policy guard
+name: Published item routes and AdMax smoke checks
 
 on:
   push:
@@ -33,7 +33,6 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - name: Verify AdSense-related site safeguards
+      - name: Verify item page routes and enabled advertising
         run: |
-          python3 scripts/adsense_policy_check.py
           node tests/adsense-item-consolidation.test.cjs

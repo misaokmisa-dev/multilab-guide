@@ -266,47 +266,29 @@ export default {
     && (request.method==='GET' || request.method==='HEAD'))
     return Response.redirect(new URL('/minecraft/strategy/items/',url),301);
 
-  // AdSense content-quality review: auto-generated item-detail pages have
-  // short generic descriptions. Preserve the encyclopedia's usability but
-  // temporarily stop monetization and indexing on those detail pages.
-  const isAutoItemDetail=url.pathname.startsWith('/minecraft/strategy/items/detail/');
-  // The rare-mob index is a substantial comparison guide. Some individual
-  // mob pages are currently short, so keep them usable without indexing or ads.
-  const isBriefRareMobDetail=/^\/minecraft\/strategy\/rare-mobs\/[^/]+(?:\.html)?$/.test(url.pathname)
-    && !/^\/minecraft\/strategy\/rare-mobs\/index(?:\.html)?$/.test(url.pathname);
-  // Old item bookmarks redirect to a single functional data browser with an
-  // item-specific selection. No duplicate item HTMLs are published as assets.
-  if(isAutoItemDetail && (request.method==='GET'||request.method==='HEAD')) {
+  // The original item detail pages and rare-mob pages are public again.
+  // Keep unknown item slugs as real 404 responses instead of soft-404s.
+  const isItemDetail=url.pathname.startsWith('/minecraft/strategy/items/detail/');
+  const isRareMobDetail=/^\\/minecraft\\/strategy\\/rare-mobs\\/[^/]+(?:\\.html)?$/.test(url.pathname)
+    && !/^\\/minecraft\\/strategy\\/rare-mobs\\/index(?:\\.html)?$/.test(url.pathname);
+  if(isItemDetail && (request.method==='GET'||request.method==='HEAD')) {
     const raw=url.pathname.slice('/minecraft/strategy/items/detail/'.length);
-    const item=raw==='new' || raw==='new.html' ? url.searchParams.get('item') : raw.replace(/\.html$/,'');
-    if(item && VALID_ITEM_SLUGS.has(item)) {
-      const target=new URL('/minecraft/strategy/items/view',url.origin);
-      target.searchParams.set('item',item);
-      return Response.redirect(target,301);
-    }
-    return new Response('指定されたアイテムは見つかりませんでした。',{status:404,headers:{
-      'content-type':'text/plain; charset=utf-8','cache-control':'public,max-age=600',
-      'x-robots-tag':'noindex'
-    }});
+    const slug=(raw==='new'||raw==='new.html') ? url.searchParams.get('item') : raw.replace(/\\.html$/,'');
+    if(!slug||!VALID_ITEM_SLUGS.has(slug))
+      return new Response('指定されたアイテムは見つかりませんでした。',{
+        status:404,headers:{'content-type':'text/plain; charset=utf-8','x-robots-tag':'noindex'}
+      });
   }
-  if(isAutoItemDetail || isBriefRareMobDetail) {
+  // Cloudflare serves extensionless page URLs; align canonical URLs accordingly.
+  // Ads remain in the served HTML and are no longer filtered or hidden.
+  if(isItemDetail || isRareMobDetail) {
     const asset=await env.ASSETS.fetch(request);
     if(asset.status!==200 || !(asset.headers.get('content-type')||'').includes('text/html'))return asset;
-    const headers=new Headers(asset.headers);
-    headers.set('X-Robots-Tag','noindex, follow');
-    headers.delete('Content-Length');
-    const outgoing=new Response(asset.body,{status:asset.status,statusText:asset.statusText,headers});
-    return new HTMLRewriter()
-      .on('head',{element(element){element.append('<meta name="robots" content="noindex,follow">',{html:true});}})
-      // Cloudflare serves /item without .html and redirects /item.html there.
-      // Keep self-canonical links aligned while preserving noindex on thin pages.
-      .on('link[rel="canonical"]',{element(element){
-        const href=element.getAttribute('href');
-        if(href&&href.startsWith('https://mlabg.com/')&&href.endsWith('.html'))
-          element.setAttribute('href',href.slice(0,-5));
-      }})
-      .on('script[src*="pagead2.googlesyndication.com"]',{element(element){element.remove();}})
-      .transform(outgoing);
+    return new HTMLRewriter().on('link[rel="canonical"]',{element(element){
+      const href=element.getAttribute('href');
+      if(href&&href.startsWith('https://mlabg.com/')&&href.endsWith('.html'))
+        element.setAttribute('href',href.slice(0,-5));
+    }}).transform(asset);
   }
   return env.ASSETS.fetch(request);
  }
