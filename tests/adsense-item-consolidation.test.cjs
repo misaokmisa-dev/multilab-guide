@@ -29,6 +29,11 @@ async function test(pathname,expectedStatus){
  assert.match(read('ad-config.js'),/reviewMode: false/);
  assert.match(read('ad-review-gate.js'),/var PAUSED = false/);
  assert.doesNotMatch(read('ad-review.css'),/display:none!important/);
+ // AdSense review's old blanket CSS rule once hid EVERY restored AdMax creative.
+ // Never allow a generic whole-site ad hiding selector to ship again.
+ const adCss=read('ad-system.css');
+ assert.doesNotMatch(adCss,/\.as-slot\s*,\s*\.as-rail\s*,\s*\.as-rail-right\s*,\s*\.as-fixed-bottom/);
+ assert.doesNotMatch(adCss,/\.as-interstitial\s*,\s*\.mlg-ad-rail\s*,\s*\.mlg-auto-ninja\s*,\s*\.as-ad-content\s*\{\s*display\s*:\s*none\s*!important\s*\}/);
  assert.match(read('top-ad-loader.js'),/adm\.shinobi\.jp/);
  assert.match(read('sitemap.xml'),/minecraft\/strategy\/items\/detail\/stone/);
  assert.match(read('sitemap.xml'),/minecraft\/strategy\/rare-mobs\/blue-axolotl/);
