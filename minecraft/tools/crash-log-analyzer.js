@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),field=$('cl-file'),paste=$('cl-paste'),status=$('cl-status'),results=$('cl-results'),findings=$('cl-findings');
-let raw='',summary='';
+let raw='',summary='',fileReadSequence=0;
 const RULES=[
 {key:'dependency',name:'必要なMOD・依存ライブラリの不足',pattern:/(?:requires (?:the )?mod|depends on|missing (?:required )?(?:dependency|mod)|could not find required mod|mod resolution encountered|requires any version of|requires version|depends on mod)/i,desc:'前提MODが不足している、または必要なバージョンが一致しない可能性があります。',steps:['エラーで示された依存MOD名と要求バージョンを確認する。','MOD作者の配布ページから対応する依存ファイルを入手し、同じMinecraft版・ローダーの環境で試す。','導入前にワールドをバックアップしてから、新しいプロファイルで確認する。']},
 {key:'incompatible',name:'MOD・ローダー・ゲーム版の互換性',pattern:/(?:incompatible mods found|incompatible mod set|mod is incompatible|not compatible with|conflicting mod|mod.*requires.*minecraft|requires.*fabric loader|requires.*neoforge|requires.*forge|mod loading has failed)/i,desc:'ゲーム版とローダー、MODの対応先が異なる可能性があります。',steps:['ゲーム本体のバージョンとFabric・Forge・NeoForgeなどのローダーを確認する。','MOD配布元の対応表で、同じ版・同じローダー用のファイルを選ぶ。','競合が疑われる場合、MODを少数ずつ入れたテスト用環境で比較する。']},
@@ -23,9 +23,39 @@ function render(data){
  summary='Minecraftクラッシュログ診断：'+data.note+'\n'+data.findings.map(r=>'\n【'+r.name+'】\n'+r.steps.map((step,i)=>(i+1)+'. '+step).join('\n')).join('\n')+'\n出典：https://mlabg.com/minecraft/tools/crash-log-analyzer.html';status.textContent='診断が完了しました。';results.scrollIntoView({behavior:'smooth',block:'start'})
 }
 function run(){const v=paste.value.trim()||raw;if(!v){status.textContent='まずテキストを貼り付けるか、ログファイルを選んでください。';results.hidden=true;return}if(v.length<15){status.textContent='ログが短すぎます。エラーを含む文章をもう少し入力してください。';results.hidden=true;return}render(analyze(v))}
-async function readFile(file){if(!file)return;if(file.size>5*1024*1024){status.textContent='5MBを超えるファイルは読み込めません。エラー箇所をテキスト欄に貼り付けてください。';return}if(/\.(?:gz|zip|7z)$/i.test(file.name)){status.textContent='圧縮ファイルには対応していません。展開後の.logまたは.txtを選んでください。';return}try{raw=await file.text();paste.value='';status.textContent=file.name+'（'+Math.ceil(file.size/1024)+'KB）を端末内で読み込みました。';render(analyze(raw))}catch(e){status.textContent='ファイルの読み込みに失敗しました。テキストを貼り付けてください。'}}
+async function readFile(file){
+ if(!file)return;
+ const seq=++fileReadSequence;
+ // Do not reuse an old log or show old findings after an invalid selection.
+ raw='';summary='';results.hidden=true;
+ if(file.size>5*1024*1024){status.textContent='5MBを超えるファイルは読み込めません。エラー箇所をテキスト欄に貼り付けてください。';return}
+ if(/\.(?:gz|zip|7z)$/i.test(file.name)){status.textContent='圧縮ファイルには対応していません。展開後の.logまたは.txtを選んでください。';return}
+ if(!/\.(?:log|txt)$/i.test(file.name)){status.textContent='.log または .txt のログファイルを選んでください。';return}
+ try{
+  status.textContent='ログを読み込み中…';
+  const contents=await file.text();
+  if(seq!==fileReadSequence)return;
+  raw=contents;paste.value='';
+  status.textContent=file.name+'（'+Math.ceil(file.size/1024)+'KB）を端末内で読み込みました。';
+  render(analyze(raw));
+ }catch(e){if(seq===fileReadSequence)status.textContent='ファイルの読み込みに失敗しました。テキストを貼り付けてください。'}
+}
 field.addEventListener('change',()=>readFile(field.files[0]));
 const drop=$('cl-drop');drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag')});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');readFile(e.dataTransfer.files[0])});
-$('cl-check').addEventListener('click',run);$('cl-clear').addEventListener('click',()=>{raw='';field.value='';paste.value='';status.textContent='まだログを読み込んでいません。';results.hidden=true;summary=''});
-$('cl-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary);status.textContent='チェックリストをコピーしました。'}catch(e){status.textContent='コピーできませんでした。端末のクリップボード許可を確認してください。'}});
+$('cl-check').addEventListener('click',run);$('cl-clear').addEventListener('click',()=>{fileReadSequence++;raw='';field.value='';paste.value='';status.textContent='まだログを読み込んでいません。';results.hidden=true;summary=''});
+$('cl-copy').addEventListener('click',async()=>{
+ if(!summary){status.textContent='診断を行ってからコピーしてください。';return}
+ try{
+  if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');
+  await navigator.clipboard.writeText(summary);
+  status.textContent='チェックリストをコピーしました。';return;
+ }catch(_){}
+ let area=$('cl-manual-copy');
+ if(!area){area=document.createElement('textarea');area.id='cl-manual-copy';area.readOnly=true;area.setAttribute('aria-label','コピー用の対処チェックリスト');area.style.cssText='display:block;width:100%;min-height:140px;margin-top:12px;padding:10px;';results.querySelector('.cl-actions')?.after(area)}
+ area.value=summary;area.focus();area.select();
+ let copied=false;
+ try{copied=document.execCommand('copy')}catch(_){}
+ if(copied){area.remove();status.textContent='チェックリストをコピーしました。'}
+ else status.textContent='自動コピーが使えません。表示されたチェックリストを選択して手動でコピーしてください。';
+});
 })();
