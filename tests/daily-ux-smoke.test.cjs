@@ -74,3 +74,36 @@ test("Changed public JavaScript files parse",()=>{
   execFileSync(process.execPath,["--check",path.join(__dirname,"..",name)],{stdio:"pipe"});
  }
 });
+
+test("human-centered design system and page-specific visual hierarchy",()=>{
+ const style=read("site-unified.css");
+ const nav=read("global-site-header.css");
+ const product=read("devices/ranking-theme.css");
+ assert.ok(style.includes("MLG HUMAN FACTORS UI 2026-12-02"));
+ assert.ok(!style.includes(String.fromCharCode(92)+"n@media"),"literal \\n before a media query will disable the rule");
+ assert.ok(style.includes(".portal-card.minecraft .portal-action{background:#01e427"));
+ assert.ok(style.includes(".portal-card.roblox .portal-action{background:#e7ddff"));
+ assert.ok(style.includes(".portal-card.devices .portal-action{background:#e4502c"));
+ assert.ok(style.includes(".rb-body .rb-mode-btn.is-active"));
+ assert.ok(style.includes(".dv-body.device-hub .dv-grid{grid-template-columns:repeat(3"));
+ assert.ok(style.includes("@media(prefers-reduced-motion:reduce)"));
+ assert.ok(style.includes(":focus-visible"));
+ assert.ok(nav.includes("MLG NAV FEEDBACK 2026-12-02"));
+ assert.ok(product.includes("DEVICE COMPARISON TACTILE UX 2026-12-02"));
+ for(const page of ["index.html","minecraft/index.html","minecraft/strategy/index.html","minecraft/strategy/updates/index.html","roblox/index.html","roblox/active-ranking.html","devices/index.html"]){
+  const html=read(page);
+  assert.ok(html.includes("site-unified.css?v=20261202kinetic1"),page+" missing theme version");
+  assert.ok(html.includes("global-site-header.css?v=20261202kinetic1"),page+" missing nav version");
+ }
+ for(const type of ["gaming-pc","gaming-laptop","monitors","mice","keyboards","audio"]){
+  const html=read("devices/"+type+".html");
+  assert.ok(html.includes("ranking-theme.css?v=20261202kinetic1"),type+" missing product theme");
+  assert.ok(html.includes("global-site-header.css?v=20261202kinetic1"),type+" missing nav version");
+ }
+ for(const [name,css] of [["global",style],["navigation",nav],["ranking",product]]){
+  const text=css.replace(/\/\*[\s\S]*?\*\//g,"").replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,'""');
+  let depth=0;
+  for(const ch of text){if(ch==="{")depth++;if(ch==="}")depth--;assert.ok(depth>=0,name+" has an unexpected closing brace")}
+  assert.equal(depth,0,name+" has unbalanced CSS braces");
+ }
+});
