@@ -418,7 +418,7 @@
 .ranking-page .rank-chip{border-radius:9px;box-shadow:0 3px 0 #1b253438}
 .ranking-page .amazon-cta{
  min-height:48px;border-radius:11px;
- background:linear-gradient(110deg,#1575f6,#004ebc);
+ background:linear-gradient(110deg,#1166cb,#004ebc);
  box-shadow:0 4px 0 #07377c,0 9px 17px #0e60c320;
  transition:transform .2s,filter .2s,box-shadow .2s;
 }
