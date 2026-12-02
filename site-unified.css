@@ -225,4 +225,88 @@ body.minecraft-body{background:#f3f7f0}
     flex: 0 0 300px;
   }
 }
-\n/* Three-category portal: Roblox visual identity is purple, separate from Minecraft and gear. */\n@media(min-width:901px){.portal-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}\n.portal-card.roblox:before{background:radial-gradient(circle at 70% 25%,#aa89ffbb,transparent 39%),linear-gradient(130deg,#171132,#693bc1 60%,#35236a)!important}\n.portal-card.roblox .portal-action{color:#6532bd!important}\n.portal-card.roblox:hover{border-color:#9675e1!important}\n@media(max-width:900px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:690px){.portal-grid{grid-template-columns:1fr!important}}\n
+
+/* Three-category portal: Roblox visual identity is purple, separate from Minecraft and gear. */
+@media(min-width:901px){.portal-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.portal-card.roblox:before{background:radial-gradient(circle at 70% 25%,#aa89ffbb,transparent 39%),linear-gradient(130deg,#171132,#693bc1 60%,#35236a)!important}
+.portal-card.roblox .portal-action{color:#6532bd!important}
+.portal-card.roblox:hover{border-color:#9675e1!important}
+@media(max-width:900px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){.portal-grid{grid-template-columns:1fr!important}}
+
+
+/* MLG HUMAN FACTORS UI 2026-12-02 */
+:root{--mlg-kinetic:cubic-bezier(.22,.8,.2,1)}
+/* Separate the three guide destinations by purpose, not by noisy decoration. */
+.portal-grid{gap:22px!important}
+.portal-card{position:relative;border-width:2px!important;border-radius:22px!important;box-shadow:0 7px 0 #dae3ee,0 14px 36px #1529431d!important;transition:transform .24s var(--mlg-kinetic),box-shadow .24s,border-color .24s!important}
+.portal-card.minecraft{border-color:#60bd79!important;box-shadow:0 7px 0 #b3e9be,0 15px 35px #0b69351c!important}
+.portal-card.roblox{border-color:#bca5fc!important;box-shadow:0 7px 0 #e0d1ff,0 15px 35px #56319d20!important}
+.portal-card.devices{border-color:#f0ae90!important;box-shadow:0 7px 0 #ffe1d4,0 15px 35px #8b3a261d!important}
+.portal-card .portal-kicker{color:#455675;font-size:12px;letter-spacing:.11em;font-weight:900}
+.portal-card h2{font-size:clamp(23px,2.5vw,29px);letter-spacing:-.05em;color:#172541!important;text-wrap:balance}
+.portal-card p{font-size:14px;line-height:1.78;color:#3f5268!important}
+.portal-card .portal-action{display:flex!important;align-items:center;justify-content:center;align-self:stretch!important;min-height:48px;padding:12px 15px!important;border-radius:12px!important;font-size:14px!important;font-weight:950;line-height:1.4;text-align:center;transition:filter .2s,transform .2s}
+.portal-card.minecraft .portal-action{background:#01e427!important;color:#09290e!important;box-shadow:0 4px 0 #0c8030}
+.portal-card.roblox .portal-action{background:#e7ddff!important;color:#422375!important;box-shadow:0 4px 0 #bba3f4}
+.portal-card.devices .portal-action{background:#e4502c!important;color:#fff!important;box-shadow:0 4px 0 #a13a21}
+.portal-card .mlg-category-visual img{transition:transform .4s var(--mlg-kinetic)}
+.portal-mini a{position:relative;min-height:120px;border:2px solid #d8e4f0!important;box-shadow:0 5px 0 #dfe8f2!important;border-radius:15px!important;transition:transform .24s var(--mlg-kinetic),border-color .2s!important}
+.portal-mini a:after{content:"↗";align-self:flex-end;margin-top:auto;color:#1269cc;font-size:20px;font-weight:900}
+.portal-mini a b{color:#162b45}
+.mlg-editorial-front{background:linear-gradient(180deg,#f4f9ff,#edf5ff)}
+.mlg-editorial-card{border-top:5px solid #1485fb!important;box-shadow:0 12px 30px #1c406319;transition:transform .22s var(--mlg-kinetic),box-shadow .2s}
+.mlg-editorial-card:nth-child(2){border-top-color:#00a659!important}
+.mlg-editorial-card:nth-child(3){border-top-color:#8762e9!important}
+.mlg-editorial-card>a{min-height:48px;box-shadow:0 4px 0 #0b496a;transition:transform .2s var(--mlg-kinetic)}
+.mlg-direct-item-search{background:linear-gradient(105deg,#e7fff0,#f8fdf9);border-color:#55bb75;box-shadow:0 6px 0 #bee9ca,0 14px 30px #27623d1c}
+.mlg-direct-search-controls button{background:#01da28;color:#092912;border:2px solid #149742;box-shadow:0 3px 0 #137e37;font-weight:900}
+.mlg-direct-search-controls button:hover{background:#54fa75;color:#092912}
+/* Minecraft: reinforce the expected green action and distinct card selection. */
+.ml-body .ml-hero .ml-eyebrow{color:#b5ffca!important;text-shadow:0 2px 8px #051b10}
+.ml-body .ml-hero h1{letter-spacing:-.055em;text-shadow:0 3px 19px #0008}
+.ml-body .ml-hero .ml-actions .ml-btn:not(.ml-btn-alt){background:#01e427!important;color:#09270d!important;border:2px solid #a4ffc0;border-radius:13px;box-shadow:0 5px 0 #0b7f2c,0 9px 24px #01e42734;font-weight:900}
+.ml-body .ml-card{border:2px solid #d4e7d8;border-radius:19px;background:linear-gradient(155deg,#fff 60%,#f2fff4);box-shadow:0 6px 0 #d4e8d8,0 14px 26px #24462e16;transition:transform .24s var(--mlg-kinetic),border-color .24s,box-shadow .24s}
+.ml-body .ml-card .ml-chip{padding:6px 11px;background:#ddfbe4;color:#155c2f;border:1px solid #b2e8bc;font-size:12px}
+.ml-body .ml-card b{color:#153d26;letter-spacing:-.035em;text-wrap:balance}
+.ml-body .ml-card p{color:#3e5848}
+.ml-body .ml-card .ml-arrow{display:inline-flex;align-self:flex-start;align-items:center;padding:10px 14px;background:#d5ffe0;color:#073a1a;border-radius:11px;min-height:43px}
+.ml-body .ml-mini{border:2px solid #d1e5d4;border-radius:15px;box-shadow:0 5px 0 #d4e7d5;transition:transform .24s var(--mlg-kinetic),border-color .24s}
+.ml-body .ml-mini b{color:#19462e}
+/* Roblox: clear selected state and a stronger, readable ranking hierarchy. */
+.rb-body .rb-hero{background:#10122c}
+.rb-body .rb-hero:before{background:radial-gradient(circle at 85% 27%,#a76afa78,transparent 43%),radial-gradient(circle at 4% 95%,#13a3de4d,transparent 35%)}
+.rb-body .rb-hero h1 em{color:#d2b8ff}
+.rb-body .rb-primary{background:linear-gradient(110deg,#8d5cf5,#6d40da);border-color:#b79bff;box-shadow:0 5px 0 #382778,0 13px 25px #2010574d}
+.rb-body .rb-mode-btn{border:2px solid #dce0f2;border-radius:17px;box-shadow:0 5px 0 #e2e5f3;transition:transform .22s var(--mlg-kinetic),box-shadow .2s}
+.rb-body .rb-mode-btn.is-active{background:linear-gradient(110deg,#291754,#51309d)!important;border-color:#b19bff!important;box-shadow:0 5px 0 #b4a0fa,0 14px 28px #35217530!important}
+.rb-body .rb-mode-btn.is-active small{color:#e3d9ff}
+.rb-body .rb-active-row{border:2px solid #e0e3f2;box-shadow:0 4px 0 #e7e8f2}
+.rb-body .rb-active-row:nth-child(-n+3){border-color:#c6b5f2;background:linear-gradient(115deg,#fff,#faf5ff)}
+.rb-body .rb-active-visit{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+/* Devices: product-led decision cards get a higher information hierarchy. */
+.dv-body.device-hub .dv-hero{background:radial-gradient(circle at 87% 15%,#ffd5b6,transparent 42%),linear-gradient(125deg,#fff0e6,#f8f2ff)}
+.dv-body.device-hub .dv-hero h1{color:#271e3d;letter-spacing:-.06em}
+.dv-body.device-hub .dv-btn:not(.secondary){background:linear-gradient(110deg,#dc502b,#e46a37);box-shadow:0 5px 0 #963822}
+.dv-body.device-hub .dv-grid{gap:20px}
+.dv-body.device-hub .dv-topic{border:2px solid #e7d7db!important;border-radius:19px!important;box-shadow:0 6px 0 #f0e0dd,0 14px 28px #48263e1b!important;transition:transform .24s var(--mlg-kinetic),box-shadow .22s}
+.dv-body.device-hub .dv-topic .dv-topic-body h3{color:#2a2240!important;text-wrap:balance}
+.dv-body.device-hub .dv-topic .dv-topic-body p{color:#544b5b!important}
+.dv-body.device-hub .dv-topic .dv-link{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:10px 12px;border-radius:11px;background:#ffe8df;color:#7e2d1e!important;text-align:center;font-weight:900}
+@media(min-width:1090px){.dv-body.device-hub .dv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:690px){.dv-body.device-hub .dv-grid{grid-template-columns:1fr}}
+/* Feedback is strong but never requires hover to discover controls. */
+@media(hover:hover) and (pointer:fine){
+.portal-card:hover,.portal-card:focus-visible{transform:translateY(-5px)!important;filter:saturate(1.06)}
+.portal-card:hover .mlg-category-visual img{transform:scale(1.05)}
+.portal-mini a:hover,.ml-body .ml-card:hover,.ml-body .ml-mini:hover,.dv-body.device-hub .dv-topic:hover,.rb-body .rb-mode-btn:hover{transform:translateY(-3px)}
+.mlg-editorial-card:hover{transform:translateY(-2px);box-shadow:0 17px 35px #19395129}
+}
+:is(.portal-card,.portal-mini a,.ml-card,.ml-mini,.dv-topic,.mlg-editorial-card>a,.mlg-direct-search-controls button):focus-visible{outline:3px solid #ffca61!important;outline-offset:4px}
+:is(.portal-card,.portal-mini a,.ml-card,.ml-mini,.dv-topic,.mlg-editorial-card>a,.mlg-direct-search-controls button):active{transform:translateY(2px)!important}
+@media(max-width:760px){.portal-card{min-height:0!important}.portal-card .portal-action{width:100%}.ml-body .ml-card{padding:22px}.mlg-editorial-card{padding:20px}}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto!important}
+:is(.portal-card,.portal-mini a,.ml-card,.ml-mini,.dv-topic,.mlg-editorial-card,.rb-mode-btn,.rb-active-row,.mlg-editorial-card>a,.portal-card .mlg-category-visual img){transition:none!important;animation:none!important}
+@media(hover:hover) and (pointer:fine){.portal-card:hover,.portal-mini a:hover,.ml-body .ml-card:hover,.ml-body .ml-mini:hover,.dv-body.device-hub .dv-topic:hover,.rb-body .rb-mode-btn:hover{transform:none!important}.portal-card:hover .mlg-category-visual img{transform:none!important}}
+}
