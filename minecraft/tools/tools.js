@@ -51,7 +51,8 @@
       text("result-desc",direction==="overworld"
         ?"X・Zを8で割って切り捨て。Yは8分の1にしません。"
         :"X・Zを8倍して切り捨て。Yは8倍にしません。");
-      last=tx+" "+(y===null?"":Math.floor(y)+" ")+tz;
+      // Without Y, two bare numbers look like a malformed 3D coordinate.
+      last=y===null?"X "+tx+" / Z "+tz+"（Y座標は未入力）":tx+" "+Math.floor(y)+" "+tz;
       announce("");
     };
     document.querySelectorAll("[data-direction]").forEach(btn=>{
