@@ -83,13 +83,22 @@ test("human-centered design system and page-specific visual hierarchy",()=>{
  assert.ok(!style.includes(String.fromCharCode(92)+"n@media"),"literal \\n before a media query will disable the rule");
  assert.ok(style.includes(".portal-card.minecraft .portal-action{background:#01e427"));
  assert.ok(style.includes(".portal-card.roblox .portal-action{background:#e7ddff"));
- assert.ok(style.includes(".portal-card.devices .portal-action{background:#e4502c"));
+ assert.ok(style.includes(".portal-card.devices .portal-action{background:#be401d"));
  assert.ok(style.includes(".rb-body .rb-mode-btn.is-active"));
  assert.ok(style.includes(".dv-body.device-hub .dv-grid{grid-template-columns:repeat(3"));
  assert.ok(style.includes("@media(prefers-reduced-motion:reduce)"));
  assert.ok(style.includes(":focus-visible"));
  assert.ok(nav.includes("MLG NAV FEEDBACK 2026-12-02"));
  assert.ok(product.includes("DEVICE COMPARISON TACTILE UX 2026-12-02"));
+ const luminance=(hex)=>{
+  const n=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+  const rgb=n.map(c=>c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4));
+  return rgb[0]*0.2126+rgb[1]*0.7152+rgb[2]*0.0722;
+ };
+ const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return(Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)};
+ for(const bg of ["#be401d","#ad3416","#ba4022","#7b4cdb","#6840da","#1166cb","#004ebc"])
+  assert.ok(contrast("#ffffff",bg)>=4.5,"CTA text contrast below AA: "+bg);
+
  for(const page of ["index.html","minecraft/index.html","minecraft/strategy/index.html","minecraft/strategy/updates/index.html","roblox/index.html","roblox/active-ranking.html","devices/index.html"]){
   const html=read(page);
   assert.ok(html.includes("site-unified.css?v=20261202kinetic1"),page+" missing theme version");
