@@ -249,7 +249,7 @@ body.minecraft-body{background:#f3f7f0}
 .portal-card .portal-action{display:flex!important;align-items:center;justify-content:center;align-self:stretch!important;min-height:48px;padding:12px 15px!important;border-radius:12px!important;font-size:14px!important;font-weight:950;line-height:1.4;text-align:center;transition:filter .2s,transform .2s}
 .portal-card.minecraft .portal-action{background:#01e427!important;color:#09290e!important;box-shadow:0 4px 0 #0c8030}
 .portal-card.roblox .portal-action{background:#e7ddff!important;color:#422375!important;box-shadow:0 4px 0 #bba3f4}
-.portal-card.devices .portal-action{background:#e4502c!important;color:#fff!important;box-shadow:0 4px 0 #a13a21}
+.portal-card.devices .portal-action{background:#be401d!important;color:#fff!important;box-shadow:0 4px 0 #a13a21}
 .portal-card .mlg-category-visual img{transition:transform .4s var(--mlg-kinetic)}
 .portal-mini a{position:relative;min-height:120px;border:2px solid #d8e4f0!important;box-shadow:0 5px 0 #dfe8f2!important;border-radius:15px!important;transition:transform .24s var(--mlg-kinetic),border-color .2s!important}
 .portal-mini a:after{content:"↗";align-self:flex-end;margin-top:auto;color:#1269cc;font-size:20px;font-weight:900}
@@ -277,7 +277,7 @@ body.minecraft-body{background:#f3f7f0}
 .rb-body .rb-hero{background:#10122c}
 .rb-body .rb-hero:before{background:radial-gradient(circle at 85% 27%,#a76afa78,transparent 43%),radial-gradient(circle at 4% 95%,#13a3de4d,transparent 35%)}
 .rb-body .rb-hero h1 em{color:#d2b8ff}
-.rb-body .rb-primary{background:linear-gradient(110deg,#8d5cf5,#6d40da);border-color:#b79bff;box-shadow:0 5px 0 #382778,0 13px 25px #2010574d}
+.rb-body .rb-primary{background:linear-gradient(110deg,#7b4cdb,#6840da);border-color:#b79bff;box-shadow:0 5px 0 #382778,0 13px 25px #2010574d}
 .rb-body .rb-mode-btn{border:2px solid #dce0f2;border-radius:17px;box-shadow:0 5px 0 #e2e5f3;transition:transform .22s var(--mlg-kinetic),box-shadow .2s}
 .rb-body .rb-mode-btn.is-active{background:linear-gradient(110deg,#291754,#51309d)!important;border-color:#b19bff!important;box-shadow:0 5px 0 #b4a0fa,0 14px 28px #35217530!important}
 .rb-body .rb-mode-btn.is-active small{color:#e3d9ff}
@@ -287,7 +287,7 @@ body.minecraft-body{background:#f3f7f0}
 /* Devices: product-led decision cards get a higher information hierarchy. */
 .dv-body.device-hub .dv-hero{background:radial-gradient(circle at 87% 15%,#ffd5b6,transparent 42%),linear-gradient(125deg,#fff0e6,#f8f2ff)}
 .dv-body.device-hub .dv-hero h1{color:#271e3d;letter-spacing:-.06em}
-.dv-body.device-hub .dv-btn:not(.secondary){background:linear-gradient(110deg,#dc502b,#e46a37);box-shadow:0 5px 0 #963822}
+.dv-body.device-hub .dv-btn:not(.secondary){background:linear-gradient(110deg,#ad3416,#ba4022);box-shadow:0 5px 0 #963822}
 .dv-body.device-hub .dv-grid{gap:20px}
 .dv-body.device-hub .dv-topic{border:2px solid #e7d7db!important;border-radius:19px!important;box-shadow:0 6px 0 #f0e0dd,0 14px 28px #48263e1b!important;transition:transform .24s var(--mlg-kinetic),box-shadow .22s}
 .dv-body.device-hub .dv-topic .dv-topic-body h3{color:#2a2240!important;text-wrap:balance}
