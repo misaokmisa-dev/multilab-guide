@@ -198,3 +198,41 @@ body .mlg-site-header .mlg-site-current-label{
 @media(prefers-reduced-motion:reduce){
  body .mlg-site-header .mlg-site-link{transition:none!important}
 }
+
+/* MLG NAV FEEDBACK 2026-12-02 */
+/* Stronger wayfinding: current section and its local page are recognizable in one glance. */
+body .mlg-site-header{
+  box-shadow:0 8px 25px rgba(1,11,27,.24)!important;
+  border-bottom-color:#334c62!important;
+}
+body .mlg-site-header .mlg-site-link{
+  color:#dae4f4!important;opacity:1!important;
+  transition:color .18s ease,background-color .18s ease,box-shadow .18s ease!important;
+}
+body .mlg-site-header .mlg-site-link[aria-current]{
+  color:#fff!important;
+  background:var(--mlg-header-soft)!important;
+  box-shadow:inset 0 0 0 1px var(--mlg-header-accent),0 3px 14px #0003;
+}
+body .mlg-site-header .mlg-site-link[aria-current]:after{
+  height:3px;background:var(--mlg-header-accent);
+}
+body .mlg-site-header .mlg-site-context-link{
+  color:#dae7f4!important;opacity:1!important;
+  transition:background-color .18s,color .18s,box-shadow .18s ease!important;
+}
+body .mlg-site-header .mlg-site-context-link[aria-current]{
+  color:#fff!important;
+  background:var(--mlg-header-soft)!important;
+  box-shadow:inset 0 0 0 1px var(--mlg-header-accent);
+}
+@media(hover:hover) and (pointer:fine){
+ body .mlg-site-header .mlg-site-link:hover:not([aria-current]),
+ body .mlg-site-header .mlg-site-context-link:hover:not([aria-current]){
+   background:#26405a!important;color:#fff!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body .mlg-site-header .mlg-site-link,
+ body .mlg-site-header .mlg-site-context-link{transition:none!important}
+}
