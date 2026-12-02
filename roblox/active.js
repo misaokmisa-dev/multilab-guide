@@ -17,7 +17,8 @@ function switchTo(mode){
 }
 popularBtn.addEventListener("click",()=>switchTo("popular"));
 activeBtn.addEventListener("click",()=>switchTo("active"));
-const status=$("#rb-active-updated");
+const status=$("#rb-active-updated"),refresh=$("#rb-active-refresh");
+let loading=false;
 let saved=null;
 function row(g,rank){
  const icon=imageOkay(g.icon)?'<img loading="lazy" referrerpolicy="no-referrer" src="'+escape(g.icon)+'" alt="">':"🎮";
@@ -43,12 +44,19 @@ function render(data,live){
  for(let i=0;i<3;i++)$("#rb-active-"+(i+1)).innerHTML=merged.slice(i*10,i*10+10).map((g,j)=>row(g,i*10+j+1)).join("");
  if(live){
   const source=data.countSource==='experience-details'?"公式ゲーム詳細API":data.countSource==='mixed'?"ゲーム詳細 "+data.detailCount+"/"+data.totalCount+"件（残りはチャート値）":"公式チャート値（詳細API取得失敗）";
-  status.textContent="同接取得: "+dateStr(data.updatedAt)+" / "+source;
+  const age=Date.now()-new Date(data.updatedAt).getTime();
+  const recent=Number.isFinite(age)&&age>=-60000&&age<=15*60*1000;
+  status.textContent=(recent?"同接取得: ":"公式データ（取得時刻が古い可能性）: ")+dateStr(data.updatedAt)+" / "+source;
  }else{
   status.textContent="保存データ: "+dateStr(data.updatedAt)+"（現在の人数ではありません）";
  }
 }
 async function load(){
+ if(loading)return;
+ loading=true;
+ if(refresh)refresh.disabled=true;
+ status.textContent="同接データを取得中…";
+ try {
  // Render once: prefer fresh official counts; saved data is a fallback only.
  const savedPromise=fetch("/roblox/data/global-active.json",{cache:"no-cache"})
   .then(r=>{if(!r.ok)throw Error("Stored ranking unavailable");return r.json()}).catch(()=>null);
@@ -67,6 +75,8 @@ async function load(){
  }
  status.textContent="同接データを取得できませんでした";
  $("#rb-active-1").innerHTML='<div class="rb-empty"><b>公式データを読み込めませんでした</b><p>Roblox公式チャートをご確認ください。</p><a href="https://www.roblox.com/ja/charts/top-playing-now" target="_blank" rel="nofollow noopener noreferrer">公式チャートを見る ↗</a></div>';
+ }finally {loading=false;if(refresh)refresh.disabled=false;}
 }
+refresh?.addEventListener('click',load);
 load();
 })();
