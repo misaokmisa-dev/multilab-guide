@@ -404,3 +404,42 @@
  .ranking-page .rank-details.rank-price-priority .rank-price-source,.ranking-page .rank-details.rank-price-priority .rank-price-small{font-size:11px}
  .ranking-page .rank-list{gap:10px}
 }
+
+/* DEVICE COMPARISON TACTILE UX 2026-12-02 */
+/* Product imagery and genuine price data remain unchanged; improve choice clarity. */
+.ranking-page .rank-item{
+ border:2px solid #dce7f4;border-radius:17px;
+ box-shadow:0 5px 0 #dde7f2,0 13px 27px #11274614;
+ transition:transform .23s cubic-bezier(.22,.8,.2,1),box-shadow .23s,border-color .23s;
+}
+.ranking-page .rank-item:nth-child(1){border-color:#d9b35c;box-shadow:0 5px 0 #f5e3ab,0 14px 28px #97691527}
+.ranking-page .rank-item:nth-child(2){border-color:#b6c2d4}
+.ranking-page .rank-item:nth-child(3){border-color:#c6bba4}
+.ranking-page .rank-chip{border-radius:9px;box-shadow:0 3px 0 #1b253438}
+.ranking-page .amazon-cta{
+ min-height:48px;border-radius:11px;
+ background:linear-gradient(110deg,#1575f6,#004ebc);
+ box-shadow:0 4px 0 #07377c,0 9px 17px #0e60c320;
+ transition:transform .2s,filter .2s,box-shadow .2s;
+}
+.ranking-page .rank-tab{
+ min-height:44px;border:2px solid #dbe4f3;border-radius:10px;
+ background:#f4f8ff;color:#1d3454!important;font-weight:850;
+ transition:background-color .2s,border-color .2s,box-shadow .2s;
+}
+.ranking-page .rank-tab.selected,.ranking-page .rank-tab:hover{
+ background:#075bc4;border-color:#297ce7;box-shadow:0 3px 0 #0a387e;color:#fff!important;
+}
+.ranking-page :is(.rank-tab,.amazon-cta,.rank-image-link):focus-visible{
+ outline:3px solid #ffcc62!important;outline-offset:4px;
+}
+@media(hover:hover) and (pointer:fine){
+ .ranking-page .rank-item:hover{transform:translateY(-4px);border-color:#72a3ec;box-shadow:0 8px 0 #d3e3f9,0 18px 32px #153d641f}
+ .ranking-page .rank-item:nth-child(1):hover{border-color:#d9ae35;box-shadow:0 8px 0 #f4dfa0,0 18px 30px #83612f2a}
+ .ranking-page .amazon-cta:hover{filter:brightness(1.09);transform:translateY(-2px);box-shadow:0 6px 0 #07377c}
+}
+.ranking-page .amazon-cta:active{transform:translateY(2px);box-shadow:0 1px 0 #07377c}
+@media(prefers-reduced-motion:reduce){
+ .ranking-page .rank-item,.ranking-page .amazon-cta,.ranking-page .rank-tab{transition:none!important;animation:none!important}
+ .ranking-page .rank-item:hover,.ranking-page .amazon-cta:hover{transform:none!important}
+}
