@@ -26,8 +26,6 @@ CSS_LINK=re.compile(r'<link\b[^>]*\bhref\s*=\s*["\x27][^"\x27]*arcade-overdrive\
 SCRIPT_TAG=re.compile(r'<script\b[^>]*\bsrc\s*=\s*["\x27][^"\x27]*arcade-overdrive\.js[^"\x27]*["\x27][^>]*>\s*</script>',re.I)
 def skip_reason(path,html):
  rel=path.relative_to(ROOT).as_posix()
- if rel.startswith(('admin/','.github/')): return 'private_admin'
- if rel in ('about.html','privacy.html','sitemap.html'): return 'legal_navigation'
  if REDIRECT.search(html) or not MAIN.search(html): return 'redirect_fragment'
  if not BODY.search(html) or not HEAD.search(html): return 'invalid_markup'
  return None
@@ -50,8 +48,8 @@ def set_assets(s):
   else:missing.append(tag)
  if missing:s=HEAD.sub(lambda m:'\n'+'\n'.join(missing)+'\n'+m.group(),s,count=1)
  return s
-def add_ads(s):
- if ADS.search(s):return s,False
+def add_ads(s,rel):
+ if rel.startswith('admin/') or ADS.search(s):return s,False
  s=HEAD.sub(lambda m:AD_HEAD+'\n'+m.group(),s,count=1)
  s=MAIN.sub(lambda m:'\n'+AD_SLOT+'\n'+m.group(),s,count=1)
  return s,True
@@ -66,12 +64,12 @@ def main():
   reason=skip_reason(path,old)
   if reason:stats['skipped_'+reason]+=1;continue
   rel=path.relative_to(ROOT).as_posix();stats['eligible_pages']+=1
-  s=set_assets(set_class(old));s,ad_added=add_ads(s)
+  s=set_assets(set_class(old));s,ad_added=add_ads(s,rel)
   if ad_added:new_ads.append(rel)
   if s!=old:
    stats['modified_pages']+=1;modified.append(rel)
    if not args.check:path.write_text(s,encoding='utf-8')
-  if not all(x in s for x in ('mlg-depth-ui','mlg-overdrive',DEPTH,CSS,JS)) or not ADS.search(s):bad.append(rel)
+  if not all(x in s for x in ('mlg-depth-ui','mlg-overdrive',DEPTH,CSS,JS)) or (not rel.startswith('admin/') and not ADS.search(s)):bad.append(rel)
  stats['added_publisher_ads']=len(new_ads)
  print(json.dumps({'mode':'check' if args.check else 'apply','stats':dict(stats),'new_ad_pages':new_ads[:60],'changed_examples':modified[:20],'errors':bad[:20]},ensure_ascii=False,indent=2))
  if bad or (args.check and modified):raise SystemExit(1)
