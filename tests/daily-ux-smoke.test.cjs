@@ -116,3 +116,37 @@ test("human-centered design system and page-specific visual hierarchy",()=>{
   assert.equal(depth,0,name+" has unbalanced CSS braces");
  }
 });
+
+test("layered design uses real spatial hierarchy without breaking content",()=>{
+ const css=read("design-depth.css");
+ assert.ok(css.includes("Layered interface / 2026-12-04"));
+ assert.ok(css.includes("Navigation chassis"));
+ for(const token of [".mlg-depth-ui .portal-card", ".mlg-depth-ui.ml-body .ml-card",
+                   ".mlg-depth-ui.rb-body .rb-mode-btn",".mlg-depth-ui.dv-body.device-hub .dv-topic",
+                   ".mlg-depth-ui.ranking-page .rank-item"]){
+  assert.ok(css.includes(token),"missing depth hierarchy for "+token);
+ }
+ for(const prop of ["prefers-reduced-motion:reduce",":focus-visible",":active","linear-gradient","inset 0 2px 0"]){
+  assert.ok(css.includes(prop),"missing visible/tactile access mechanism: "+prop);
+ }
+ const pages=[
+  "index.html","minecraft/index.html","minecraft/strategy/index.html",
+  "minecraft/strategy/updates/index.html","roblox/index.html",
+  "roblox/active-ranking.html","devices/index.html",
+  ...["gaming-pc","gaming-laptop","monitors","mice","keyboards","audio"].map(x=>"devices/"+x+".html")
+ ];
+ for(const page of pages){
+  const html=read(page);
+  assert.match(html,/<body\b[^>]*class="[^"]*\bmlg-depth-ui\b[^"]*"/,"missing opt-in class on "+page);
+  assert.ok(html.includes('href="/design-depth.css?v=20261204depth1"'),"missing final design sheet on "+page);
+  assert.ok(html.indexOf("design-depth.css")<html.indexOf("</head>"),"CSS link outside head on "+page);
+  assert.ok(html.includes("ad-review-gate.js")||html.includes("ad-system.js")||html.includes("top-ad-loader.js"),"unexpected ad code loss on "+page);
+ }
+ let depth=0;
+ const sansComments=css.replace(/\/\*[\s\S]*?\*\//g,"").replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,'""');
+ for(const ch of sansComments){
+  if(ch==="{")depth++;
+  if(ch==="}"){depth--;assert.ok(depth>=0,"unexpected CSS closing brace")}
+ }
+ assert.equal(depth,0,"CSS braces must balance");
+});
