@@ -1,0 +1,49 @@
+name: Publish full-site overdrive UI and fill missing advertising
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rollout-overdrive.yml'
+      - 'scripts/apply_overdrive_all_pages.py'
+permissions:
+  contents: write
+concurrency:
+  group: rollout-overdrive-all-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Update every content HTML page and missing Ninja AdMax placements
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/apply_overdrive_all_pages.py
+            python scripts/apply_overdrive_all_pages.py --check
+            git add -A -- '*.html'
+            if git diff --cached --quiet; then
+              echo 'All full-content pages already have the updated UI and required ad placement.'
+              exit 0
+            fi
+            git commit -m 'Roll out tactile layered UI and publisher advertising across all public content pages'
+            if git push origin HEAD:main; then
+              echo 'All page changes committed to main.'
+              exit 0
+            fi
+            echo 'Branch advanced; retry after rebuilding against latest main'
+          done
+          echo 'Could not publish after 3 attempts'
+          exit 1
