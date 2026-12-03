@@ -240,3 +240,18 @@ test("sitewide palette preserves dark shell, themed accent, and readable editori
   assert.ok(css.includes(signal),"missing color channel: "+signal);
  }
 });
+
+test("chromatic palette keeps white text legible on the dark site stage",()=>{
+ const css=read("arcade-overdrive.css");
+ assert.ok(css.includes("CHROMATIC FOUNDRY FINISHING PASS"));
+ for(const part of [
+  ".rb-section-head h2",".rb-ranking-meta b",".rb-tab",
+  ".ml-band",".dv-band",".dv-topic",".portal-mini a",".mlg-editorial-front",
+  "--cf-plate","#01e427","#ac7bff","#54d4ff"
+ ]){
+  assert.ok(css.includes(part),"brand contrast fix missing: "+part);
+ }
+ for(const p of ["index.html","minecraft/index.html","roblox/index.html","devices/index.html","minecraft/strategy/items/detail/abandoned_camp_map.html"]){
+  assert.ok(read(p).includes("/arcade-overdrive.css?v=20261204chromatic2"),p+" should use uncached chromatic2");
+ }
+});
