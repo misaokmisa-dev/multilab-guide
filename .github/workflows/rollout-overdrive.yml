@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/rollout-overdrive.yml'
       - 'scripts/apply_overdrive_all_pages.py'
+      - '**/*.html'
 permissions:
   contents: write
 concurrency:
