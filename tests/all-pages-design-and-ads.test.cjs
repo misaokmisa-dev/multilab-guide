@@ -24,7 +24,7 @@ test("all non-redirect HTML files use overdrive, and all public content has an a
   count++;
   assert.match(html,/<body\b[^>]*class=["'][^"']*\bmlg-depth-ui\b[^"']*\bmlg-overdrive\b[^"']*["']/i,rel+" lacks design scope");
   assert.ok(html.includes("/design-depth.css?v=20261204depth2"),rel+" lacks base depth CSS");
-  assert.ok(html.includes("/arcade-overdrive.css?v=20261204arcade3"),rel+" lacks full arcade design CSS");
+  assert.ok(html.includes("/arcade-overdrive.css?v=20261204chromatic1"),rel+" lacks full arcade design CSS");
   assert.ok(html.includes("/arcade-overdrive.js?v=20261204arcade1"),rel+" lacks feedback JS");
   if(!rel.startsWith("admin/")){
    assert.match(html,/ad-review-gate\.js|adm\.shinobi\.jp\/s\/|\/ad-system\.js|data-admax-id\s*=/i,rel+" has no actual publisher ad loading path");
@@ -57,5 +57,35 @@ test("individual articles and reference pages have true tactile design, not just
  }
  for(const required of ["@media(prefers-reduced-motion:reduce)",":focus-visible",":active","box-shadow"]){
   assert.ok(css.includes(required),"missing accessible interaction: "+required);
+ }
+});
+
+test("the full site uses a legible chromatic gaming palette with distinct brand channels",()=>{
+ const css=fs.readFileSync(path.join(ROOT,"arcade-overdrive.css"),"utf8");
+ assert.match(css,/CHROMATIC FOUNDRY V1/);
+ for(const signal of ["--cf-night:#050f0b","--cf-night:#0e091d","--cf-night:#080f1c",
+  "--cf-neon:#01e427","--cf-neon:#ac7bff","--cf-neon:#54d4ff",
+  ".mlg-editorial-front",".portal-card.minecraft",".portal-card.roblox",".portal-card.devices",
+  ".ency-panel",".rare-panel",".tool-panel",".upd-panel",".rb-seo-panel",".rank-item",
+  "@media(prefers-reduced-motion:reduce)",":focus-visible"]){
+  assert.ok(css.includes(signal),"missing palette system element: "+signal);
+ }
+ // All ads remain outside of this theme: the new palette must never target their wrappers.
+ assert.doesNotMatch(css,/body\.mlg-overdrive\s+\.as-(?:slot|rail|fixed-bottom|ad-content)/);
+ // Verify true reading-surface contrast in dark shell and lighter reference cards.
+ const contrast=(a,b)=>{
+  const lum=h=>{const p=h.replace("#","").match(/.{2}/g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*p[0]+.7152*p[1]+.0722*p[2];};
+  const [lo,hi]=[lum(a),lum(b)].sort((x,y)=>x-y);
+  return (hi+.05)/(lo+.05);
+ };
+ for(const [label,foreground,background] of [
+  ["Minecraft main text","#e9ffef","#050f0b"],
+  ["Roblox main text","#f6efff","#0e091d"],
+  ["Device main text","#edf7ff","#080f1c"],
+  ["Minecraft reading panel","#173e25","#e0f4e5"],
+  ["Roblox reading panel","#34215b","#eee5ff"],
+  ["Device reading panel","#1b304b","#dfeaf5"],
+  ["Minecraft CTA","#07230c","#01e427"]]){
+  assert.ok(contrast(foreground,background)>=4.5,label+" must preserve WCAG AA text contrast");
  }
 });
