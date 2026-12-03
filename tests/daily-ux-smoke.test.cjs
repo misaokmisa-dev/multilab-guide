@@ -138,7 +138,7 @@ test("layered design uses real spatial hierarchy without breaking content",()=>{
  for(const page of pages){
   const html=read(page);
   assert.match(html,/<body\b[^>]*class="[^"]*\bmlg-depth-ui\b[^"]*"/,"missing opt-in class on "+page);
-  assert.ok(html.includes('href="/design-depth.css?v=20261204depth1"'),"missing final design sheet on "+page);
+  assert.ok(html.includes('href="/design-depth.css?v=20261204depth2"'),"missing final design sheet on "+page);
   assert.ok(html.indexOf("design-depth.css")<html.indexOf("</head>"),"CSS link outside head on "+page);
   // ROBLOX SEO ranking page intentionally has no publisher ad placement; preserve existing patterns, do not force ads there.
   if(page!=="roblox/active-ranking.html")assert.ok(html.includes("ad-review-gate.js")||html.includes("ad-system.js")||html.includes("top-ad-loader.js"),"unexpected ad code loss on "+page);
@@ -150,4 +150,25 @@ test("layered design uses real spatial hierarchy without breaking content",()=>{
   if(ch==="}"){depth--;assert.ok(depth>=0,"unexpected CSS closing brace")}
  }
  assert.equal(depth,0,"CSS braces must balance");
+});
+
+test("raised UI buttons preserve readable AA text contrast",()=>{
+ const css=read("design-depth.css");
+ const luminance=hex=>{
+  const s=hex.replace("#","");
+  const c=[0,2,4].map(i=>parseInt(s.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));
+  return .2126*c[0]+.7152*c[1]+.0722*c[2];
+ };
+ const contrast=(a,b)=>{const [low,high]=[luminance(a),luminance(b)].sort((a,b)=>a-b);return (high+.05)/(low+.05)};
+ for(const [surface,color] of [
+  ["device portal CTA","#b9381c"],
+  ["home editorial CTA","#186b8a"],
+  ["Roblox primary CTA","#6941be"],
+  ["Roblox visit CTA","#7146c5"],
+  ["device hub CTA","#bb451f"],
+  ["ranking purchase CTA","#175cc0"]
+ ]){
+  assert.ok(css.includes(color),"missing intended "+surface+" color");
+  assert.ok(contrast("#ffffff",color)>=4.5,surface+" has insufficient contrast");
+ }
 });
