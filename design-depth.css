@@ -324,3 +324,41 @@ body.mlg-depth-ui.dv-body{
  .mlg-depth-ui.dv-body.device-hub .dv-topic{padding-bottom:18px}
  .mlg-depth-ui.ranking-page .rank-item{box-shadow:inset 0 2px 0 #fff,0 4px 0 #c3d3e8,0 10px 21px #16334d1d!important}
 }
+
+/* Navigation chassis · layered top metal surface 2026-12-04 */
+body.mlg-depth-ui .mlg-site-header{
+  background:linear-gradient(180deg,#12233c 0%,#081320 53%,#06101d 100%)!important;
+  border-bottom:3px solid #243d56!important;
+  box-shadow:inset 0 2px 0 #35506b,0 6px 0 #aab6c440,0 15px 29px #071b2d4a!important;
+}
+body.mlg-depth-ui .mlg-site-header .mlg-site-context{
+  background:linear-gradient(180deg,#13243b,#091526)!important;
+  box-shadow:inset 0 1px 0 #31465b,inset 0 -1px 0 #182a3b;
+}
+body.mlg-depth-ui .mlg-site-header :is(.mlg-site-link[aria-current],.mlg-site-context-link[aria-current]){
+  background:linear-gradient(180deg,#294c68,var(--mlg-header-soft))!important;
+  box-shadow:inset 0 1px 0 #ffffff41,inset 0 0 0 1px var(--mlg-header-accent),0 3px 0 #071322!important;
+  border-radius:10px;
+}
+body.mlg-depth-ui .mlg-site-header :is(.mlg-site-link,.mlg-site-context-link):active{
+  transform:translateY(2px)!important;
+}
+/* Give the main hub a deliberate leading edge instead of floating type. */
+body.mlg-depth-ui:not(.dv-body):not(.rb-body):not(.ml-body) .section h2{
+  text-wrap:balance;letter-spacing:-.045em;
+}
+body.mlg-depth-ui .mlg-home-rotator.portal-hero{
+  border-bottom:6px solid #1a4166!important;
+  box-shadow:inset 0 -2px 0 #539feb,0 15px 30px #11274946;
+}
+body.mlg-depth-ui .mlg-home-slide-cta{
+  border:1px solid #ffffff88!important;
+  border-radius:12px!important;
+  box-shadow:inset 0 2px 0 #ffffff85,0 4px 0 #094178,0 12px 24px #051a354a!important;
+}
+body.mlg-depth-ui .mlg-slide-cta-minecraft{
+  box-shadow:inset 0 2px 0 #ffffff85,0 4px 0 #0b6428,0 12px 24px #031b134f!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body.mlg-depth-ui .mlg-site-header :is(.mlg-site-link,.mlg-site-context-link):active{transform:none!important}
+}
