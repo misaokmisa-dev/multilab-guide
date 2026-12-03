@@ -417,3 +417,330 @@ body.mlg-overdrive .mlg-article section{background:linear-gradient(175deg,#fff,#
   transform:none!important;
  }
 }
+
+
+/* =====================================================================
+   CHROMATIC FOUNDRY V1 · 2026-12-04
+   A deliberate materials/contrast redesign, not just brighter shadows.
+   Dark site shell, saturated brand color, dark *interactive* cards and
+   lighter editorial reference plates for sustained Japanese reading.
+   Covers all .mlg-overdrive public pages. Ads are deliberately untouched.
+   ===================================================================== */
+body.mlg-overdrive{
+  --cf-night:#080f1f;
+  --cf-night-2:#142641;
+  --cf-ink:#eaf4ff;
+  --cf-copy:#c4d4e7;
+  --cf-plate:#deedfb;
+  --cf-plate-edge:#8eaecf;
+  --cf-plate-ink:#152e46;
+  --cf-bezel:#364f6d;
+  --cf-neon:#4ab6ff;
+  --cf-beam:rgba(56,146,255,.31);
+  --cf-reflection:rgba(89,175,255,.20);
+  background-color:var(--cf-night)!important;
+  background-image:
+    radial-gradient(ellipse 78vw 56vw at 0% -9%,rgba(24,127,244,.36),transparent 68%),
+    radial-gradient(ellipse 68vw 62vw at 100% 20%,rgba(122,70,255,.21),transparent 73%),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(191,226,255,.026) 48px 49px),
+    linear-gradient(155deg,#081222 0%,#142339 52%,#080f20 100%)!important;
+  color:var(--cf-ink);
+  background-attachment:scroll!important;
+}
+body.mlg-overdrive.ml-body{
+  --cf-night:#050f0b;--cf-night-2:#10271a;
+  --cf-ink:#e9ffef;--cf-copy:#c8e7cf;
+  --cf-plate:#e0f4e5;--cf-plate-edge:#8dbf9c;--cf-plate-ink:#173e25;
+  --cf-bezel:#326b45;--cf-neon:#01e427;
+  --cf-beam:rgba(1,228,39,.30);--cf-reflection:rgba(61,255,100,.15);
+  --od-aura:rgba(1,228,39,.28);
+}
+body.mlg-overdrive.rb-body{
+  --cf-night:#0e091d;--cf-night-2:#211640;
+  --cf-ink:#f6efff;--cf-copy:#ddd2f4;
+  --cf-plate:#eee5ff;--cf-plate-edge:#ac92db;--cf-plate-ink:#34215b;
+  --cf-bezel:#7051a5;--cf-neon:#ac7bff;
+  --cf-beam:rgba(152,82,255,.37);--cf-reflection:rgba(180,134,255,.21);
+  --od-aura:rgba(164,99,255,.28);
+}
+body.mlg-overdrive.dv-body{
+  --cf-night:#080f1c;--cf-night-2:#1b2840;
+  --cf-ink:#edf7ff;--cf-copy:#ccdded;
+  --cf-plate:#dfeaf5;--cf-plate-edge:#91b5d5;--cf-plate-ink:#1b304b;
+  --cf-bezel:#41648a;--cf-neon:#54d4ff;
+  --cf-beam:rgba(50,187,255,.31);--cf-reflection:rgba(255,109,133,.14);
+  --od-aura:rgba(76,204,255,.23);
+}
+/* Atmosphere: each category has a signature color temperature. */
+body.mlg-overdrive.ml-body:not(.mc-ambient){
+  background-image:
+    radial-gradient(ellipse 76vw 54vw at -7% 3%,rgba(1,228,39,.26),transparent 70%),
+    radial-gradient(ellipse 52vw 64vw at 110% 25%,rgba(57,211,123,.16),transparent 75%),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(93,255,131,.027) 48px 49px),
+    linear-gradient(160deg,#07140e,#142c1b 48%,#08140f)!important;
+}
+body.mlg-overdrive.ml-body.mc-ambient{
+  /* Preserve the Minecraft world screenshot provided by its ambient theme. */
+  background:transparent!important;
+}
+body.mlg-overdrive.ml-body.mc-ambient::before{
+  filter:saturate(1.28) contrast(1.12);
+}
+body.mlg-overdrive.rb-body{
+  background-color:#0c091d!important;
+  background-image:
+    radial-gradient(ellipse 82vw 63vw at -8% 0%,rgba(148,73,255,.42),transparent 72%),
+    radial-gradient(ellipse 58vw 60vw at 104% 36%,rgba(62,52,169,.30),transparent 70%),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(190,157,255,.026) 48px 49px),
+    linear-gradient(160deg,#0c0a20,#21143b 52%,#101027)!important;
+}
+body.mlg-overdrive.dv-body{
+  background-color:#07111d!important;
+  background-image:
+    radial-gradient(ellipse 72vw 46vw at 0% 0%,rgba(36,171,255,.35),transparent 75%),
+    radial-gradient(ellipse 46vw 58vw at 105% 24%,rgba(252,99,123,.26),transparent 68%),
+    radial-gradient(ellipse 56vw 38vw at 45% 104%,rgba(255,146,64,.12),transparent 75%),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(189,230,255,.022) 48px 49px),
+    linear-gradient(160deg,#081421,#19263b 54%,#0d1529)!important;
+}
+/* Brushed alloy chassis, not another flat black strip. */
+body.mlg-overdrive .mlg-site-header{
+  background:linear-gradient(180deg,#24334b 0%,#0d1729 43%,#060e1b 100%)!important;
+  border-bottom:3px solid var(--cf-bezel)!important;
+  box-shadow:inset 0 2px 0 #a2c8e54a,0 6px 0 #03071199,0 20px 39px #0009!important;
+}
+body.mlg-overdrive .mlg-site-header .mlg-site-context{
+  background:linear-gradient(170deg,#182740,#080f1e)!important;
+  border-bottom:1px solid var(--cf-bezel)!important;
+}
+body.mlg-overdrive .mlg-site-header :is(.mlg-site-link[aria-current],.mlg-site-context-link[aria-current]){
+  border:1px solid var(--cf-neon)!important;
+  background:linear-gradient(145deg,#263d54,#0c1b30)!important;
+  box-shadow:inset 0 1px 0 #ffffff55,0 3px 0 #020812,0 0 17px var(--cf-beam)!important;
+  color:#fff!important;
+}
+body.mlg-overdrive .mlg-read-progress>span{
+  background:linear-gradient(90deg,var(--cf-neon),#d4eaff)!important;
+  box-shadow:0 0 12px var(--cf-neon),0 2px 8px var(--cf-beam)!important;
+}
+/* A console should read as a built object: metallic rim + chromatic core. */
+body.mlg-overdrive .mlg-command-deck{
+  background:
+    radial-gradient(ellipse at 9% 0%,var(--cf-reflection),transparent 51%),
+    linear-gradient(180deg,#1d314c 0%,#0b1529 43%,#060d1c 100%)!important;
+  border-color:var(--cf-bezel)!important;
+  box-shadow:inset 0 3px 0 #eaf8ff66,inset 0 -6px 0 #000a,0 2px 0 #ffffffad,0 10px 0 #101b31,0 18px 0 var(--cf-bezel),0 31px 58px #0009!important;
+}
+body.mlg-overdrive .mlg-deck-heading{
+  border-bottom-color:var(--cf-bezel)!important;
+}
+body.mlg-overdrive .mlg-deck-heading h2{color:#f5fbff!important}
+body.mlg-overdrive a.mlg-deck-tile{
+  border-color:var(--cf-bezel)!important;
+  background:linear-gradient(155deg,#243b59 0%,#162841 42%,#0a1529 100%)!important;
+  box-shadow:inset 0 2px 0 #f0fbff52,inset 0 -3px 0 #000a,0 6px 0 #051022,0 12px 20px #000b!important;
+}
+body.mlg-overdrive a.mlg-deck-tile:hover{
+  border-color:var(--cf-neon)!important;
+  box-shadow:inset 0 2px 0 #fff5,0 9px 0 #051022,0 19px 35px var(--cf-beam)!important;
+}
+body.mlg-overdrive .mlg-deck-icon{
+  border-color:var(--cf-neon)!important;
+  background:linear-gradient(155deg,#3a5a80,#142741)!important;
+  box-shadow:inset 0 1px 0 #fff9,0 3px 0 #031021,0 0 22px var(--cf-beam)!important;
+}
+body.mlg-overdrive .mlg-deck-index{color:var(--cf-neon)!important}
+body.mlg-overdrive .mlg-deck-action{
+  border-color:var(--cf-neon)!important;
+  box-shadow:inset 0 2px 0 #ffffff8c,0 3px 0 var(--od-signal-dark),0 9px 20px var(--cf-beam)!important;
+}
+/* MAIN HUB: truly dark interactive panels, but the search and long text
+   remain bright readable instruments, not white rectangles on white. */
+body.mlg-overdrive:not(.ml-body):not(.rb-body):not(.dv-body) .portal-card{
+  background:linear-gradient(155deg,#203b57,#12253d 54%,#0a182c)!important;
+  border:2px solid #6185a8!important;
+  box-shadow:inset 0 2px 0 #dceeff5e,0 8px 0 #193451,0 22px 45px #0008!important;
+}
+body.mlg-overdrive .portal-card.minecraft{background:linear-gradient(155deg,#193f2a,#0f261b 57%,#07180f)!important;border-color:#35b95b!important}
+body.mlg-overdrive .portal-card.roblox{background:linear-gradient(155deg,#3b2b69,#21163f 57%,#130d2e)!important;border-color:#9876ee!important}
+body.mlg-overdrive .portal-card.devices{background:linear-gradient(155deg,#234766,#152940 55%,#0f1b2c)!important;border-color:#5dc6f2!important}
+body.mlg-overdrive .portal-card h2,
+body.mlg-overdrive .portal-card .portal-kicker,
+body.mlg-overdrive .portal-card :is(p,.portal-copy){color:#f3f9ff!important}
+body.mlg-overdrive .portal-card p{color:#c8daea!important}
+body.mlg-overdrive .portal-card.minecraft .portal-kicker{color:#8affaa!important}
+body.mlg-overdrive .portal-card.roblox .portal-kicker{color:#d5beff!important}
+body.mlg-overdrive .portal-card.devices .portal-kicker{color:#9ee7ff!important}
+body.mlg-overdrive .portal-mini a{
+  background:linear-gradient(155deg,#253c5d,#14263c 70%,#0b1b31)!important;
+  border-color:#587ca1!important;
+  box-shadow:inset 0 2px 0 #cee8ff53,0 5px 0 #19334e,0 19px 29px #0007!important;
+}
+body.mlg-overdrive .portal-mini a b{color:#f1f9ff!important}
+body.mlg-overdrive .portal-mini a span{color:#c4d7ea!important}
+body.mlg-overdrive .portal-mini a::after{color:#70ceff!important}
+body.mlg-overdrive .mlg-editorial-front{
+  background:linear-gradient(160deg,#122641 0%,#0b1830 65%,#0a1628 100%)!important;
+  border-block:2px solid #385772!important;
+  box-shadow:inset 0 2px 0 #ffffff21,inset 0 -4px 0 #000a!important;
+}
+body.mlg-overdrive .mlg-editorial-front :is(h2,.mlg-editorial-intro){
+  color:#edf6ff!important;
+}
+body.mlg-overdrive .mlg-editorial-front .mlg-editorial-intro{color:#c1d5e6!important}
+body.mlg-overdrive .mlg-editorial-front .mlg-editorial-topline{color:#b8d8f5!important}
+body.mlg-overdrive .mlg-editorial-card{
+  background:linear-gradient(150deg,#edf5ff,#d8e9fc)!important;
+  border-color:#7296ba!important;
+  box-shadow:inset 0 2px 0 #fff,0 8px 0 #54769d,0 22px 40px #020d1f7a!important;
+}
+body.mlg-overdrive .mlg-direct-item-search{
+  background:linear-gradient(125deg,#d5ffe5,#a7f2c1 47%,#dcffea)!important;
+  border:3px solid #49bd77!important;
+  box-shadow:inset 0 2px 0 #fff,0 8px 0 #12803b,0 24px 43px #0008!important;
+}
+body.mlg-overdrive .mlg-direct-item-search :is(h2,h3,p,label){color:#143b28!important}
+/* MINECRAFT: clearly game-like black emerald tools and cards. */
+body.mlg-overdrive.ml-body .ml-hero{
+  border-bottom-color:#01e427!important;
+  box-shadow:inset 0 -3px 0 #aaffb98b,0 14px 0 #0c5023,0 27px 39px #0009!important;
+}
+body.mlg-overdrive.ml-body .ml-section:not(.ml-band) :is(h2,.ml-muted){
+  color:#eaffee!important;
+  text-shadow:0 2px 11px #0009;
+}
+body.mlg-overdrive.ml-body .ml-band{
+  background:linear-gradient(135deg,#123624,#0b261b)!important;
+  border-block:3px solid #378c51!important;
+  box-shadow:inset 0 2px 0 #a1ffb449,0 12px 26px #0008;
+}
+body.mlg-overdrive.ml-body .ml-card{
+  background:linear-gradient(154deg,#254631,#15301f 51%,#0b2016)!important;
+  border:3px solid #45935c!important;
+  box-shadow:inset 0 2px 0 #d2ffdd48,0 7px 0 #14622d,0 22px 37px #0009!important;
+  color:#f1fff3!important;
+}
+body.mlg-overdrive.ml-body .ml-card b,
+body.mlg-overdrive.ml-body .ml-card h3{color:#f3fff5!important}
+body.mlg-overdrive.ml-body .ml-card p{color:#c4e3cd!important}
+body.mlg-overdrive.ml-body .ml-card .ml-chip{
+  background:#01e427!important;color:#07230c!important;border-color:#9effab!important;
+}
+body.mlg-overdrive.ml-body .ml-card .ml-arrow{background:#baffc6!important;color:#093218!important;border-color:#48b961!important}
+body.mlg-overdrive.ml-body .ml-mini{
+  background:linear-gradient(155deg,#23543b,#123221 57%,#0a2217)!important;
+  border:2px solid #478e5f!important;
+  box-shadow:inset 0 2px 0 #b6f9c44f,0 6px 0 #1b683b,0 15px 26px #0009!important;
+}
+body.mlg-overdrive.ml-body .ml-mini b{color:#f0fff4!important}
+body.mlg-overdrive.ml-body .ml-mini span{color:#c6e6d0!important}
+/* Minecraft article pages keep legible light green reading plates. */
+body.mlg-overdrive.ml-body :is(.ency-panel,.ency-section,.tool-panel,.tool-article,.tool-index-card,
+.rare-panel,.rare-feature,.rare-card,.upd-panel,.upd-feature,.upd-history-card,.mlg-article section){
+  background:linear-gradient(155deg,#f0fff3 0%,#d9efdf 100%)!important;
+  border-color:#79b38a!important;
+  box-shadow:inset 0 2px 0 #fff,0 7px 0 #448659,0 20px 34px #001d0b8c!important;
+}
+body.mlg-overdrive.ml-body :is(.ency-category,.ency-item-link,.tool-link,.upd-archive-row,.upd-history-tab){
+  background:linear-gradient(150deg,#eaffed,#cfefd8)!important;
+  border-color:#91be9d!important;
+}
+body.mlg-overdrive.ml-body :is(.ency-panel,.ency-section,.tool-panel,.tool-article,.rare-panel,.upd-panel,.mlg-article section) :is(h2,h3,p,li){
+  text-shadow:none!important;
+}
+body.mlg-overdrive.ml-body :is(.rare-hero,.ency-hero,.tool-hero,.upd-hero){
+  border-bottom-color:#02bd40!important;
+  box-shadow:inset 0 2px 0 #ffffff69,0 7px 0 #0c572b,0 20px 34px #001f0c88!important;
+}
+/* ROBLOX: ultraviolet + deep indigo interactive field, violet reading plates. */
+body.mlg-overdrive.rb-body .rb-hero{
+  background:linear-gradient(118deg,#120c2c,#342071 61%,#140d3b)!important;
+  box-shadow:inset 0 2px 0 #d4b9ff38,0 13px 0 #38207a,0 27px 39px #000a!important;
+  border-bottom-color:#ac80ff!important;
+}
+body.mlg-overdrive.rb-body :is(.rb-mode-btn,.rb-game){
+  background:linear-gradient(155deg,#362759,#211a42 61%,#15112f)!important;
+  border-color:#8067c2!important;
+  box-shadow:inset 0 2px 0 #e9d7ff48,0 6px 0 #4e3b8e,0 17px 29px #0008!important;
+  color:#f8f4ff!important;
+}
+body.mlg-overdrive.rb-body .rb-mode-btn span{color:#fff!important}
+body.mlg-overdrive.rb-body .rb-mode-btn small{color:#d5c6fa!important}
+body.mlg-overdrive.rb-body .rb-game :is(h3,strong,b){color:#f5efff!important}
+body.mlg-overdrive.rb-body .rb-game :is(p,small){color:#d1c8e8!important}
+body.mlg-overdrive.rb-body .rb-active-row{
+  background:linear-gradient(155deg,#f5efff,#e0d2fa)!important;
+  border-color:#967bc8!important;
+  box-shadow:inset 0 2px 0 #fff,0 5px 0 #7053a8,0 18px 29px #09051a8e!important;
+}
+body.mlg-overdrive.rb-body .rb-active-row:nth-child(-n+3){
+  background:linear-gradient(110deg,#f1e4ff,#d7baff)!important;
+  border-color:#a27add!important;
+}
+body.mlg-overdrive.rb-body :is(.rb-seo-panel,.rb-seo-article,.rb-seo-closing){
+  background:linear-gradient(150deg,#f4edff,#e1d7f6)!important;
+  border-color:#a38fca!important;
+  box-shadow:inset 0 2px 0 #fff,0 6px 0 #816cac,0 18px 30px #09051a7d!important;
+}
+body.mlg-overdrive.rb-body .rb-seo-related a{
+  background:linear-gradient(180deg,#e9deff,#d3c2f5)!important;
+  border-color:#a18aca!important;
+}
+/* DEVICES: night blue chassis with cyan electronics, coral/magenta reflections. */
+body.mlg-overdrive.dv-body.device-hub .dv-hero{
+  background:
+    radial-gradient(circle at 90% 18%,rgba(255,96,125,.30),transparent 39%),
+    radial-gradient(circle at 15% 0%,rgba(64,209,255,.31),transparent 52%),
+    linear-gradient(125deg,#112940,#15213c 52%,#1b203c)!important;
+  border-bottom-color:#60c7f1!important;
+  box-shadow:inset 0 2px 0 #d9f4ff45,0 12px 0 #173b59,0 28px 38px #0009!important;
+}
+body.mlg-overdrive.dv-body.device-hub .dv-hero :is(h1,.dv-lead){color:#f2faff!important}
+body.mlg-overdrive.dv-body.device-hub .dv-hero .dv-lead{color:#c8dded!important}
+body.mlg-overdrive.dv-body .dv-kicker{color:#68daff!important}
+body.mlg-overdrive.dv-body .dv-section :is(.dv-section-title,.dv-section-lead){
+  color:#eaf7ff!important;text-shadow:0 2px 10px #0008;
+}
+body.mlg-overdrive.dv-body .dv-section .dv-section-lead{color:#c8d8eb!important}
+body.mlg-overdrive.dv-body.device-hub .dv-topic{
+  background:linear-gradient(155deg,#2a4059,#1c2d49 56%,#121f35)!important;
+  border:3px solid #477b9c!important;
+  box-shadow:inset 0 2px 0 #e4f6ff56,0 7px 0 #236080,0 20px 35px #0009!important;
+  color:#f4faff!important;
+}
+body.mlg-overdrive.dv-body.device-hub .dv-topic .dv-topic-body h3,
+body.mlg-overdrive.dv-body.device-hub .dv-topic h3{color:#f4faff!important}
+body.mlg-overdrive.dv-body.device-hub .dv-topic .dv-topic-body p,
+body.mlg-overdrive.dv-body.device-hub .dv-topic p{color:#d0deee!important}
+body.mlg-overdrive.dv-body.device-hub .dv-topic .dv-link{
+  background:linear-gradient(180deg,#ffca8f,#ff9a61)!important;
+  border-color:#ffdab3!important;color:#301b10!important;
+}
+body.mlg-overdrive.dv-body.ranking-page .rank-item{
+  background:linear-gradient(155deg,#eff7ff,#d8e5f5)!important;
+  border-color:#85a6c8!important;
+  box-shadow:inset 0 2px 0 #fff,0 7px 0 #4b749c,0 20px 33px #0009!important;
+}
+body.mlg-overdrive.dv-body.ranking-page .rank-item:nth-child(1){
+  background:linear-gradient(152deg,#fff7dd,#f5e6b7)!important;
+  border-color:#c7a04c!important;
+  box-shadow:inset 0 2px 0 #fff,0 9px 0 #b18a41,0 23px 35px #000a!important;
+}
+body.mlg-overdrive.dv-body.ranking-page .rank-item .amazon-cta{
+  border-color:#9adaff!important;
+  background:linear-gradient(180deg,#2c8bdc,#1352aa)!important;
+}
+/* More decisive outline on all colorful surfaces. */
+body.mlg-overdrive :is(.portal-card,.ml-card,.ml-mini,.dv-topic,.rb-game,
+.ency-category,.ency-item-link,.rare-card,.rank-item,.rb-active-row):focus-visible{
+  outline:3px solid #ffde71!important;outline-offset:5px!important;
+}
+@media(max-width:720px){
+  body.mlg-overdrive .mlg-command-deck{box-shadow:inset 0 2px 0 #fff3,0 7px 0 #111a2a,0 15px 0 var(--cf-bezel),0 24px 38px #0008!important}
+  body.mlg-overdrive :is(.portal-card,.ml-card,.ml-mini,.dv-topic,.rank-item){
+    box-shadow:inset 0 2px 0 #fff4,0 5px 0 var(--cf-bezel),0 15px 28px #0008!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+ body.mlg-overdrive :is(.portal-card,.ml-card,.ml-mini,.dv-topic,.rank-item,.rb-mode-btn){transition:none!important;animation:none!important}
+}
