@@ -172,3 +172,38 @@ test("raised UI buttons preserve readable AA text contrast",()=>{
   assert.ok(contrast("#ffffff",color)>=4.5,surface+" has insufficient contrast");
  }
 });
+
+test("arcade overdrive is a distinct functional layer with keyboard and motion support",()=>{
+ const css=read("arcade-overdrive.css"),js=read("arcade-overdrive.js");
+ assert.match(css,/ARCADE OVERDRIVE v1/);
+ assert.match(css,/\.mlg-command-deck/);
+ assert.match(css,/\.mlg-deck-icon/);
+ assert.match(css,/\.mlg-deck-status/);
+ assert.match(css,/\.mlg-deck-action/);
+ assert.match(css,/\.mlg-read-progress/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
+ assert.match(css,/:focus-visible/);
+ assert.match(js,/requestAnimationFrame\(paintProgress\)/);
+ assert.match(js,/pointermove/);
+ assert.match(js,/if\(finePointer\?\.matches&&!reduced\?\.matches\)/);
+ assert.doesNotMatch(js,/\bfetch\(|localStorage|sessionStorage|XMLHttpRequest/);
+ const pages=["index.html","minecraft/index.html","minecraft/strategy/index.html",
+ "minecraft/strategy/updates/index.html","roblox/index.html","roblox/active-ranking.html",
+ "devices/index.html",...["gaming-pc","gaming-laptop","monitors","mice","keyboards","audio"].map(x=>"devices/"+x+".html")];
+ for(const page of pages){
+  const html=read(page);
+  assert.match(html,/<body\b[^>]*class="[^"]*\bmlg-overdrive\b[^"]*"/,"missing overdrive class on "+page);
+  assert.ok(html.includes('href="/arcade-overdrive.css?v=20261204arcade1"'),"missing arcade stylesheet "+page);
+  assert.ok(html.includes('src="/arcade-overdrive.js?v=20261204arcade1"'),"missing progress/light script "+page);
+ }
+ for(const [page,count] of [["index.html",3],["minecraft/index.html",3],["roblox/index.html",4],["devices/index.html",3]]){
+  const html=read(page),matches=[...html.matchAll(/class="mlg-deck-tile"/g)];
+  assert.equal(matches.length,count,"incorrect number of operational deck links in "+page);
+  assert.ok(html.includes('class="mlg-deck-status"'),"missing readable status cue in "+page);
+ }
+ let depth=0;
+ const cleaned=css.replace(/\/\*[\s\S]*?\*\//g,"").replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,'""');
+ for(const ch of cleaned){if(ch==="{")depth++;if(ch==="}"){depth--;assert.ok(depth>=0,"arcade CSS has extra closing brace")}}
+ assert.equal(depth,0,"arcade CSS braces balanced");
+ require("node:child_process").execFileSync(process.execPath,["--check",path.join(__dirname,"..","arcade-overdrive.js")],{stdio:"pipe"});
+});
