@@ -193,7 +193,7 @@ test("arcade overdrive is a distinct functional layer with keyboard and motion s
  for(const page of pages){
   const html=read(page);
   assert.match(html,/<body\b[^>]*class="[^"]*\bmlg-overdrive\b[^"]*"/,"missing overdrive class on "+page);
-  assert.ok(html.includes('href="/arcade-overdrive.css?v=20261204arcade1"'),"missing arcade stylesheet "+page);
+  assert.ok(html.includes('href="/arcade-overdrive.css?v=20261204arcade2"'),"missing arcade stylesheet "+page);
   assert.ok(html.includes('src="/arcade-overdrive.js?v=20261204arcade1"'),"missing progress/light script "+page);
  }
  for(const [page,count] of [["index.html",3],["minecraft/index.html",3],["roblox/index.html",4],["devices/index.html",3]]){
@@ -206,4 +206,26 @@ test("arcade overdrive is a distinct functional layer with keyboard and motion s
  for(const ch of cleaned){if(ch==="{")depth++;if(ch==="}"){depth--;assert.ok(depth>=0,"arcade CSS has extra closing brace")}}
  assert.equal(depth,0,"arcade CSS braces balanced");
  require("node:child_process").execFileSync(process.execPath,["--check",path.join(__dirname,"..","arcade-overdrive.js")],{stdio:"pipe"});
+});
+
+test("extended overdrive tools preserve core content and accessibility",()=>{
+ const css=read("arcade-overdrive.css");
+ assert.match(css,/OVERDRIVE BONUS: immersive individual tools/);
+ for(const selector of [".ency-search-wrap",".ml-i-panel",".st-card",".sc-input-panel",
+                         ".fs-area",".md-tile",".rb-seo-panel",".pc-quiz-card"]){
+  assert.ok(css.includes(selector),"missing physical surface "+selector);
+ }
+ const pages=[
+  "minecraft/strategy/rare-mobs/index.html","minecraft/mod-ranking.html",
+  "minecraft/tools/material-planner.html","minecraft/strategy/slime-chunks/index.html",
+  "minecraft/strategy/farm-designer/index.html","roblox/horror-games.html",
+  "roblox/raising-games.html","devices/pc-diagnosis.html"
+ ];
+ for(const page of pages){
+  const html=read(page);
+  assert.match(html,/<body\b[^>]*class="[^"]*\bmlg-depth-ui\b[^"]*\bmlg-overdrive\b[^"]*"/,"missing physical design scope "+page);
+  assert.ok(html.includes('href="/arcade-overdrive.css?v=20261204arcade2"'),"missing latest themed CSS "+page);
+  assert.ok(html.includes('src="/arcade-overdrive.js?v=20261204arcade1"'),"missing progress UI "+page);
+  assert.ok(html.includes("ad-review-gate.js")||html.includes("ad-system.js")||html.includes("top-ad-loader.js"),"ad loader missing "+page);
+ }
 });
