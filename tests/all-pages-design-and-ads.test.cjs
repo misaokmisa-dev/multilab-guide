@@ -24,7 +24,7 @@ test("all non-redirect HTML files use overdrive, and all public content has an a
   count++;
   assert.match(html,/<body\b[^>]*class=["'][^"']*\bmlg-depth-ui\b[^"']*\bmlg-overdrive\b[^"']*["']/i,rel+" lacks design scope");
   assert.ok(html.includes("/design-depth.css?v=20261204depth2"),rel+" lacks base depth CSS");
-  assert.ok(html.includes("/arcade-overdrive.css?v=20261204chromatic1"),rel+" lacks full arcade design CSS");
+  assert.ok(html.includes("/arcade-overdrive.css?v=20261204chromatic2"),rel+" lacks full arcade design CSS");
   assert.ok(html.includes("/arcade-overdrive.js?v=20261204arcade1"),rel+" lacks feedback JS");
   if(!rel.startsWith("admin/")){
    assert.match(html,/ad-review-gate\.js|adm\.shinobi\.jp\/s\/|\/ad-system\.js|data-admax-id\s*=/i,rel+" has no actual publisher ad loading path");
