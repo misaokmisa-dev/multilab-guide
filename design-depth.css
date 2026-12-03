@@ -1,0 +1,326 @@
+/*
+ MULTI LAB GUIDE · Layered interface / 2026-12-04
+ "Heavy" means spatial structure and tactile controls, not extra visual noise.
+ Scope this sheet to .mlg-depth-ui so ads, content data and unrelated tools
+ retain their original behaviors. Keep keyboard focus and reduced motion intact.
+*/
+.mlg-depth-ui{
+  --depth-ease:cubic-bezier(.2,.8,.2,1);
+  --depth-line:#d1dbe7;
+  --depth-floor:#c9d5e4;
+  --depth-shadow:rgba(15,35,64,.18);
+  --depth-light:rgba(255,255,255,.96);
+  --depth-accent:#287cf0;
+  --depth-accent-dark:#154384;
+}
+.mlg-depth-ui.ml-body{
+  --depth-floor:#b1d6ba;--depth-shadow:rgba(9,60,30,.17);
+  --depth-accent:#01e427;--depth-accent-dark:#066f28;
+}
+.mlg-depth-ui.rb-body{
+  --depth-floor:#c6b9ea;--depth-shadow:rgba(55,25,107,.18);
+  --depth-accent:#9e76f8;--depth-accent-dark:#482a92;
+}
+.mlg-depth-ui.dv-body{
+  --depth-floor:#ddc9c9;--depth-shadow:rgba(66,33,62,.18);
+  --depth-accent:#e65f38;--depth-accent-dark:#93402c;
+}
+/* The ground plane: broad, low contrast lighting and a faint physical grid. */
+body.mlg-depth-ui:not(.rb-body):not(.dv-body):not(.ml-body){
+  background-color:#e9f0f9;
+  background-image:
+    radial-gradient(ellipse 950px 600px at 12% 7%,rgba(196,222,251,.64),transparent 78%),
+    radial-gradient(ellipse 740px 530px at 96% 35%,rgba(222,217,252,.48),transparent 82%),
+    linear-gradient(180deg,#eef4fb 0%,#e7eef7 70%,#edf3fb 100%);
+}
+body.mlg-depth-ui.ml-body{
+  background-color:#e8f3e9;
+  background-image:
+    radial-gradient(ellipse 1000px 580px at 4% 0%,#dcfce44a,transparent 75%),
+    linear-gradient(180deg,#eaf5eb,#e4f0e6 55%,#edf7ee);
+}
+body.mlg-depth-ui.rb-body{
+  background-color:#eef0fa!important;
+  background-image:radial-gradient(ellipse 800px 540px at 95% 8%,#e5dbff9c,transparent 78%),linear-gradient(180deg,#f3f3ff,#e8edf8)!important;
+}
+body.mlg-depth-ui.dv-body{
+  background-color:#f3edf0;
+  background-image:radial-gradient(ellipse 800px 540px at 96% 0%,#ffe0d3aa,transparent 78%),linear-gradient(180deg,#f7f1f0,#f3eef3);
+}
+/* Add direction and a structural accent to section headings. */
+.mlg-depth-ui :is(.ml-section h2,.dv-section-title,.rb-section-head h2,.section.wrap>h2,.section.alt h2){
+  position:relative;letter-spacing:-.045em;text-wrap:balance;
+}
+.mlg-depth-ui :is(.ml-section h2,.dv-section-title,.rb-section-head h2)::after{
+  content:"";display:block;width:58px;height:5px;max-width:38%;
+  margin:12px 0 14px;border-radius:4px;background:linear-gradient(90deg,var(--depth-accent),#ffffff44);
+  box-shadow:0 2px 0 var(--depth-accent-dark);
+}
+.mlg-depth-ui :is(.portal-card,.portal-mini a,.ml-card,.ml-mini,.dv-topic,.rb-game,.rb-mode-btn,.rb-active-row){
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .21s var(--depth-ease),box-shadow .21s var(--depth-ease),border-color .21s ease,filter .21s ease;
+}
+.mlg-depth-ui :is(.portal-card,.portal-mini a,.ml-card,.ml-mini,.dv-topic,.rb-game,.rb-mode-btn,.rb-active-row):focus-visible,
+.mlg-depth-ui :is(.ml-btn,.dv-btn,.rb-primary,.rb-secondary,.amazon-cta,.rank-tab,.rb-tab,.rb-active-visit):focus-visible{
+  outline:3px solid #ffc64b!important;outline-offset:5px!important;
+}
+/* HOME · inset glass lip + colored side wall + deeper action affordance. */
+.mlg-depth-ui .mlg-editorial-front{
+  background:linear-gradient(180deg,#f3f9ff 0%,#e7f1fc 100%)!important;
+  box-shadow:inset 0 2px 0 #fff, inset 0 -2px 0 #c2d4e9;
+  border-bottom:2px solid #d0dbe9;
+}
+.mlg-depth-ui .mlg-editorial-card{
+  position:relative;isolation:isolate;border:2px solid #cbdced!important;
+  background:linear-gradient(165deg,#fff 0%,#fcfdff 58%,#ecf5ff 100%);
+  box-shadow:inset 0 2px 0 #fff,0 6px 0 #bed2e7,0 17px 35px #26456624!important;
+  border-top-width:6px!important;border-radius:20px;
+}
+.mlg-depth-ui .mlg-editorial-card:nth-child(2){box-shadow:inset 0 2px 0 #fff,0 6px 0 #b4dfc1,0 17px 35px #20533d24!important}
+.mlg-depth-ui .mlg-editorial-card:nth-child(3){box-shadow:inset 0 2px 0 #fff,0 6px 0 #d4c4f5,0 17px 35px #392a6524!important}
+.mlg-depth-ui .mlg-editorial-card h3{font-weight:950;letter-spacing:-.04em}
+.mlg-depth-ui .mlg-editorial-card>a,
+.mlg-depth-ui .mlg-direct-search-controls button{
+  border:1px solid #ffffff99;border-bottom:1px solid #0b526b!important;
+  background-image:linear-gradient(180deg,#2788a9,#145a79);
+  box-shadow:inset 0 2px 0 #ffffff4d,0 4px 0 #0c435c,0 10px 18px #143b572c!important;
+  font-weight:900;
+}
+.mlg-depth-ui .mlg-direct-item-search{
+  position:relative;
+  background:linear-gradient(130deg,#e5ffed 0%,#f8fffb 68%,#ecfaee 100%);
+  border:2px solid #3aaa60!important;
+  box-shadow:inset 0 2px 0 #fff,0 6px 0 #99d7ad,0 20px 38px #12542e24!important;
+  padding-block:23px;
+}
+.mlg-depth-ui .mlg-direct-search-controls input{
+  border:2px solid #6caa7d;
+  box-shadow:inset 0 3px 6px #0e352017,0 1px 0 #fff!important;
+  background:#fff;
+}
+.mlg-depth-ui .mlg-direct-search-controls input:focus{
+  border-color:#00882c;
+  box-shadow:inset 0 2px 4px #0c411519,0 0 0 3px #27db5c37!important;
+}
+.mlg-depth-ui .mlg-direct-search-controls button{
+  background-image:linear-gradient(180deg,#54f96d 0%,#01d82b 100%)!important;
+  border-color:#0ca23b!important;color:#092914!important;
+  box-shadow:inset 0 2px 0 #ffffff91,0 4px 0 #087c2a,0 10px 17px #084c1c25!important;
+}
+.mlg-depth-ui .portal-card{
+  border:2px solid #d8e3ef!important;
+  box-shadow:inset 0 1px 0 #fff,0 8px 0 var(--depth-floor),0 26px 45px var(--depth-shadow)!important;
+  border-radius:23px!important;transform-origin:center bottom;
+  background-image:linear-gradient(175deg,#fff,#f7faff)!important;
+}
+.mlg-depth-ui .portal-card.minecraft{--depth-floor:#9bd8a7;--depth-shadow:#0b5f3532;border-color:#4cb56c!important}
+.mlg-depth-ui .portal-card.roblox{--depth-floor:#c6b1f1;--depth-shadow:#3f218338;border-color:#a58bdc!important}
+.mlg-depth-ui .portal-card.devices{--depth-floor:#f6bda7;--depth-shadow:#9a401f32;border-color:#e79e7f!important}
+.mlg-depth-ui .portal-card .mlg-category-visual{
+  border-bottom:3px solid #ffffffd1;box-shadow:inset 0 -10px 25px #0a162738!important;
+  height:184px;isolation:isolate;
+}
+.mlg-depth-ui .portal-card .portal-action{
+  border:1px solid #fff8;border-bottom:1px solid #071b1440;
+  box-shadow:inset 0 2px 0 #ffffff8a,0 5px 0 #09441f,0 11px 18px #103c2542!important;
+  letter-spacing:.01em;
+}
+.mlg-depth-ui .portal-card.roblox .portal-action{box-shadow:inset 0 2px 0 #fff,0 5px 0 #9776d4,0 11px 18px #49328a2b!important}
+.mlg-depth-ui .portal-card.devices .portal-action{box-shadow:inset 0 2px 0 #ffa387,0 5px 0 #97391d,0 11px 18px #73321d2b!important}
+.mlg-depth-ui .portal-mini a{
+  border:2px solid #cad8eb!important;
+  background:linear-gradient(160deg,#fff,#edf4ff);
+  box-shadow:inset 0 2px 0 #fff,0 5px 0 #b8cee9,0 13px 23px #233f6520!important;
+  min-height:131px;
+}
+/* MINECRAFT · framed hero, raised content panels and a real press depth. */
+.mlg-depth-ui.ml-body .ml-hero{
+  border-bottom:6px solid #267d3b!important;
+  box-shadow:inset 0 -4px 0 #01e42780,0 16px 30px #183d2633;
+}
+.mlg-depth-ui.ml-body .ml-hero .ml-btn:not(.ml-btn-alt){
+  background:linear-gradient(180deg,#64ff85,#01e427)!important;
+  border:2px solid #aaffb7!important;
+  box-shadow:inset 0 2px 0 #fff9,0 5px 0 #097c2b,0 13px 25px #0b672b65!important;
+  color:#082b10!important;font-weight:950;letter-spacing:.01em;
+}
+.mlg-depth-ui.ml-body .ml-hero .ml-btn-alt{
+  box-shadow:inset 0 2px 0 #fff,0 4px 0 #9fc2a9,0 10px 19px #153a2b3a!important;
+}
+.mlg-depth-ui.ml-body .ml-card{
+  position:relative;
+  border:2px solid #b6d6be!important;
+  background:linear-gradient(165deg,#fff,#f8fff8 55%,#eaffed);
+  box-shadow:inset 0 2px 0 #fff,0 7px 0 #9ecaab,0 19px 35px #0e582b27!important;
+  padding:30px;border-radius:20px;
+}
+.mlg-depth-ui.ml-body .ml-card::after{
+  content:"";position:absolute;top:0;right:20px;width:50px;height:5px;
+  border-radius:0 0 6px 6px;background:#01e427;box-shadow:0 3px 12px #01e4275c;
+  pointer-events:none;
+}
+.mlg-depth-ui.ml-body .ml-card .ml-arrow{
+  background:linear-gradient(180deg,#e4ffe8,#c8fbd3);
+  border:1px solid #94d9a3;
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #a0d0aa!important;
+  color:#123f21;min-height:46px;
+}
+.mlg-depth-ui.ml-body .ml-mini{
+  background:linear-gradient(160deg,#fff,#eff9f0);
+  border:2px solid #c0dcc6!important;
+  box-shadow:inset 0 2px 0 #fff,0 5px 0 #b0d5b9,0 14px 25px #155a2d1d!important;
+  min-height:132px;
+}
+.mlg-depth-ui.ml-body .ml-world-score-banner{
+  border:3px solid #7de46b!important;
+  box-shadow:inset 0 2px 0 #d2ffac7d,0 7px 0 #176a33,0 23px 45px #092b1c54!important;
+}
+/* ROBLOX · deeper ranking mode tabs, raised game rows and layered cover frames. */
+.mlg-depth-ui.rb-body .rb-hero{
+  border-bottom:5px solid #4b2a9a;
+  box-shadow:inset 0 -2px 0 #b79fff70,0 18px 34px #1b104856;
+}
+.mlg-depth-ui.rb-body .rb-mode-btn{
+  border:2px solid #ac98d5!important;
+  border-radius:18px;background:linear-gradient(180deg,#fff,#f1ebff);
+  box-shadow:inset 0 2px 0 #fff,0 6px 0 #b7a6da,0 14px 28px #42267d29!important;
+}
+.mlg-depth-ui.rb-body .rb-mode-btn.is-active{
+  background:linear-gradient(155deg,#6843be,#241349)!important;
+  border:2px solid #b59bff!important;color:#fff;
+  box-shadow:inset 0 2px 0 #d5c6ff87,0 6px 0 #4e3288,0 14px 31px #29105657!important;
+}
+.mlg-depth-ui.rb-body .rb-active-row{
+  border:2px solid #c8c5e7!important;border-radius:17px;
+  box-shadow:inset 0 2px 0 #fff,0 5px 0 #c1bfde,0 13px 24px #2421581d!important;
+}
+.mlg-depth-ui.rb-body .rb-active-row:nth-child(-n+3){
+  background:linear-gradient(100deg,#fff,#f4edff);
+  border-color:#b69bea!important;
+  box-shadow:inset 0 2px 0 #fff,0 5px 0 #b49ddd,0 16px 28px #3e207a2a!important;
+}
+.mlg-depth-ui.rb-body .rb-active-icon{
+  border:2px solid #fff;box-shadow:0 3px 0 #a9a2d2,0 9px 15px #21175330;
+}
+.mlg-depth-ui.rb-body .rb-active-visit{
+  border:1px solid #ac8afd;
+  background:linear-gradient(180deg,#9261f8,#5b35b4);
+  box-shadow:inset 0 2px 0 #fff5,0 4px 0 #392272,0 9px 16px #34235f37;
+  min-height:46px;
+}
+.mlg-depth-ui.rb-body .rb-game{
+  border:2px solid #c6c9e8;border-radius:18px;
+  box-shadow:inset 0 2px 0 #fff,0 5px 0 #c2c0df,0 16px 27px #21174a24;
+}
+.mlg-depth-ui.rb-body .rb-cover{border-right:3px solid #eeeeff}
+.mlg-depth-ui.rb-body .rb-primary{
+  background:linear-gradient(180deg,#a47cff,#6740da)!important;
+  border:2px solid #cbb5ff;
+  box-shadow:inset 0 2px 0 #ffffff69,0 5px 0 #382276,0 12px 25px #0d0a325c!important;
+}
+/* DEVICES · tangible product shelves rather than flat brochure tiles. */
+.mlg-depth-ui.dv-body.device-hub .dv-hero{
+  border-bottom:5px solid #dfb8a7;
+  box-shadow:inset 0 -2px 0 #fff,0 13px 24px #52283222;
+}
+.mlg-depth-ui.dv-body.device-hub .dv-topic{
+  border:2px solid #d5b8b6!important;border-radius:20px!important;
+  background:linear-gradient(170deg,#fff,#fff 62%,#fff3ec);
+  box-shadow:inset 0 2px 0 #fff,0 7px 0 #d5b6b0,0 21px 34px #4c273f2c!important;
+  padding-bottom:22px;
+}
+.mlg-depth-ui.dv-body.device-hub .dv-topic>.dv-topic-image{
+  background:linear-gradient(145deg,#fff,#f4f0f0);
+  border-bottom:2px solid #e2cfca;
+  box-shadow:inset 0 4px 12px #502b2610;
+}
+.mlg-depth-ui.dv-body.device-hub .dv-topic .dv-link{
+  border:1px solid #e8ab91;
+  background:linear-gradient(180deg,#fff1e9,#f9d6c6);
+  box-shadow:inset 0 2px 0 #fff,0 4px 0 #e5ab95!important;
+  color:#682718!important;min-height:47px;
+}
+.mlg-depth-ui.dv-body .dv-btn:not(.secondary){
+  background:linear-gradient(180deg,#f58c5a,#d64c27)!important;
+  border:2px solid #ffc9aa;
+  box-shadow:inset 0 2px 0 #fff7,0 5px 0 #8f351e,0 12px 23px #69352241!important;
+}
+.mlg-depth-ui.dv-body .dv-btn.secondary{
+  border:2px solid #dfc4b8;
+  box-shadow:inset 0 2px 0 #fff,0 4px 0 #cfb4aa,0 10px 17px #67423524!important;
+}
+/* Rankings · price stays neutral; rank 1 has a genuinely premium raised shelf. */
+.mlg-depth-ui.ranking-page .rank-item{
+  border:2px solid #cad6e8;border-radius:17px!important;
+  background:linear-gradient(172deg,#fff 0%,#fff 75%,#f4f8fe 100%);
+  box-shadow:inset 0 2px 0 #fff,0 6px 0 #c3d3e8,0 16px 31px #16334d2a!important;
+}
+.mlg-depth-ui.ranking-page .rank-item:nth-child(1){
+  border:2px solid #d9b46c!important;
+  background:linear-gradient(168deg,#fffdf4,#fff 42%,#fff7dd);
+  box-shadow:inset 0 2px 0 #fff,0 7px 0 #dfc47e,0 21px 34px #795b242a!important;
+}
+.mlg-depth-ui.ranking-page .rank-chip{
+  border:1px solid #ffffffa0;
+  box-shadow:inset 0 1px 0 #ffffff77,0 3px 0 #161b2b60,0 7px 11px #071b2840!important;
+}
+.mlg-depth-ui.ranking-page .rank-image{
+  border:1px solid #d8e2ed;border-radius:12px;
+  box-shadow:inset 0 3px 9px #0e294112;
+}
+.mlg-depth-ui.ranking-page .rank-details .rank-amazon-meta{
+  border:1px solid #d8e1ec!important;border-radius:10px;
+  box-shadow:inset 0 1px 0 #fff,0 2px 0 #e6edf4;
+}
+.mlg-depth-ui.ranking-page .amazon-cta{
+  border:1px solid #acd7ff;
+  background:linear-gradient(180deg,#267cfa,#0450b9)!important;
+  box-shadow:inset 0 2px 0 #ffffff68,0 5px 0 #073472,0 11px 18px #103b7536!important;
+  min-height:47px;
+}
+.mlg-depth-ui.ranking-page .rank-tab.selected{
+  background:linear-gradient(180deg,#317ff1,#064fae)!important;
+  border-color:#397de2;
+  box-shadow:inset 0 1px 0 #ffffff55,0 3px 0 #083971!important;
+}
+/* Actual tactile feedback: top surface lowers, underside contracts. */
+@media(hover:hover) and (pointer:fine){
+ .mlg-depth-ui :is(.portal-card,.ml-card,.ml-mini,.dv-topic,.rb-game,.rb-active-row):hover{
+   transform:translateY(-4px)!important;filter:saturate(1.05);
+ }
+ .mlg-depth-ui .portal-card:hover .mlg-category-visual img{transform:scale(1.045)}
+ .mlg-depth-ui .portal-mini a:hover{transform:translateY(-3px)!important}
+ .mlg-depth-ui .mlg-editorial-card:hover{transform:translateY(-2px)}
+ .mlg-depth-ui.ranking-page .rank-item:hover{transform:translateY(-4px)!important;border-color:#6797e0!important}
+}
+.mlg-depth-ui :is(.portal-card,.ml-card,.ml-mini,.dv-topic,.portal-mini a,.rb-mode-btn,.rb-game,.rb-active-visit,.amazon-cta,.dv-btn,.ml-btn,.rb-primary,.rb-secondary,.mlg-editorial-card>a,.mlg-direct-search-controls button):active{
+  transform:translateY(3px)!important;filter:brightness(.985);
+  transition-duration:.09s!important;
+}
+.mlg-depth-ui .portal-card:active{box-shadow:inset 0 2px 3px #00000015,0 2px 0 var(--depth-floor),0 8px 16px var(--depth-shadow)!important}
+.mlg-depth-ui.ml-body .ml-card:active{box-shadow:inset 0 2px 4px #0a531019,0 2px 0 #9ecaab,0 9px 18px #0e582b27!important}
+.mlg-depth-ui.dv-body.device-hub .dv-topic:active{box-shadow:inset 0 2px 4px #71381f1b,0 2px 0 #d5b6b0,0 9px 20px #4c273f24!important}
+.mlg-depth-ui.rb-body .rb-mode-btn:active{box-shadow:inset 0 2px 3px #04001038,0 2px 0 #8374b5!important}
+.mlg-depth-ui.ranking-page .amazon-cta:active{box-shadow:inset 0 2px 4px #07234b4d,0 1px 0 #073472!important}
+/* Force no animations for visitors who request it. Keep the depth, remove motion. */
+@media(prefers-reduced-motion:reduce){
+ .mlg-depth-ui :is(.portal-card,.portal-mini a,.ml-card,.ml-mini,.dv-topic,.rb-game,.rb-mode-btn,.rb-active-row,
+ .mlg-editorial-card,.mlg-editorial-card>a,.amazon-cta,.rank-tab,.dv-btn,.ml-btn,.rb-primary,.rb-secondary){
+   animation:none!important;transition:none!important;
+ }
+ .mlg-depth-ui :is(.portal-card,.portal-mini a,.ml-card,.ml-mini,.dv-topic,.rb-game,.rb-mode-btn,.rb-active-row,
+ .mlg-editorial-card,.mlg-editorial-card>a,.amazon-cta,.rank-tab,.dv-btn,.ml-btn,.rb-primary,.rb-secondary):hover,
+ .mlg-depth-ui :is(.portal-card,.portal-mini a,.ml-card,.ml-mini,.dv-topic,.rb-game,.rb-mode-btn,.rb-active-row):active{
+   transform:none!important;
+ }
+}
+/* Small screens: preserve readable action labels and prevent clipped sidewalls. */
+@media(max-width:700px){
+ .mlg-depth-ui .portal-card{min-height:0!important}
+ .mlg-depth-ui .portal-card .mlg-category-visual{height:155px}
+ .mlg-depth-ui .mlg-direct-item-search{padding:17px}
+ .mlg-depth-ui.ml-body .ml-card{padding:22px}
+ .mlg-depth-ui.ml-body .ml-mini{min-height:114px}
+ .mlg-depth-ui.dv-body.device-hub .dv-topic{padding-bottom:18px}
+ .mlg-depth-ui.ranking-page .rank-item{box-shadow:inset 0 2px 0 #fff,0 4px 0 #c3d3e8,0 10px 21px #16334d1d!important}
+}
