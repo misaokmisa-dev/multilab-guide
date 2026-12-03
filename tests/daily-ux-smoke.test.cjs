@@ -193,7 +193,7 @@ test("arcade overdrive is a distinct functional layer with keyboard and motion s
  for(const page of pages){
   const html=read(page);
   assert.match(html,/<body\b[^>]*class="[^"]*\bmlg-overdrive\b[^"]*"/,"missing overdrive class on "+page);
-  assert.ok(html.includes('href="/arcade-overdrive.css?v=20261204arcade3"'),"missing arcade stylesheet "+page);
+  assert.ok(html.includes('href="/arcade-overdrive.css?v=20261204chromatic1"'),"missing arcade stylesheet "+page);
   assert.ok(html.includes('src="/arcade-overdrive.js?v=20261204arcade1"'),"missing progress/light script "+page);
  }
  for(const [page,count] of [["index.html",3],["minecraft/index.html",3],["roblox/index.html",4],["devices/index.html",3]]){
@@ -224,9 +224,19 @@ test("extended overdrive tools preserve core content and accessibility",()=>{
  for(const page of pages){
   const html=read(page);
   assert.match(html,/<body\b[^>]*class="[^"]*\bmlg-depth-ui\b[^"]*\bmlg-overdrive\b[^"]*"/,"missing physical design scope "+page);
-  assert.ok(html.includes('href="/arcade-overdrive.css?v=20261204arcade3"'),"missing latest themed CSS "+page);
+  assert.ok(html.includes('href="/arcade-overdrive.css?v=20261204chromatic1"'),"missing latest themed CSS "+page);
   assert.ok(html.includes('src="/arcade-overdrive.js?v=20261204arcade1"'),"missing progress UI "+page);
   // Genre SEO landing pages intentionally have no ad slot: do not add ads to satisfy a test.
   if(!page.startsWith("roblox/"))assert.ok(html.includes("ad-review-gate.js")||html.includes("ad-system.js")||html.includes("top-ad-loader.js"),"ad loader missing "+page);
+ }
+});
+
+test("sitewide palette preserves dark shell, themed accent, and readable editorial material",()=>{
+ const css=read("arcade-overdrive.css");
+ assert.match(css,/CHROMATIC FOUNDRY V1/);
+ assert.match(css,/background-color:var\(--cf-night\)!important/);
+ for(const signal of ["#01e427","#ac7bff","#54d4ff",
+  ".mlg-editorial-front",".ml-card",".rb-mode-btn",".dv-topic",".ency-panel",".rank-item"]){
+  assert.ok(css.includes(signal),"missing color channel: "+signal);
  }
 });
