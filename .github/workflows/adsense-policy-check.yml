@@ -26,6 +26,10 @@ on:
       - 'devices/device-choice.css'
       - 'ad-system.css'
       - 'tests/daily-ux-smoke.test.cjs'
+      - 'tests/all-pages-design-and-ads.test.cjs'
+      - 'arcade-overdrive.css'
+      - 'arcade-overdrive.js'
+      - 'design-depth.css'
       - 'sitemap-search.js'
       - 'sitemap-search.css'
       - 'tests/adsense-item-consolidation.test.cjs'
@@ -48,3 +52,4 @@ jobs:
         run: |
           node tests/adsense-item-consolidation.test.cjs
           node tests/daily-ux-smoke.test.cjs
+          node tests/all-pages-design-and-ads.test.cjs
