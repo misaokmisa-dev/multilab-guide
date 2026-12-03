@@ -225,3 +225,91 @@ body.mlg-overdrive .mlg-spotlight:before{
  background:radial-gradient(ellipse 175px 130px at var(--od-x,50%) var(--od-y,30%),#ffffff24,transparent 98%);
  opacity:var(--od-light,0);transition:opacity .18s;
 }
+
+/* OVERDRIVE BONUS: immersive individual tools / articles
+   These scoping classes only exist on pages deliberately opting in. */
+body.mlg-overdrive.ml-body :is(.ency-search-wrap,.ml-i-panel,.st-card,.rare-quick-card,.sc-input-panel,.sc-outcome,.fs-area,.md-tile){
+ border:3px solid #91bfa0!important;border-radius:18px!important;
+ background-color:#f9fff9;
+ box-shadow:inset 0 2px 0 #fff,0 7px 0 #8ec09f,0 18px 32px #16482a31!important;
+}
+body.mlg-overdrive.ml-body :is(.st-card,.rare-quick-card,.md-tile){
+ transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s;
+}
+body.mlg-overdrive.ml-body :is(.ency-hero,.st-hero,.sc-hero,.fs-hero,.ml-i-hero,.md-hero){
+ border-bottom:5px solid #0f7a32!important;
+ box-shadow:inset 0 -2px 0 #01e427aa,0 11px 21px #122f1c2d;
+}
+body.mlg-overdrive.ml-body :is(.ency-section,.st-content,.fs-project-head,.md-rank-toolbar){
+ border-radius:17px;
+}
+body.mlg-overdrive.ml-body :is(.ency-button,.sc-search-btn,.fs-button,.md-primary,.md-search-clear){
+ min-height:46px;
+ border:2px solid #c2ffb9!important;border-radius:10px!important;
+ background:linear-gradient(180deg,#42fa68,#01cf2e)!important;
+ color:#0b3317!important;font-weight:950;
+ box-shadow:inset 0 2px 0 #fff7,0 4px 0 #077c2a,0 10px 17px #0d501f38!important;
+ transition:transform .16s,filter .16s,box-shadow .16s;
+}
+body.mlg-overdrive.ml-body :is(.ency-button,.sc-search-btn,.fs-button,.md-primary,.md-search-clear):active{
+ transform:translateY(3px)!important;
+ box-shadow:inset 0 2px 4px #084b1d66,0 1px 0 #077c2a!important;
+}
+body.mlg-overdrive.ml-body :is(.ency-button,.sc-search-btn,.fs-button,.md-primary,.md-search-clear):focus-visible{
+ outline:3px solid #ffcf5f!important;outline-offset:4px!important;
+}
+/* Tools use a dark tray behind the form to mark a change in interaction mode. */
+body.mlg-overdrive.ml-body :is(.rare-search-controls,.sc-fields,.ml-i-search,.fs-control-grid){
+ border-radius:16px;
+}
+body.mlg-overdrive.ml-body :is(.ml-i-panel,.sc-input-panel,.fs-area) :is(input:not([type="checkbox"]),select){
+ border:2px solid #76a984!important;min-height:44px;border-radius:10px;
+ box-shadow:inset 0 2px 6px #184b2b1f;
+}
+body.mlg-overdrive.rb-body.rb-seo-page :is(.rb-seo-panel,.rb-seo-article,.rb-seo-closing){
+ border:3px solid #c4b6e5!important;
+ border-radius:19px!important;
+ background:linear-gradient(145deg,#fff,#fbf7ff);
+ box-shadow:inset 0 2px 0 #fff,0 7px 0 #b4a5de,0 17px 33px #3120522d!important;
+}
+body.mlg-overdrive.rb-body.rb-seo-page .rb-seo-hero{
+ border-bottom:5px solid #613ca6;
+ box-shadow:inset 0 -2px 0 #ccb5ffaa,0 12px 24px #1c164b45!important;
+}
+body.mlg-overdrive.rb-body.rb-seo-page .rb-active-visit{
+ min-height:45px;
+ border:2px solid #9a7cde;
+ border-radius:12px;
+ background:linear-gradient(180deg,#a786ff,#643ac7);
+ box-shadow:inset 0 2px 0 #fff6,0 4px 0 #42258b,0 10px 15px #3c248142!important;
+}
+body.mlg-overdrive.dv-body.pc-diag :is(.pc-quiz-card,.pc-detail,.pc-results){
+ border:3px solid #d6ada8!important;
+ border-radius:20px!important;
+ background:linear-gradient(160deg,#fff,#fff8f5);
+ box-shadow:inset 0 2px 0 #fff,0 8px 0 #cea7a4,0 18px 29px #482c3b35!important;
+}
+body.mlg-overdrive.dv-body.pc-diag .pc-diag-hero{
+ border-bottom:5px solid #bd6c4b;
+ box-shadow:inset 0 -2px 0 #ffe5cb,0 11px 25px #653b3836;
+}
+body.mlg-overdrive.dv-body.pc-diag :is(.pc-next,.pc-repeat){
+ min-height:47px;border-radius:12px!important;
+ box-shadow:inset 0 2px 0 #fff7,0 4px 0 #8f3f2b,0 10px 16px #542f3140!important;
+ transition:transform .17s,box-shadow .17s;
+}
+body.mlg-overdrive.dv-body.pc-diag :is(.pc-next,.pc-repeat):active{
+ transform:translateY(3px)!important;
+ box-shadow:inset 0 2px 4px #4f281c4a,0 1px 0 #8f3f2b!important;
+}
+@media(hover:hover) and (pointer:fine){
+ body.mlg-overdrive.ml-body :is(.st-card,.rare-quick-card,.md-tile):hover{
+  transform:translateY(-3px);border-color:#01bd36!important;
+  box-shadow:inset 0 2px 0 #fff,0 10px 0 #8ec09f,0 23px 39px #16482a43!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.mlg-overdrive.ml-body :is(.st-card,.rare-quick-card,.md-tile,.ency-button,.sc-search-btn,.fs-button,.md-primary,.md-search-clear),
+ body.mlg-overdrive.dv-body.pc-diag :is(.pc-next,.pc-repeat){transition:none!important}
+ body.mlg-overdrive.ml-body :is(.st-card,.rare-quick-card,.md-tile):hover{transform:none!important}
+}
