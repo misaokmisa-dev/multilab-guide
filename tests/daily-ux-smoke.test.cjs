@@ -140,7 +140,8 @@ test("layered design uses real spatial hierarchy without breaking content",()=>{
   assert.match(html,/<body\b[^>]*class="[^"]*\bmlg-depth-ui\b[^"]*"/,"missing opt-in class on "+page);
   assert.ok(html.includes('href="/design-depth.css?v=20261204depth1"'),"missing final design sheet on "+page);
   assert.ok(html.indexOf("design-depth.css")<html.indexOf("</head>"),"CSS link outside head on "+page);
-  assert.ok(html.includes("ad-review-gate.js")||html.includes("ad-system.js")||html.includes("top-ad-loader.js"),"unexpected ad code loss on "+page);
+  // ROBLOX SEO ranking page intentionally has no publisher ad placement; preserve existing patterns, do not force ads there.
+  if(page!=="roblox/active-ranking.html")assert.ok(html.includes("ad-review-gate.js")||html.includes("ad-system.js")||html.includes("top-ad-loader.js"),"unexpected ad code loss on "+page);
  }
  let depth=0;
  const sansComments=css.replace(/\/\*[\s\S]*?\*\//g,"").replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,'""');
