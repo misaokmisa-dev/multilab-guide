@@ -82,7 +82,7 @@ body.mlg-depth-ui.dv-body{
 .mlg-depth-ui .mlg-editorial-card>a,
 .mlg-depth-ui .mlg-direct-search-controls button{
   border:1px solid #ffffff99;border-bottom:1px solid #0b526b!important;
-  background-image:linear-gradient(180deg,#2788a9,#145a79);
+  background-image:linear-gradient(180deg,#186b8a,#145a79);
   box-shadow:inset 0 2px 0 #ffffff4d,0 4px 0 #0c435c,0 10px 18px #143b572c!important;
   font-weight:900;
 }
@@ -126,7 +126,7 @@ body.mlg-depth-ui.dv-body{
   letter-spacing:.01em;
 }
 .mlg-depth-ui .portal-card.roblox .portal-action{box-shadow:inset 0 2px 0 #fff,0 5px 0 #9776d4,0 11px 18px #49328a2b!important}
-.mlg-depth-ui .portal-card.devices .portal-action{box-shadow:inset 0 2px 0 #ffa387,0 5px 0 #97391d,0 11px 18px #73321d2b!important}
+.mlg-depth-ui .portal-card.devices .portal-action{background:#b9381c!important;color:#fff!important;box-shadow:inset 0 2px 0 #ffa387,0 5px 0 #97391d,0 11px 18px #73321d2b!important}
 .mlg-depth-ui .portal-mini a{
   border:2px solid #cad8eb!important;
   background:linear-gradient(160deg,#fff,#edf4ff);
@@ -204,7 +204,7 @@ body.mlg-depth-ui.dv-body{
 }
 .mlg-depth-ui.rb-body .rb-active-visit{
   border:1px solid #ac8afd;
-  background:linear-gradient(180deg,#9261f8,#5b35b4);
+  background:linear-gradient(180deg,#7146c5,#5b35b4);
   box-shadow:inset 0 2px 0 #fff5,0 4px 0 #392272,0 9px 16px #34235f37;
   min-height:46px;
 }
@@ -214,7 +214,7 @@ body.mlg-depth-ui.dv-body{
 }
 .mlg-depth-ui.rb-body .rb-cover{border-right:3px solid #eeeeff}
 .mlg-depth-ui.rb-body .rb-primary{
-  background:linear-gradient(180deg,#a47cff,#6740da)!important;
+  background:linear-gradient(180deg,#6941be,#44228f)!important;
   border:2px solid #cbb5ff;
   box-shadow:inset 0 2px 0 #ffffff69,0 5px 0 #382276,0 12px 25px #0d0a325c!important;
 }
@@ -241,7 +241,7 @@ body.mlg-depth-ui.dv-body{
   color:#682718!important;min-height:47px;
 }
 .mlg-depth-ui.dv-body .dv-btn:not(.secondary){
-  background:linear-gradient(180deg,#f58c5a,#d64c27)!important;
+  background:linear-gradient(180deg,#bb451f,#8e2e19)!important;
   border:2px solid #ffc9aa;
   box-shadow:inset 0 2px 0 #fff7,0 5px 0 #8f351e,0 12px 23px #69352241!important;
 }
@@ -274,7 +274,7 @@ body.mlg-depth-ui.dv-body{
 }
 .mlg-depth-ui.ranking-page .amazon-cta{
   border:1px solid #acd7ff;
-  background:linear-gradient(180deg,#267cfa,#0450b9)!important;
+  background:linear-gradient(180deg,#175cc0,#0450b9)!important;
   box-shadow:inset 0 2px 0 #ffffff68,0 5px 0 #073472,0 11px 18px #103b7536!important;
   min-height:47px;
 }
