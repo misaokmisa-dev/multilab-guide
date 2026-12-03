@@ -5,7 +5,7 @@ from pathlib import Path
 from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
 DEPTH="/design-depth.css?v=20261204depth2"
-CSS="/arcade-overdrive.css?v=20261204arcade3"
+CSS="/arcade-overdrive.css?v=20261204chromatic1"
 JS="/arcade-overdrive.js?v=20261204arcade1"
 AD_ID="8f484decc94c10e43e237e6221290bc5"
 AD_SLOT=('<aside class="as-slot as-inline-single mlg-auto-placed-ad" aria-label="広告">'
