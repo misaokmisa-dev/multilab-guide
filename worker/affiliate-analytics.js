@@ -21,6 +21,10 @@ async function auth(request,env) {
 export default {
  async fetch(request,env,ctx) {
   const url=new URL(request.url);
+  // Keep the former root-level gaming-PC URL working after the guide moved under /devices/.
+  // A permanent redirect preserves old bookmarks and external links without duplicating content.
+  if(url.pathname==='/gaming-pc.html' && (request.method==='GET'||request.method==='HEAD'))
+    return Response.redirect(new URL('/devices/gaming-pc',url),301);
   // Same-origin proxy for the five fixed official Minecraft result backgrounds.
   // It prevents browser canvas-export CORS failures; tier values are allowlisted,
   // never used to fetch an arbitrary user-supplied URL.
