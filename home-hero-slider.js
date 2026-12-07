@@ -11,7 +11,7 @@
  const statusLabel=root.querySelector(".mlg-home-autoplay-text");
  const pauseButton=root.querySelector("#mlg-home-pause");
  if(slides.length<2||steps.length!==slides.length||!viewport)return;
- const duration=2600;
+ const duration=7000;
  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches??false;
  root.style.setProperty("--mlg-cycle",duration+"ms");
  let index=0,userPaused=false,clock=null,hover=false,focused=false,gesture=null,settling=false,cleanup=null,suppressClickUntil=0;

@@ -9,6 +9,7 @@ on:
       - 'ad-system.css'
       - 'ad-system.js'
       - 'index.html'
+      - 'home-hero-slider.js'
       - 'tests/daily-quality-regressions.test.cjs'
       - '.github/workflows/daily-quality-regressions.yml'
   pull_request:
@@ -19,6 +20,7 @@ on:
       - 'ad-system.css'
       - 'ad-system.js'
       - 'index.html'
+      - 'home-hero-slider.js'
       - 'tests/daily-quality-regressions.test.cjs'
       - '.github/workflows/daily-quality-regressions.yml'
 permissions:
@@ -37,6 +39,7 @@ jobs:
           node --check roblox/app.js
           node --check roblox/active.js
           node --check devices/device-choice.js
+          node --check home-hero-slider.js
           node --check ad-system.js
       - name: Check all-page design and ad coverage
         run: python scripts/apply_overdrive_all_pages.py --check

@@ -11,6 +11,7 @@ test("Minecraft update summaries are dated and link to official changelogs",()=>
  assert.match(page,/Release Candidate 1/);
  assert.match(page,/50880648202509/);
  assert.match(page,/50854070328845/);
+ assert.match(detail,/deep-freeze-official-release-date/);
  assert.match(detail,/Deep Freeze系列Preview：26\.70\.26/);
  assert.match(detail,/別系列最新Preview：27\.0\.20/);
 });
@@ -20,6 +21,8 @@ test("item encyclopedia discloses Snapshot 7+ omissions before the first ad",()=
  assert.match(page,/Snapshot 7以降の追加要素/);
  assert.ok(page.indexOf("Snapshot 7以降")<page.indexOf('<aside class="as-slot as-inline-single"'));
  assert.match(page,/公式Snapshot 7/);
+ assert.match(page,/Java版26\.3までの正式実装情報/);
+ assert.doesNotMatch(page,/Minecraft Java 1\.21\.11のアイテム情報を基に/);
 });
 
 test("MOD pages scope their candidate set and expose a live refresh control",()=>{
@@ -28,6 +31,7 @@ test("MOD pages scope their candidate set and expose a live refresh control",()=
   assert.match(page,/Modrinth全体の最新TOP100ではありません/);
   assert.match(page,/id="md-refresh-downloads"/);
   assert.match(page,/aria-live="polite"/);
+  assert.match(page,/<option value="26\.4">26\.4（開発版）<\/option>/);
  }
  const js=read("minecraft/mod-ranking.js");
  assert.match(js,/function loadCompatibility\(key,force=false\)/);
@@ -60,7 +64,22 @@ test("device diagnosis is server-rendered in place and rankings disclose their m
   assert.match(page,/<title>[^<]*比較ランキング/);
   assert.match(page,/Amazonの最新レビュー評価は未確認の場合/);
   assert.match(page,/dv-ranking-method-note/);
+  assert.doesNotMatch(page,/rank-review-star-wrap|rank-review-star-base|★★★★★/);
+  assert.match(page,/rank-review-unavailable/);
  }
+});
+
+test("homepage carousel leaves enough time to read and respects reduced motion",()=>{
+ const slider=read("home-hero-slider.js");
+ assert.match(slider,/const duration=7000/);
+ assert.match(slider,/prefers-reduced-motion/);
+ assert.match(slider,/aria-pressed/);
+});
+
+test("audio affiliate hero uses the promoted partner brand image",()=>{
+ const audio=read("devices/audio.html");
+ assert.match(audio,/api\.myearfun\.com\/image\/product\/587ip79ofvy\.jpg/);
+ assert.match(audio,/EarFun公式「Air Pro 4」製品画像/);
 });
 
 test("fixed bottom ad reserves scroll space only when visible",()=>{
