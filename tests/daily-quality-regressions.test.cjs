@@ -41,7 +41,7 @@ test("ROBLOX static catalog is not blocked by optional stats and live calls time
  const active=read("roblox/active.js");
  const page=read("roblox/index.html");
  assert.match(app,/catalogPromise/);
- assert.match(app,/filter\\(x=>\\/\\^\\\\d\\+\\$\\/\\.test/);
+ assert.match(app,/filter\(x=>\/\^\\d\+\$\/\.test/);
  assert.match(app,/feedPromise/);
  assert.match(app,/fetchWithTimeout/);
  assert.match(active,/fetchWithTimeout/);
