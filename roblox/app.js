@@ -1,5 +1,6 @@
 "use strict";
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fetchWithTimeout=(url,options={},ms=12000)=>{const controller=new AbortController();const timer=window.setTimeout(()=>controller.abort(),ms);return fetch(url,{...options,signal:controller.signal}).finally(()=>window.clearTimeout(timer));};
 const state={tab:"week",genre:"all",party:"all",time:"all",query:"",limit:20, catalog:[],feed:null,bookmarks:new Set(),randomPick:null};
 const COLORS=["sky","pink","blue","violet","forest","red","yellow","dark","orange"];
 const safeString=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -72,8 +73,22 @@ function initControls(){
 
 }
 function reset(){state.query="";state.genre="all";state.party="all";state.time="all";state.limit=20;$("#rb-search").value="";$("#rb-genre").value="all";$("#rb-party").value="all";$("#rb-time").value="all";render()}
-Promise.all([
- fetch("/roblox/data/catalog.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("catalog "+r.status);return r.json()}),
- fetch("/roblox/data/state.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null)
-]).then(([catalog,feed])=>{state.catalog=(catalog.games||[]).filter(x=>/^\d+$/.test(String(x.placeId))&&x.name);state.feed=feed;initControls();const updated=feed?.updatedAt?new Date(feed.updatedAt):null;$("#freshness").textContent=updated&&!Number.isNaN(updated.valueOf())?"公開統計: "+updated.toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo"})+" 更新":"編集部選定: "+catalog.date+" 更新";render()}).catch(()=>{$("#freshness").textContent="データを読み込めませんでした";$("#rb-grid").innerHTML='<p class="rb-loading">ランキングを取得できませんでした。ページを再読み込みしてください。</p>'});
+const catalogPromise=fetchWithTimeout("/roblox/data/catalog.json",{cache:"no-cache"},12000).then(r=>{if(!r.ok)throw new Error("catalog "+r.status);return r.json()});
+const feedPromise=fetchWithTimeout("/roblox/data/state.json",{cache:"no-cache"},5000).then(r=>r.ok?r.json():null).catch(()=>null);
+catalogPromise.then(catalog=>{
+ state.catalog=(catalog.games||[]).filter(x=>/^\\d+$/.test(String(x.placeId))&&x.name);
+ state.feed=null;
+ initControls();
+ $("#freshness").textContent="公開統計を取得中…";
+ render();
+ return feedPromise.then(feed=>{
+  state.feed=feed;
+  const updated=feed?.updatedAt?new Date(feed.updatedAt):null;
+  $("#freshness").textContent=updated&&!Number.isNaN(updated.valueOf())?"公開統計: "+updated.toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo"})+" 更新":"編集部選定: "+catalog.date+" 更新";
+  render();
+ });
+}).catch(()=>{
+ $("#freshness").textContent="データを読み込めませんでした";
+ $("#rb-grid").innerHTML='<p class="rb-loading">ランキングを取得できませんでした。ページを再読み込みしてください。</p>';
+});
 })();

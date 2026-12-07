@@ -58,8 +58,8 @@
     const categories=document.querySelector('#categories');
     if(!hero||!categories||document.querySelector('.mlg-purpose'))return;
     const old=document.querySelector('section[aria-label="ゲーミングPCスペック診断"]');
-    if(old)old.remove(); // Retains old markup as no-JS fallback.
-    hero.after(diagnosisBanner(true));
+    // Keep the server-rendered fallback in place; moving/replacing it after hydration caused a visible layout jump.
+    if(!old)hero.after(diagnosisBanner(true));
     categories.after(makePurpose());
   }
   function specs(card){

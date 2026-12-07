@@ -1,0 +1,44 @@
+name: Daily quality regression checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'minecraft/**'
+      - 'roblox/**'
+      - 'devices/**'
+      - 'ad-system.css'
+      - 'ad-system.js'
+      - 'index.html'
+      - 'tests/daily-quality-regressions.test.cjs'
+      - '.github/workflows/daily-quality-regressions.yml'
+  pull_request:
+    paths:
+      - 'minecraft/**'
+      - 'roblox/**'
+      - 'devices/**'
+      - 'ad-system.css'
+      - 'ad-system.js'
+      - 'index.html'
+      - 'tests/daily-quality-regressions.test.cjs'
+      - '.github/workflows/daily-quality-regressions.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check changed JavaScript syntax
+        run: |
+          node --check minecraft/mod-ranking.js
+          node --check roblox/app.js
+          node --check roblox/active.js
+          node --check devices/device-choice.js
+          node --check ad-system.js
+      - name: Check all-page design and ad coverage
+        run: python scripts/apply_overdrive_all_pages.py --check
+      - name: Run regression tests
+        run: node --test tests/all-pages-design-and-ads.test.cjs tests/daily-quality-regressions.test.cjs

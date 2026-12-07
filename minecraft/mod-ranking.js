@@ -1,6 +1,6 @@
 /* Minecraft MOD ranking: 3 categories × 100 verified downloads,
  * 20 per page; browsable and shareable category/page URLs.
- * Counts sourced from a dated Modrinth snapshot, not user counts.
+ * Candidate sets are dated; current downloads/loaders are refreshed from Modrinth when available.
  */
 (() => {
 "use strict";
@@ -37,39 +37,65 @@ const compatCache=new Map();
 const compatReady=new Set();
 const compatPending=new Map();
 const compatErrors=new Map();
+const liveDownloadDates=new Map(),liveDownloadCounts=new Map(),liveDownloadErrors=new Map();
+const refreshDownloadsButton=document.getElementById("md-refresh-downloads");
 const allowedLoaders=new Set(["","fabric","forge","neoforge","quilt"]);
 function getVersion(){return versionSelect&&versionSelect.value?versionSelect.value:"";}
 function getLoader(){return loaderSelect&&loaderSelect.value?loaderSelect.value:"";}
 function isNarrowed(){return !!(search.value.trim()||getLoader()||getVersion());}
-function loadCompatibility(key){
- if(compatReady.has(key))return Promise.resolve();
+function loadCompatibility(key,force=false){
+ if(!force&&compatReady.has(key))return Promise.resolve();
  if(compatPending.has(key))return compatPending.get(key);
+ const wasReady=compatReady.has(key);
  compatErrors.delete(key);
+ liveDownloadErrors.delete(key);
  const unique=[...new Set((source[key]||[]).map(p=>p.slug).filter(Boolean))];
  const groups=[];
  for(let i=0;i<unique.length;i+=25)groups.push(unique.slice(i,i+25));
  const promise=Promise.all(groups.map(async ids=>{
   const url="https://api.modrinth.com/v2/projects?ids="+encodeURIComponent(JSON.stringify(ids));
-  const response=await fetch(url,{headers:{"Accept":"application/json"}});
-  if(!response.ok)throw Error("Modrinth: HTTP "+response.status);
-  const projects=await response.json();
-  if(!Array.isArray(projects))throw Error("Modrinth: invalid project list");
-  return projects;
+  const controller=new AbortController();
+  const timer=window.setTimeout(()=>controller.abort(),12000);
+  try{
+   const response=await fetch(url,{headers:{"Accept":"application/json"},cache:"no-cache",signal:controller.signal});
+   if(!response.ok)throw Error("Modrinth: HTTP "+response.status);
+   const projects=await response.json();
+   if(!Array.isArray(projects))throw Error("Modrinth: invalid project list");
+   return projects;
+  }finally{window.clearTimeout(timer);}
  })).then(groups=>{
   const metadata=new Map();
   groups.flat().forEach(p=>{
    if(p&&typeof p.slug==="string"){
+    const downloads=Number(p.downloads);
     metadata.set(p.slug.toLowerCase(),{
      versions:new Set(Array.isArray(p.game_versions)?p.game_versions:[]),
-     loaders:new Set(Array.isArray(p.loaders)?p.loaders:[])
+     loaders:new Set(Array.isArray(p.loaders)?p.loaders:[]),
+     downloads:Number.isFinite(downloads)?downloads:null
     });
    }
   });
+  let refreshed=0;
+  const rows=source[key]||[];
+  rows.forEach(item=>{
+   const live=metadata.get(String(item.slug).toLowerCase());
+   if(live&&Number.isFinite(live.downloads)){item.downloads=live.downloads;refreshed++;}
+  });
+  if(refreshed){
+   rows.sort((a,b)=>b.downloads-a.downloads);
+   liveDownloadDates.set(key,new Date().toISOString());
+   liveDownloadCounts.set(key,refreshed);
+   liveDownloadErrors.delete(key);
+  }else{
+   liveDownloadErrors.set(key,"Modrinth did not return download counts");
+  }
   compatCache.set(key,metadata);
   compatReady.add(key);
   compatErrors.delete(key);
  }).catch(e=>{
-  compatErrors.set(key,String(e&&e.message||e));
+  const message=String(e&&e.message||e);
+  if(!wasReady)compatErrors.set(key,message);
+  liveDownloadErrors.set(key,message);
  }).finally(()=>{
   compatPending.delete(key);
   if(category===key)render();
@@ -190,7 +216,22 @@ function render(){
   version?"Modrinthの公開対応バージョン情報で絞り込み中。配布ファイル・前提MODは各公式ページで確認してください。":
   getLoader()?"Modrinthの現在のローダー情報で絞り込み中。配布ファイル・依存関係は各公式ページで最終確認してください。":
   "カテゴリ・Minecraftバージョン・ローダーを組み合わせて探せます。";
- if(updated)updated.textContent="Modrinthの累計DL数｜"+snapshot.asOf.replaceAll("-","/")+" 取得";
+ if(updated){
+  const liveAt=liveDownloadDates.get(category),liveCount=liveDownloadCounts.get(category)||0;
+  const pending=compatPending.has(category),failed=liveDownloadErrors.has(category);
+  const savedDate=snapshot.asOf.replaceAll("-","/");
+  if(liveAt){
+   const dateText=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(liveAt));
+   updated.textContent="Modrinth最新累計DL数："+dateText+"取得（候補"+liveCount+"/100件）"+(pending?"・再取得中":failed?"・前回の再取得に失敗":"");
+  }else if(pending)updated.textContent="最新DL数を取得中…（保存値 "+savedDate+" を表示）";
+  else if(failed)updated.textContent="ライブ取得失敗：保存値 "+savedDate+" を表示";
+  else updated.textContent="保存スナップショット："+savedDate+"（最新値未取得）";
+ }
+ if(refreshDownloadsButton){
+  const pending=compatPending.has(category);
+  refreshDownloadsButton.disabled=pending;
+  refreshDownloadsButton.textContent=pending?"取得中…":"↻ 最新DL数を再取得";
+ }
  if(searchClear)searchClear.hidden=!search.value.trim();
  pagers.forEach(p=>renderPager(p,total,page));
  list.replaceChildren();
@@ -260,6 +301,9 @@ window.addEventListener("popstate",()=>{
  if(versionSelect)versionSelect.value=[...versionSelect.options].some(o=>o.value===state.version)?state.version:"";
  render();
 });
+render();
+refreshDownloadsButton?.addEventListener("click",()=>{loadCompatibility(category,true);render();});
+loadCompatibility(category);
 render();
 const slot=document.querySelector('.md-mod-lag-preflight');
 const existing=document.querySelector('.md-crash-solution');if(existing)existing.dataset.mlgFunnel='mod-ranking-to-crash-log-tool';

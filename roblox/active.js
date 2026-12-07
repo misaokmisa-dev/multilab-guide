@@ -1,6 +1,7 @@
 "use strict";
 (()=>{
 const $=s=>document.querySelector(s);
+const fetchWithTimeout=(url,options={},ms=12000)=>{const controller=new AbortController();const timer=window.setTimeout(()=>controller.abort(),ms);return fetch(url,{...options,signal:controller.signal}).finally(()=>window.clearTimeout(timer));};
 const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f=n=>Number.isFinite(Number(n))?Math.round(Number(n)).toLocaleString("ja-JP"):"–";
 const imageOkay=src=>{try{let u=new URL(src);return u.protocol==="https:"&&(u.hostname==="tr.rbxcdn.com"||u.hostname.endsWith(".rbxcdn.com"))}catch{return false}};
@@ -58,9 +59,9 @@ async function load(){
  status.textContent="同接データを取得中…";
  try {
  // Render once: prefer fresh official counts; saved data is a fallback only.
- const savedPromise=fetch("/roblox/data/global-active.json",{cache:"no-cache"})
+ const savedPromise=fetchWithTimeout("/roblox/data/global-active.json",{cache:"no-cache"},6000)
   .then(r=>{if(!r.ok)throw Error("Stored ranking unavailable");return r.json()}).catch(()=>null);
- const livePromise=fetch("/api/roblox-live?fresh="+encodeURIComponent(Date.now()+"-"+Math.random().toString(36).slice(2)),{cache:"no-store",headers:{"Cache-Control":"no-cache"}})
+ const livePromise=fetchWithTimeout("/api/roblox-live?fresh="+encodeURIComponent(Date.now()+"-"+Math.random().toString(36).slice(2)),{cache:"no-store",headers:{"Cache-Control":"no-cache"}},10000)
   .then(r=>{if(!r.ok)throw Error("Official ranking unavailable");return r.json()})
   .then(data=>{if(data.error)throw Error(data.error);return data}).catch(()=>null);
  const pair=await Promise.all([savedPromise,livePromise]);

@@ -236,5 +236,16 @@ if(!legal&&!client&&(campaigns.length||video)){
       const bottom=slot("as-fixed-bottom","8bffb3e2dd71c5fbfe19ad6f84a16cad",mobile?320:728,mobile?100:90);
       button(bottom,"as-fixed-bottom-close");document.body.append(bottom);
     }
+    // Reserve the area occupied by a visible fixed ad and its close control.
+    // This prevents the last links/buttons from sitting underneath the ad.
+    const syncFixedBottomSpace=()=>{
+      const bottom=document.querySelector(".as-fixed-bottom");
+      const visible=!!bottom&&!bottom.hidden&&window.getComputedStyle(bottom).display!=="none";
+      document.body.classList.toggle("mlg-has-fixed-ad",visible);
+    };
+    syncFixedBottomSpace();
+    const fixedAdObserver=new MutationObserver(syncFixedBottomSpace);
+    fixedAdObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+    window.addEventListener("resize",syncFixedBottomSpace,{passive:true});
   }
 })();

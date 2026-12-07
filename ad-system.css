@@ -250,3 +250,8 @@
 .as-fixed-bottom-close{display:grid;place-items:center;width:44px;height:44px;top:-44px;border-radius:9px 9px 0 0;font:22px/1 system-ui,sans-serif}
 .as-close:focus-visible,.as-fixed-bottom-close:focus-visible{outline:3px solid #ffcb62;outline-offset:2px}
 @media(max-width:760px){.as-fixed-bottom-close{top:-44px}}
+
+
+/* Keep the fixed bottom creative and its close control from covering the final page actions. */
+body.mlg-has-fixed-ad{padding-bottom:calc(148px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:calc(148px + env(safe-area-inset-bottom))}
+@media(min-width:761px){body.mlg-has-fixed-ad{padding-bottom:calc(138px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:calc(138px + env(safe-area-inset-bottom))}}

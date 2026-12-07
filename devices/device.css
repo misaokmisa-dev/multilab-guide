@@ -270,3 +270,8 @@ body.dv-body{margin:0;background:var(--dv-bg);color:var(--dv-ink);font:16px/1.78
 }
 .dv-body.device-hub .dv-topic:not(.dv-topic--extras)>.dv-topic-body{display:flex;flex:1;flex-direction:column;gap:8px;min-width:0}
 @media(max-width:550px){.dv-body.device-hub .dv-topic:not(.dv-topic--extras)>.dv-topic-image{height:142px;flex-basis:142px}}
+
+
+/* Ranking methodology is visible before product cards, not buried in the footer. */
+.dv-ranking-method-note{max-width:1100px;margin:12px auto 18px;padding:12px 16px;border:1px solid #c8d9ee;border-left:5px solid #ff8a1d;border-radius:10px;background:linear-gradient(145deg,#f8fbff,#eaf2fc);color:#1b3049;font-size:12px;font-weight:650;line-height:1.75;box-shadow:inset 0 1px 0 #fff,0 4px 0 #b8c9df,0 10px 22px #0a1e3622}
+@media(max-width:640px){.dv-ranking-method-note{margin:10px 0 15px;padding:11px 13px;font-size:12px}}
