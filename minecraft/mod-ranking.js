@@ -58,8 +58,11 @@ function loadCompatibility(key){
  })).then(groups=>{
   const metadata=new Map();
   groups.flat().forEach(p=>{
-   if(p&&typeof p.slug==="string"&&Array.isArray(p.game_versions)){
-    metadata.set(p.slug.toLowerCase(),new Set(p.game_versions));
+   if(p&&typeof p.slug==="string"){
+    metadata.set(p.slug.toLowerCase(),{
+     versions:new Set(Array.isArray(p.game_versions)?p.game_versions:[]),
+     loaders:new Set(Array.isArray(p.loaders)?p.loaders:[])
+    });
    }
   });
   compatCache.set(key,metadata);
@@ -108,13 +111,14 @@ if(versionSelect&&[...versionSelect.options].some(o=>o.value===initial.version))
 
 function filtered(){
  const q=search.value.toLocaleLowerCase("ja").trim(),loader=getLoader(),version=getVersion();
- const metadata=version?compatCache.get(category):null;
+ const needsMetadata=!!(loader||version),metadata=needsMetadata?compatCache.get(category):null;
  return (source[category]||[]).map((item,rank)=>({item,rank:rank+1})).filter(({item})=>{
   if(q&&![item.title,item.description,item.slug].join(" ").toLocaleLowerCase("ja").includes(q))return false;
-  if(loader&&!(item.loaders||[]).includes(loader))return false;
-  if(version){
-   const supported=metadata?.get(String(item.slug).toLowerCase());
-   if(!supported||!supported.has(version))return false;
+  if(needsMetadata){
+   const live=metadata?.get(String(item.slug).toLowerCase());
+   if(!live)return false;
+   if(loader&&!live.loaders.has(loader))return false;
+   if(version&&!live.versions.has(version))return false;
   }
   return true;
  });
@@ -160,10 +164,10 @@ function renderPager(target,total,current){
  target.append(layout);
 }
 function render(){
- const version=getVersion();
- const waiting=!!version&&!compatReady.has(category)&&!compatErrors.has(category);
+ const version=getVersion(),needsMetadata=!!(version||getLoader());
+ const waiting=needsMetadata&&!compatReady.has(category)&&!compatErrors.has(category);
  if(waiting&&!compatPending.has(category))loadCompatibility(category);
- const problem=!!version&&compatErrors.has(category);
+ const problem=needsMetadata&&compatErrors.has(category);
  const entries=waiting||problem?[]:filtered();
  const total=entries.length,pages=Math.max(1,Math.ceil(total/pageSize));
  page=Math.max(1,Math.min(page,pages));
@@ -173,17 +177,18 @@ function render(){
  });
  const panel=document.getElementById("md-ranking-panel");
  if(panel)panel.setAttribute("aria-labelledby","md-tab-"+category);
- if(summary)summary.textContent=descriptions[category];
+ if(summary)summary.textContent=descriptions[category]+"｜対象：Minecraft Java版向けのModrinth MOD（統合版アドオンは含みません）。";
  const first=(page-1)*pageSize;
  const current=entries.slice(first,first+pageSize);
- count.textContent=waiting?"Modrinthから対応バージョンを取得中…":problem?"バージョン情報を取得できませんでした":
+ count.textContent=waiting?"Modrinthから対応情報を取得中…":problem?"互換性情報を取得できませんでした":
   isNarrowed()?labels[category]+"：条件に一致 "+total+"件｜"+(total?first+1:0)+"〜"+Math.min(first+pageSize,total)+"件を表示（元の順位のまま）":
   labels[category]+"：100位まで｜"+(first+1)+"〜"+Math.min(first+pageSize,total)+"位を表示";
  if(filterClear)filterClear.hidden=!isNarrowed();
- if(filterStatus)filterStatus.textContent=waiting?"Modrinthの公式データを確認しています。":
-  problem?"対応バージョンの確認に失敗しました。通信状況を確認して「再試行」を押してください。":
-  version?"Modrinthの各MODの公開対応バージョン一覧で絞り込み中。ローダーとの組み合わせは公式配布ページで最終確認してください。":
-  getLoader()?"ローダーはランキング取得時点のModrinth情報で絞り込み中。バージョン別の対応は公式配布ページで確認してください。":
+ if(filterStatus)filterStatus.textContent=waiting?"Modrinthの公開ローダー・対応バージョン情報を確認しています。":
+  problem?"互換性情報を取得できませんでした。通信状況を確認して「再試行」を押してください。":
+  version&&getLoader()?"Modrinthの公開対応バージョンとローダー情報で絞り込み中。配布ファイル・前提MODは各公式ページで確認してください。":
+  version?"Modrinthの公開対応バージョン情報で絞り込み中。配布ファイル・前提MODは各公式ページで確認してください。":
+  getLoader()?"Modrinthの現在のローダー情報で絞り込み中。配布ファイル・依存関係は各公式ページで最終確認してください。":
   "カテゴリ・Minecraftバージョン・ローダーを組み合わせて探せます。";
  if(updated)updated.textContent="Modrinthの累計DL数｜"+snapshot.asOf.replaceAll("-","/")+" 取得";
  if(searchClear)searchClear.hidden=!search.value.trim();
@@ -207,7 +212,8 @@ function render(){
   const content=el("div","md-mod-body");
   content.append(el("h3","md-mod-title",p.title),el("p","md-mod-desc",p.description));
   const badges=el("div","md-mod-tags");
-  (p.loaders||[]).slice(0,3).forEach(v=>badges.append(el("span","",v==="neoforge"?"NeoForge":v==="fabric"?"Fabric":v==="forge"?"Forge":"Quilt")));
+  const liveLoaders=compatCache.get(category)?.get(String(p.slug).toLowerCase())?.loaders;
+  (liveLoaders?[...liveLoaders]:(p.loaders||[])).slice(0,3).forEach(v=>badges.append(el("span","",v==="neoforge"?"NeoForge":v==="fabric"?"Fabric":v==="forge"?"Forge":"Quilt")));
   if(p.categories?.includes("library"))badges.append(el("span","","前提ライブラリ"));
   if(version)badges.append(el("span","md-mod-version-badge",version+" 対応候補"));
   content.append(badges);
