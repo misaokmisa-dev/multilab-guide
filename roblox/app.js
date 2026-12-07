@@ -26,10 +26,11 @@ function ordering(g){
 // The visible duration filter is an editorial play-style guide, not a fixed game time limit.
 function durationFit(g, mode){
  if(mode==="all")return true;
- if(mode==="short"&&Number(g.minutes)<=15)return true;
- if(mode==="long"&&Number(g.minutes)>=25)return true;
- // Versatile well-established games may support both quick and long sessions.
- return Number.isFinite(Number(g.discoveryRank))&&Number(g.discoveryRank)<=100;
+ const minutes=Number(g.minutes);
+ if(!Number.isFinite(minutes))return false;
+ if(mode==="short")return minutes<=15;
+ if(mode==="long")return minutes>=25;
+ return true;
 }
 function applyFilters(g){
  const q=state.query.trim().toLocaleLowerCase();

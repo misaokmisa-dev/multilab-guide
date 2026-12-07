@@ -52,6 +52,10 @@ test("ROBLOX static catalog is not blocked by optional stats and live calls time
  assert.match(active,/10000/);
  assert.match(active,/6000/);
  assert.match(page,/id="freshness"[^>]*aria-live="polite"/);
+ assert.match(app,/if\(mode==="short"\)return minutes<=15/);
+ assert.match(app,/if\(mode==="long"\)return minutes>=25/);
+ assert.doesNotMatch(app,/discoveryRank\)\s*<=\s*100/);
+ assert.match(page,/「短時間」は15分以内、「じっくり」は25分以上/);
 });
 
 test("device diagnosis is server-rendered in place and rankings disclose their methodology",()=>{
