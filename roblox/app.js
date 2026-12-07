@@ -76,7 +76,7 @@ function reset(){state.query="";state.genre="all";state.party="all";state.time="
 const catalogPromise=fetchWithTimeout("/roblox/data/catalog.json",{cache:"no-cache"},12000).then(r=>{if(!r.ok)throw new Error("catalog "+r.status);return r.json()});
 const feedPromise=fetchWithTimeout("/roblox/data/state.json",{cache:"no-cache"},5000).then(r=>r.ok?r.json():null).catch(()=>null);
 catalogPromise.then(catalog=>{
- state.catalog=(catalog.games||[]).filter(x=>/^\\d+$/.test(String(x.placeId))&&x.name);
+ state.catalog=(catalog.games||[]).filter(x=>/^\d+$/.test(String(x.placeId))&&x.name);
  state.feed=null;
  initControls();
  $("#freshness").textContent="公開統計を取得中…";
