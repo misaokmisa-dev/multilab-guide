@@ -51,6 +51,7 @@ function render(){
  $("#rb-popular-after20").hidden=chosen.length===0;
  $("#rb-grid").innerHTML=first.map((g,i)=>card(g,i+1,measured)).join("");
  $("#rb-grid-more").innerHTML=second.map((g,i)=>card(g,i+11,measured)).join("");
+ $("#rb-grid").setAttribute("aria-busy","false");
  $$(".rb-cover img").forEach(img=>img.addEventListener("error",()=>{img.remove()}, {once:true}));
  $$(".rb-save").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.save;if(state.bookmarks.has(id))state.bookmarks.delete(id);else state.bookmarks.add(id);try{localStorage.setItem("mlg-roblox-bookmarks",JSON.stringify([...state.bookmarks]))}catch{}render()}));
 }
@@ -90,6 +91,8 @@ catalogPromise.then(catalog=>{
  });
 }).catch(()=>{
  $("#freshness").textContent="データを読み込めませんでした";
+ $("#rb-count").textContent="データを読み込めませんでした";
+ $("#rb-grid").setAttribute("aria-busy","false");
  $("#rb-grid").innerHTML='<p class="rb-loading">ランキングを取得できませんでした。ページを再読み込みしてください。</p>';
 });
 })();

@@ -5,7 +5,7 @@ const fetchWithTimeout=(url,options={},ms=12000)=>{const controller=new AbortCon
 const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f=n=>Number.isFinite(Number(n))?Math.round(Number(n)).toLocaleString("ja-JP"):"–";
 const imageOkay=src=>{try{let u=new URL(src);return u.protocol==="https:"&&(u.hostname==="tr.rbxcdn.com"||u.hostname.endsWith(".rbxcdn.com"))}catch{return false}};
-const pop=$("#rb-popular-view"),act=$("#rb-active-view"),popularBtn=$("#rb-show-popular"),activeBtn=$("#rb-show-active");
+const pop=$("#rb-popular-view"),act=$("#rb-active-view"),popularBtn=$("#rb-show-popular"),activeBtn=$("#rb-show-active"),activeView=$("#rb-active-view");
 function switchTo(mode){
  const active=mode==="active";pop.hidden=active;act.hidden=!active;
  // Show one (not two) ad slots after the shared "game choice" guide for the selected ranking.
@@ -55,6 +55,7 @@ function render(data,live){
 async function load(){
  if(loading)return;
  loading=true;
+ activeView?.setAttribute("aria-busy","true");
  if(refresh)refresh.disabled=true;
  status.textContent="同接データを取得中…";
  try {
@@ -76,7 +77,7 @@ async function load(){
  }
  status.textContent="同接データを取得できませんでした";
  $("#rb-active-1").innerHTML='<div class="rb-empty"><b>公式データを読み込めませんでした</b><p>Roblox公式チャートをご確認ください。</p><a href="https://www.roblox.com/ja/charts/top-playing-now" target="_blank" rel="nofollow noopener noreferrer">公式チャートを見る ↗</a></div>';
- }finally {loading=false;if(refresh)refresh.disabled=false;}
+ }finally {loading=false;activeView?.setAttribute("aria-busy","false");if(refresh)refresh.disabled=false;}
 }
 refresh?.addEventListener('click',load);
 load();
