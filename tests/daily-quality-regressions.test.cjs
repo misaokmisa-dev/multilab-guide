@@ -27,8 +27,8 @@ test("Minecraft update summaries reflect the latest official RC2 and distinguish
 
 test("item encyclopedia discloses Snapshot 7+ omissions before the first ad",()=>{
  const page=read("minecraft/strategy/items/index.html");
- assert.match(page,/Snapshot 7以降の追加要素/);
- assert.ok(page.indexOf("Snapshot 7以降")<page.indexOf('<aside class="as-slot as-inline-single"'));
+ assert.match(page,/Snapshot 7で追加された方解石の建材セット・音楽ディスク/);
+ assert.ok(page.indexOf("Snapshot 7で追加された")<page.indexOf('<aside class="as-slot as-inline-single"'));
  assert.match(page,/公式Snapshot 7/);
  assert.match(page,/Java版26\.3までの正式実装情報/);
  assert.doesNotMatch(page,/Minecraft Java 1\.21\.11のアイテム情報を基に/);
