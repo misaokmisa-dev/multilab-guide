@@ -1,16 +1,50 @@
 "use strict";
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fetchWithTimeout=(url,options={},ms=12000)=>{const controller=new AbortController();const timer=window.setTimeout(()=>controller.abort(),ms);return fetch(url,{...options,signal:controller.signal}).finally(()=>window.clearTimeout(timer));};
-const state={tab:"week",genre:"all",party:"all",time:"all",query:"",limit:20, catalog:[],feed:null,bookmarks:new Set(),randomPick:null};
+const state={tab:"week",genre:"all",party:"all",time:"all",query:"",limit:20, catalog:[],catalogDate:null,feed:null,bookmarks:new Set(),randomPick:null};
 const COLORS=["sky","pink","blue","violet","forest","red","yellow","dark","orange"];
 const safeString=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Number.isFinite(Number(n))?new Intl.NumberFormat("ja-JP",{notation:"compact",maximumFractionDigits:1}).format(Number(n)):"–";
+const formatJst=raw=>{const d=new Date(raw);return Number.isNaN(d.getTime())?"時刻不明":d.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+" JST";};
 const roUrl=id=>"https://www.roblox.com/games/"+encodeURIComponent(id);
 const last=()=>state.feed?.games||{};
 const hist=()=>state.feed?.rankings||{};
 function metric(g){return last()[g.placeId]||{}}
 function validImg(url){try{return /^https:$/i.test(new URL(url).protocol)&&(/\.rbxcdn\.com$/.test(new URL(url).hostname)||new URL(url).hostname==="tr.rbxcdn.com")}catch{return false}}
 function modes(){let h=hist();let measured={week:!!h.week?.ready,month:!!h.month?.ready,rising:!!h.rising?.ready};return measured}
+function updateRankingMethod(measured){
+ const h=hist(),date=state.catalogDate||"不明";
+ const tabs={
+  week:["過去7日",measured.week?"平均同接・実測":"観測中・候補順"],
+  month:["過去30日",measured.month?"平均同接・実測":"観測中・候補順"],
+  rising:["急上昇",measured.rising?"24時間比較":"観測中・候補順"],
+  beginner:["編集部おすすめ","編集部選定"]
+ };
+ Object.entries(tabs).forEach(([key,value])=>{
+  const button=$('.rb-tab[data-tab="'+key+'"]');if(!button)return;
+  const label=button.querySelector("span"),small=button.querySelector("small");
+  if(label)label.textContent=value[0];if(small)small.textContent=value[1];
+ });
+ let message="";
+ if(state.tab==="week"){
+  message=measured.week
+   ?"過去7日間の平均同時プレイヤー数による実測順位です（"+((h.week.ranks||[]).length)+"作品）。平均値を取得できない候補は現在の同時プレイヤー数を補助順に使います。"
+   :"過去7日平均は観測回数・期間が不足しているため、候補リストの初期順を表示しています。候補選定日："+date+"。実測が揃うまで「今週の順位」とは扱いません。";
+ }else if(state.tab==="month"){
+  message=measured.month
+   ?"過去30日間の平均同時プレイヤー数による実測順位です（"+((h.month.ranks||[]).length)+"作品）。カレンダー月の順位ではありません。"
+   :"過去30日平均は観測が不足しているため、候補リストの初期順を表示しています。候補選定日："+date+"。";
+ }else if(state.tab==="rising"){
+  message=measured.rising
+   ?"急上昇は約24時間前との同時プレイヤー数の増減率による実測順位です。比較できない候補は補助順になります。"
+   :"約24時間前との比較に必要な観測が不足しているため、候補リストの初期順を表示しています。候補選定日："+date+"。";
+ }else{
+  message="編集部が選定したおすすめ順です。実測の人気順位ではありません。";
+ }
+ const note=$("#rb-ranking-method");if(note&&note.textContent!==message)note.textContent=message;
+ const stamp=state.feed?.updatedAt?"ゲーム統計最終取得："+formatJst(state.feed.updatedAt):"ゲーム統計の取得時刻は未確認（候補選定日："+date+"）";
+ const freshness=$("#freshness");if(freshness&&freshness.textContent!==stamp)freshness.textContent=stamp;
+}
 function ordering(g){
  const mode=state.tab, observed=hist()[mode], ranks=observed?.ranks||[];
  const playing=Number(metric(g).playing)||0;
@@ -43,15 +77,21 @@ function applyFilters(g){
 function render(){
  const measured=modes();
  const chosen=state.catalog.filter(applyFilters).sort((a,b)=>ordering(a)-ordering(b));
- $("#rb-count").textContent=Math.min(20,chosen.length)+"件表示 / "+chosen.length+"候補";
- const first=chosen.slice(0,10),second=chosen.slice(10,20);
+ const visible=Math.min(state.limit,chosen.length);
+ $("#rb-count").textContent=visible+"件表示 / "+chosen.length+"候補";
+ const first=chosen.slice(0,10),second=chosen.slice(10,20),extra=chosen.slice(20,state.limit);
  $("#rb-empty").hidden=chosen.length!==0;
- $("#rb-more-btn").hidden=true;
+ $("#rb-more-btn").hidden=chosen.length<=state.limit;
+ $("#rb-more-btn").textContent="もっと見る（次の"+Math.min(10,Math.max(0,chosen.length-state.limit))+"件） ↓";
  $("#rb-popular-mid-ads").hidden=chosen.length<=10;
  $("#rb-popular-after20").hidden=chosen.length===0;
  $("#rb-grid").innerHTML=first.map((g,i)=>card(g,i+1,measured)).join("");
  $("#rb-grid-more").innerHTML=second.map((g,i)=>card(g,i+11,measured)).join("");
+ $("#rb-grid-extra").innerHTML=extra.map((g,i)=>card(g,i+21,measured)).join("");
  $("#rb-grid").setAttribute("aria-busy","false");
+ $("#rb-grid-more").setAttribute("aria-busy","false");
+ $("#rb-grid-extra").setAttribute("aria-busy","false");
+ updateRankingMethod(measured);
  $$(".rb-cover img").forEach(img=>img.addEventListener("error",()=>{img.remove()}, {once:true}));
  $$(".rb-save").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.save;if(state.bookmarks.has(id))state.bookmarks.delete(id);else state.bookmarks.add(id);try{localStorage.setItem("mlg-roblox-bookmarks",JSON.stringify([...state.bookmarks]))}catch{}render()}));
 }
@@ -78,6 +118,7 @@ function reset(){state.query="";state.genre="all";state.party="all";state.time="
 const catalogPromise=fetchWithTimeout("/roblox/data/catalog.json",{cache:"no-cache"},12000).then(r=>{if(!r.ok)throw new Error("catalog "+r.status);return r.json()});
 const feedPromise=fetchWithTimeout("/roblox/data/state.json",{cache:"no-cache"},5000).then(r=>r.ok?r.json():null).catch(()=>null);
 catalogPromise.then(catalog=>{
+ state.catalogDate=catalog.date||null;
  state.catalog=(catalog.games||[]).filter(x=>/^\d+$/.test(String(x.placeId))&&x.name);
  state.feed=null;
  initControls();
@@ -85,14 +126,15 @@ catalogPromise.then(catalog=>{
  render();
  return feedPromise.then(feed=>{
   state.feed=feed;
-  const updated=feed?.updatedAt?new Date(feed.updatedAt):null;
-  $("#freshness").textContent=updated&&!Number.isNaN(updated.valueOf())?"公開統計: "+updated.toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo"})+" 更新":"編集部選定: "+catalog.date+" 更新";
   render();
  });
 }).catch(()=>{
- $("#freshness").textContent="データを読み込めませんでした";
- $("#rb-count").textContent="データを読み込めませんでした";
+ $("#freshness").textContent="候補一覧を読み込めませんでした";
+ $("#rb-count").textContent="候補一覧を読み込めませんでした";
  $("#rb-grid").setAttribute("aria-busy","false");
- $("#rb-grid").innerHTML='<p class="rb-loading">ランキングを取得できませんでした。ページを再読み込みしてください。</p>';
+ $("#rb-grid-more").setAttribute("aria-busy","false");
+ $("#rb-grid-extra").setAttribute("aria-busy","false");
+ updateRankingMethod(measured);
+ $("#rb-grid").innerHTML='<p class="rb-loading">人気候補一覧を読み込めませんでした。<br><a href="/roblox/active-ranking.html">同接ランキングを見る</a> ・ <a href="/roblox/horror-games.html">ホラーゲーム</a> ・ <a href="/roblox/raising-games.html">育成・収集ゲーム</a></p>';
 });
 })();
