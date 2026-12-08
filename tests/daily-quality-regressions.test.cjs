@@ -80,14 +80,15 @@ test("device diagnosis is server-rendered in place and rankings disclose their m
  assert.match(home,/マウス 独自比較/);
  assert.match(home,/ROBLOX期間平均・同接ランキング/);
  assert.doesNotMatch(home,/ゲーミングPC 売れ筋|モニター 売れ筋|マウス 売れ筋/);
- assert.doesNotMatch(hub,/毎日更新/);
+ assert.match(hub,/<title>【毎日更新】/);
+  assert.match(read("devices/extras.html"),/<title>【毎日更新】/);
  assert.match(hub,/販売台数ランキングではありません/);
  const script=read("devices/device-choice.js");
  assert.ok(hub.indexOf('aria-label="ゲーミングPCスペック診断"')<hub.indexOf('class="mlg-command-deck'));
  assert.match(script,/if\(!old\)hero\.after/);
  for(const path of ["devices/gaming-pc.html","devices/gaming-laptop.html","devices/monitors.html","devices/mice.html","devices/keyboards.html","devices/audio.html"]){
   const page=read(path);
-  assert.match(page,/<title>[^<]*比較ランキング/);
+  assert.match(page,/<title>【毎日更新】[^<]*比較ランキング/);
   assert.match(page,/Amazonの最新レビュー評価は未確認の場合/);
   assert.match(page,/dv-ranking-method-note/);
   assert.doesNotMatch(page,/rank-review-star-wrap|rank-review-star-base|★★★★★/);
