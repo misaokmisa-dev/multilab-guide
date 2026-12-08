@@ -8,14 +8,14 @@ test("Minecraft update summaries reflect the latest official RC2 and distinguish
  const page=read("minecraft/strategy/index.html");
  const detail=read("minecraft/strategy/updates/index.html");
  const items=read("minecraft/strategy/items/index.html");
- assert.match(page,/2026年12月8日10:38 JSTに再確認/);
+ assert.match(page,/2026年12月8日10:50 JSTに再確認/);
  assert.match(page,/Release Candidate 2/);
  assert.match(page,/12月9日（日本時間）/);
  assert.match(page,/deep-freeze-official-release-date-jp/);
  assert.match(page,/50972710029069/);
  assert.match(page,/50854070328845/);
  assert.doesNotMatch(page,/直近72時間に新しいJava／BedrockのRelease・Snapshot・Pre-Release・RC・Previewは確認できませんでした/);
- assert.match(detail,/2026年12月8日10:38 JST/);
+ assert.match(detail,/2026年12月8日10:50 JST/);
  assert.match(detail,/Release Candidate 2/);
  assert.match(detail,/12月9日（日本時間）/);
  assert.match(detail,/deep-freeze-official-release-date-jp/);
@@ -26,7 +26,7 @@ test("Minecraft update summaries reflect the latest official RC2 and distinguish
  assert.match(detail,/deep-freeze-official-release-date/);
  assert.match(detail,/Deep Freeze系列Preview：26\.70\.26/);
  assert.match(detail,/別系列最新Preview：27\.0\.20/);
- assert.match(items,/2026年12月8日10:38 JST/);
+ assert.match(items,/2026年12月8日10:50 JST/);
  assert.match(items,/50972710029069/);
 });
 
@@ -74,6 +74,12 @@ test("ROBLOX static catalog is not blocked by optional stats and live calls time
 
 test("device diagnosis is server-rendered in place and rankings disclose their methodology",()=>{
  const hub=read("devices/index.html");
+ const home=read("index.html");
+ assert.match(home,/ゲーミングPC 独自比較/);
+ assert.match(home,/モニター 独自比較/);
+ assert.match(home,/マウス 独自比較/);
+ assert.match(home,/ROBLOX期間平均・同接ランキング/);
+ assert.doesNotMatch(home,/ゲーミングPC 売れ筋|モニター 売れ筋|マウス 売れ筋/);
  assert.doesNotMatch(hub,/毎日更新/);
  assert.match(hub,/販売台数ランキングではありません/);
  const script=read("devices/device-choice.js");
@@ -91,6 +97,12 @@ test("device diagnosis is server-rendered in place and rankings disclose their m
  }
 });
 
+test("device specification rows remain independent semantic groups",()=>{
+ for(const path of ["devices/gaming-pc.html","devices/gaming-laptop.html"]){
+  const page=read(path);
+  assert.equal(page.includes('</dd><div class="rank-feature-row">'),false,path+" contains a nested feature row");
+ }
+});
 test("homepage carousel leaves enough time to read and respects reduced motion",()=>{
  const slider=read("home-hero-slider.js");
  assert.match(slider,/const duration=7000/);
@@ -136,6 +148,16 @@ test("ROBLOX global ranking fallback is synchronized with its saved official sna
 test("ROBLOX ranking loading states and result counts are announced accessibly",()=>{
  const page=read("roblox/index.html"),app=read("roblox/app.js"),active=read("roblox/active.js"),seo=read("roblox/seo-active.js");
  assert.match(page,/id="rb-count"[^>]*role="status"[^>]*aria-live="polite"/);
+ assert.match(page,/data-tab="week"[^>]*><span>過去7日<\/span>/);
+ assert.match(page,/data-tab="month"[^>]*><span>過去30日<\/span>/);
+ assert.match(page,/id="rb-ranking-method"[^>]*role="status"/);
+ assert.match(page,/id="rb-grid-extra"[^>]*aria-live="polite"/);
+ assert.match(page,/aria-controls="rb-grid-extra"/);
+ assert.match(app,/function updateRankingMethod\(measured\)/);
+ assert.match(app,/過去7日間の平均同時プレイヤー数/);
+ assert.match(app,/ゲーム統計最終取得/);
+ assert.match(app,/chosen\.slice\(20,state\.limit\)/);
+ assert.match(app,/active-ranking\.html/);
  assert.match(page,/id="rb-grid"[^>]*aria-busy="true"/);
  assert.match(app,/setAttribute\("aria-busy","false"\)/);
  assert.match(page,/id="rb-active-view"[^>]*aria-busy="true"/);
