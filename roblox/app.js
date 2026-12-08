@@ -134,7 +134,6 @@ catalogPromise.then(catalog=>{
  $("#rb-grid").setAttribute("aria-busy","false");
  $("#rb-grid-more").setAttribute("aria-busy","false");
  $("#rb-grid-extra").setAttribute("aria-busy","false");
- updateRankingMethod(measured);
  $("#rb-grid").innerHTML='<p class="rb-loading">人気候補一覧を読み込めませんでした。<br><a href="/roblox/active-ranking.html">同接ランキングを見る</a> ・ <a href="/roblox/horror-games.html">ホラーゲーム</a> ・ <a href="/roblox/raising-games.html">育成・収集ゲーム</a></p>';
 });
 })();
