@@ -1,10 +1,13 @@
 name: Update ROBLOX ranking observations
 on:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/update-roblox.yml'
       - 'roblox/data/catalog.json'
       - 'scripts/update_roblox.py'
+      - 'roblox/index.html'
+      - 'roblox/app.js'
   schedule:
     - cron: '21 0,6,12,18 * * *'
   workflow_dispatch:
@@ -15,6 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
