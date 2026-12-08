@@ -40,9 +40,9 @@
 <label class="rb-select-label"><span class="rb-visually-hidden">時間</span><select id="rb-time"><option value="all">プレイ時間：すべて</option><option value="short">15分以内</option><option value="long">じっくり遊ぶ</option></select></label>
 <button type="button" id="rb-reset" class="rb-reset">クリア</button>
 </div>
-<div class="rb-ranking-meta rb-count-only"><span id="rb-count">–件</span></div>
+<div class="rb-ranking-meta rb-count-only"><span id="rb-count" role="status" aria-live="polite" aria-atomic="true">読み込み中…</span></div>
 
-<div class="rb-grid" id="rb-grid" aria-live="polite"><p class="rb-loading">ゲームデータを読み込み中…</p></div>
+<div class="rb-grid" id="rb-grid" aria-live="polite" aria-busy="true"><p class="rb-loading">ゲームデータを読み込み中…</p></div>
 <div class="rb-popular-mid-ads rb-active-adgap" id="rb-popular-mid-ads" aria-label="人気ランキング10位後の広告">
  <div class="as-mosaic rb-ad-mosaic" aria-label="人気ランキング10位後の広告3枠">
  <aside class="as-slot as-square" data-ninja-square="left" aria-label="広告"><span class="as-slot-label">広告</span><div class="as-ad-content"><!-- admax --><script src="/ad-review-gate.js" data-admax-id="8f484decc94c10e43e237e6221290bc5"></script><!-- admax --></div></aside>
@@ -55,7 +55,7 @@
 <div class="rb-more"><button type="button" id="rb-more-btn" hidden>もっと見る <span aria-hidden="true">↓</span></button></div>
 <div class="rb-popular-after20" id="rb-popular-after20"><aside class="as-slot as-inline-single rb-single-placement" data-mlg-ad-position="roblox-after-popular-20" aria-label="広告"><span class="as-slot-label">広告</span><div class="as-ad-content"><!-- admax --><script src="/ad-review-gate.js" data-admax-id="9ce9edc81f521ef371d8aaaa1b8b9b32"></script><!-- admax --></div></aside></div>
 </section>
-<section class="rb-active" id="rb-active-view" aria-labelledby="rb-active-title">
+<section class="rb-active" id="rb-active-view" aria-labelledby="rb-active-title" aria-busy="true">
  <div class="rb-section-head"><div><span class="rb-kicker">ALL ROBLOX / CONCURRENT PLAYERS</span><h2 id="rb-active-title">同接ランキング TOP30</h2><p>Roblox公式「現在プレイ数最多」の全体ランキングから集計した同時プレイヤー数順です。</p></div><div class="rb-active-status-actions"><div class="rb-source-stamp" id="rb-active-updated" role="status" aria-live="polite">ランキングを取得中…</div><button type="button" id="rb-active-refresh" class="rb-active-refresh" aria-label="同接ランキングの最新データを再取得">↻ 再取得</button></div></div>
  <div class="rb-active-intro"><span class="rb-active-dot"></span><b>世界中の全デバイスが対象</b><span>人気ランキングの候補作品に限定していません。</span></div>
  <div class="rb-active-list" id="rb-active-1" aria-label="アクティブ1位から10位"><p class="rb-loading">公開ランキングを読み込み中…</p></div>

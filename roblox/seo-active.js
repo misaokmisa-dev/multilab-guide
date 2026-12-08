@@ -2,6 +2,7 @@
 (()=>{
  const box=document.querySelector("#rb-seo-active-list"),status=document.querySelector("#rb-seo-active-status");
  if(!box||!status)return;
+ box.setAttribute("aria-busy","true");
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  // Preserve known Japanese titles and last verified CDN URL by Roblox place ID.
  const snapshot=new Map([...box.querySelectorAll("li.rb-seo-rank-item")].map(li=>{
@@ -41,5 +42,5 @@
   status.textContent="同接取得："+formatTime(data.updatedAt)+" / "+source+"。Roblox側の更新周期により前回と同じ人数の場合があります。";
  }).catch(()=>{
   status.textContent="最新データを取得できなかったため、保存時点のランキングを表示しています。人数は現在の同接数ではありません。";
- }).finally(()=>{document.documentElement.classList.remove("rb-seo-await-live")});
+ }).finally(()=>{box.setAttribute("aria-busy","false");document.documentElement.classList.remove("rb-seo-await-live")});
 })();

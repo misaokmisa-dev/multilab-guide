@@ -4,16 +4,25 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const read=p=>fs.readFileSync(p,"utf8");
 
-test("Minecraft update summaries are dated and link to official changelogs",()=>{
+test("Minecraft update summaries reflect the latest official RC2 and distinguish Preview tracks",()=>{
  const page=read("minecraft/strategy/index.html");
  const detail=read("minecraft/strategy/updates/index.html");
- assert.match(page,/2026年12月7日に再確認/);
- assert.match(page,/Release Candidate 1/);
- assert.match(page,/50880648202509/);
+ const items=read("minecraft/strategy/items/index.html");
+ assert.match(page,/2026年12月8日10:22 JSTに再確認/);
+ assert.match(page,/Release Candidate 2/);
+ assert.match(page,/50972710029069/);
  assert.match(page,/50854070328845/);
+ assert.doesNotMatch(page,/直近72時間に新しいJava／BedrockのRelease・Snapshot・Pre-Release・RC・Previewは確認できませんでした/);
+ assert.match(detail,/2026年12月8日10:22 JST/);
+ assert.match(detail,/Release Candidate 2/);
+ assert.match(detail,/50972710029069/);
+ assert.match(detail,/Snapshot 8〜9/);
+ assert.doesNotMatch(detail,/Snapshot 8〜10/);
  assert.match(detail,/deep-freeze-official-release-date/);
  assert.match(detail,/Deep Freeze系列Preview：26\.70\.26/);
  assert.match(detail,/別系列最新Preview：27\.0\.20/);
+ assert.match(items,/2026年12月8日10:22 JST/);
+ assert.match(items,/50972710029069/);
 });
 
 test("item encyclopedia discloses Snapshot 7+ omissions before the first ad",()=>{
@@ -60,6 +69,8 @@ test("ROBLOX static catalog is not blocked by optional stats and live calls time
 
 test("device diagnosis is server-rendered in place and rankings disclose their methodology",()=>{
  const hub=read("devices/index.html");
+ assert.doesNotMatch(hub,/毎日更新/);
+ assert.match(hub,/販売台数ランキングではありません/);
  const script=read("devices/device-choice.js");
  assert.ok(hub.indexOf('aria-label="ゲーミングPCスペック診断"')<hub.indexOf('class="mlg-command-deck'));
  assert.match(script,/if\(!old\)hero\.after/);
@@ -70,6 +81,8 @@ test("device diagnosis is server-rendered in place and rankings disclose their m
   assert.match(page,/dv-ranking-method-note/);
   assert.doesNotMatch(page,/rank-review-star-wrap|rank-review-star-base|★★★★★/);
   assert.match(page,/rank-review-unavailable/);
+  assert.doesNotMatch(page,/毎日更新|売れ筋ランキング/);
+  assert.match(page,/独自比較ランキング TOP10/);
  }
 });
 
@@ -98,4 +111,31 @@ test("fixed bottom ad reserves scroll space only when visible",()=>{
 
 test("mobile browser chrome matches the dark site shell",()=>{
  assert.match(read("index.html"),/name="theme-color" content="#07111f"/);
+});
+
+test("ROBLOX global ranking fallback is synchronized with its saved official snapshot",()=>{
+ const data=JSON.parse(read("roblox/data/global-active.json"));
+ const page=read("roblox/active-ranking.html");
+ const workflow=read(".github/workflows/update-roblox-global.yml");
+ assert.equal((page.match(/class="rb-seo-rank-item"/g)||[]).length,30);
+ assert.ok(page.includes('data-updated-at="'+data.updatedAt+'"'));
+ assert.ok(page.includes(data.games[0].name));
+ assert.ok(page.includes(data.games[0].playing.toLocaleString("ja-JP")));
+ assert.match(page,/id="rb-seo-active-list"[^>]*aria-live="polite"/);
+ assert.match(page,/id="rb-seo-active-status"[^>]*role="status"[^>]*aria-live="polite"/);
+ assert.match(workflow,/render_roblox_global_fallback\.py/);
+ assert.match(workflow,/git add roblox\/data\/global-active\.json roblox\/active-ranking\.html/);
+ assert.match(read("scripts/render_roblox_global_fallback.py"),/--check/);
+});
+
+test("ROBLOX ranking loading states and result counts are announced accessibly",()=>{
+ const page=read("roblox/index.html"),app=read("roblox/app.js"),active=read("roblox/active.js"),seo=read("roblox/seo-active.js");
+ assert.match(page,/id="rb-count"[^>]*role="status"[^>]*aria-live="polite"/);
+ assert.match(page,/id="rb-grid"[^>]*aria-busy="true"/);
+ assert.match(app,/setAttribute\("aria-busy","false"\)/);
+ assert.match(page,/id="rb-active-view"[^>]*aria-busy="true"/);
+ assert.match(active,/activeView\?\.setAttribute\("aria-busy","true"\)/);
+ assert.match(active,/activeView\?\.setAttribute\("aria-busy","false"\)/);
+ assert.match(seo,/box\.setAttribute\("aria-busy","true"\)/);
+ assert.match(seo,/box\.setAttribute\("aria-busy","false"\)/);
 });
