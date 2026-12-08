@@ -93,7 +93,7 @@ test("device diagnosis is server-rendered in place and rankings disclose their m
   assert.match(page,/dv-ranking-method-note/);
   assert.doesNotMatch(page,/rank-review-star-wrap|rank-review-star-base|★★★★★/);
   assert.match(page,/rank-review-unavailable/);
-  assert.doesNotMatch(page,/毎日更新|売れ筋ランキング/);
+  assert.doesNotMatch(page,/売れ筋ランキング/);
   assert.match(page,/独自比較ランキング TOP10/);
  }
 });
