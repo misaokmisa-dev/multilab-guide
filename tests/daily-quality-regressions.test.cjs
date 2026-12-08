@@ -8,20 +8,25 @@ test("Minecraft update summaries reflect the latest official RC2 and distinguish
  const page=read("minecraft/strategy/index.html");
  const detail=read("minecraft/strategy/updates/index.html");
  const items=read("minecraft/strategy/items/index.html");
- assert.match(page,/2026年12月8日10:22 JSTに再確認/);
+ assert.match(page,/2026年12月8日10:38 JSTに再確認/);
  assert.match(page,/Release Candidate 2/);
+ assert.match(page,/12月9日（日本時間）/);
+ assert.match(page,/deep-freeze-official-release-date-jp/);
  assert.match(page,/50972710029069/);
  assert.match(page,/50854070328845/);
  assert.doesNotMatch(page,/直近72時間に新しいJava／BedrockのRelease・Snapshot・Pre-Release・RC・Previewは確認できませんでした/);
- assert.match(detail,/2026年12月8日10:22 JST/);
+ assert.match(detail,/2026年12月8日10:38 JST/);
  assert.match(detail,/Release Candidate 2/);
+ assert.match(detail,/12月9日（日本時間）/);
+ assert.match(detail,/deep-freeze-official-release-date-jp/);
+ assert.doesNotMatch(detail,/12月8日配信予定/);
  assert.match(detail,/50972710029069/);
  assert.match(detail,/Snapshot 8〜9/);
  assert.doesNotMatch(detail,/Snapshot 8〜10/);
  assert.match(detail,/deep-freeze-official-release-date/);
  assert.match(detail,/Deep Freeze系列Preview：26\.70\.26/);
  assert.match(detail,/別系列最新Preview：27\.0\.20/);
- assert.match(items,/2026年12月8日10:22 JST/);
+ assert.match(items,/2026年12月8日10:38 JST/);
  assert.match(items,/50972710029069/);
 });
 
