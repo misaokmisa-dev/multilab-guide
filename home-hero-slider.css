@@ -126,7 +126,7 @@
   max-width:310px!important;margin:0 0 13px!important;
  }
  .mlg-home-slide-cta{
-  min-height:38px;font-size:11px;padding:8px 13px;
+  min-height:44px;font-size:11px;padding:8px 13px;
   border-radius:8px;
  }
  .mlg-home-slide-arrow{display:none!important}
@@ -225,7 +225,7 @@
     max-width:min(95%,335px)!important;margin-bottom:11px!important;
   }
   .mlg-home-slide-kicker{font-size:10px}
-  .mlg-home-slide-cta{min-height:38px;padding:8px 15px}
+  .mlg-home-slide-cta{min-height:44px;padding:8px 15px}
 }
 @media(max-width:360px){
   .mlg-home-slide-viewport{height:340px}

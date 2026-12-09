@@ -286,3 +286,46 @@ test("ROBLOX static fallback no longer exposes an obsolete candidate date and ca
  assert.match(page,/app\.js\?v=20261209freshness1/);
  assert.match(page,/active\.js\?v=20261209freshness1/);
 });
+
+
+test("ROBLOX per-game statistics older than eight hours are hidden and labeled",()=>{
+ const app=read("roblox/app.js"),css=read("roblox/roblox.css");
+ assert.ok(app.includes("const METRIC_MAX_AGE_MS=8*60*60*1000"));
+ assert.ok(app.includes("function isFreshMetric"));
+ assert.ok(app.includes("metricStale:true"));
+ assert.ok(app.includes("人数データ未更新"));
+ assert.ok(app.includes("古い人数・評価は非表示"));
+ assert.ok(css.includes("min-width:44px;min-height:44px"));
+ assert.ok(css.includes("min-height:48px"));
+});
+
+test("Minecraft tool directory labels all seven tools and numbers the six core tools in order",()=>{
+ const page=read("minecraft/tools/index.html");
+ assert.ok(page.includes("7つの無料ツールを使い分ける"));
+ for(const label of ["04 / FARM STUDIO","05 / MATERIAL PLANNER","06 / ITEM ID"])assert.ok(page.includes(label));
+ assert.ok(!page.includes("06 / FARM STUDIO")&&!page.includes("04 / MATERIAL PLANNER")&&!page.includes("05 / ITEM ID"));
+});
+
+test("Minecraft MOD server availability note is checked against the current official status",()=>{
+ const page=read("minecraft/mods/index.html");
+ assert.ok(page.includes("2026年12月9日確認"));
+ assert.ok(page.includes("ConoHa for GAMEは新規受付を一時停止中"));
+ assert.ok(!page.includes("2026年11月6日確認"));
+});
+
+test("Minecraft hub pages provide a keyboard skip link past the sticky navigation",()=>{
+ const css=read("global-site-header.css");
+ assert.ok(css.includes(".mlg-skip-link{"));
+ assert.ok(css.includes("@media(prefers-reduced-motion:reduce)"));
+ for(const path of ["minecraft/index.html","minecraft/strategy/index.html","minecraft/strategy/updates/index.html","minecraft/mods/index.html","minecraft/tools/index.html","minecraft/strategy/items/index.html"]){
+  const page=read(path);
+  assert.ok(page.includes('<a class="mlg-skip-link" href="#main">本文へ移動</a>'),path+" missing skip link");
+  assert.match(page,/<main[^>]*id="main"[^>]*tabindex="-1"/,path+" main target must receive focus");
+ }
+});
+
+test("homepage carousel CTA keeps a 44px minimum touch target at tablet widths",()=>{
+ const css=read("home-hero-slider.css");
+ assert.ok(css.includes(".mlg-home-slide-cta{"));
+ assert.ok(!css.includes("min-height:38px"));
+});
