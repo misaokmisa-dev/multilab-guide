@@ -586,6 +586,11 @@ function newItemAcquisition(item){
  const wiki="入手条件が変わる場合があるため、対象バージョンの公式情報も確認してください。";
  if(n.endsWith("_spawn_egg"))return ["スポーンエッグは通常のサバイバルでは入手できません。","対応するバージョンのクリエイティブインベントリ、または権限のあるワールドで入手します。"];
  if(n.endsWith("_map"))return ["対応する構造物や村人の取引などで、探索用の地図を探します。","地図の種類によって入手場所が異なり、一部は廃キャンプのチェストで見つかります。"];
+ if(["calcite_pillar","calcite_slab","calcite_stairs","calcite_wall"].includes(n))return ["石切台に方解石を入れて加工します。","Java版26.4では方解石の柱・ハーフブロック・階段・塀を石切台で作成できます。作業台の3×3レシピはありません。"];
+ if(n==="polished_calcite")return ["方解石ブロック4個を2×2に配置して作成します。","磨かれた方解石のハーフブロック・階段・塀は石切台で加工します。"];
+ if(["polished_calcite_slab","polished_calcite_stairs","polished_calcite_wall"].includes(n))return ["石切台に磨かれた方解石を入れて加工します。","作業台の3×3レシピはありません。"];
+ if(n==="polished_calcite_bricks")return ["磨かれた方解石4個を2×2に配置して作成します。","磨かれた方解石レンガのハーフブロック・階段・塀は石切台で加工します。"];
+ if(["polished_calcite_brick_slab","polished_calcite_brick_stairs","polished_calcite_brick_wall"].includes(n))return ["石切台に磨かれた方解石レンガを入れて加工します。","作業台の3×3レシピはありません。"];
  if(n==="music_disc_bounce")return ["硫黄の洞窟に生成される廃坑を探します。","その廃坑にあるチェスト付きトロッコから、音楽ディスク「Bounce」が見つかることがあります。"];
  if(n==="music_disc_flurry")return ["イグルー地下のチェストから見つかることがあります。","ジュークボックスで再生できます。コンパレーター出力は7です。"];
  if(n==="chiseled_soulshale")return ["古代都市のチェストから入手できます。","模様入りのソウルシェールは26.4でサバイバル入手先が追加された装飾ブロックです。"];
