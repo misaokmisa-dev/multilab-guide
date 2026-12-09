@@ -261,4 +261,7 @@ test("item SEO generator and sitemap audit agree on canonical .html URLs",()=>{
  assert.match(audit,/else if\(declared!==url\)/);
  assert.match(audit,/noncanonicalSitemapUrls:urls\.filter/);
  assert.doesNotMatch(audit,/declared\.replace\(/);
+ assert.match(audit,/noncanonicalSitemapUrls:wrong\.map/);
+ const globalWorkflow=read('.github/workflows/update-roblox-global.yml');
+ assert.match(globalWorkflow,/roblox\/data\/catalog\.json/);
 });

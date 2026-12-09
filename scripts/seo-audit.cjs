@@ -39,7 +39,7 @@ for(const url of urls){
   }
  }
 }
-let result={sitemapCount:urls.length,noncanonicalSitemapUrls:urls.filter(u=>{const p=new URL(u).pathname;return !p.endsWith('/')&&!p.endsWith('.html')}),missing,wrongCanonical:wrong,missingCanonical:noCanonical,noindexInSitemap:noindex,brokenLinks:[...bad.values()].sort((a,b)=>b.refs-a.refs)};
+let result={sitemapCount:urls.length,noncanonicalSitemapUrls:wrong.map(x=>x.sitemap),missing,wrongCanonical:wrong,missingCanonical:noCanonical,noindexInSitemap:noindex,brokenLinks:[...bad.values()].sort((a,b)=>b.refs-a.refs)};
 
 if(process.argv.includes('--all')){
  function list(dir=''){

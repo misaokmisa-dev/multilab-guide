@@ -6,6 +6,7 @@ on:
       - '.github/workflows/update-roblox-global.yml'
       - 'scripts/update_roblox_global.py'
       - 'scripts/render_roblox_global_fallback.py'
+      - 'roblox/data/catalog.json'
   schedule:
     - cron: '37 */2 * * *'
   workflow_dispatch:
