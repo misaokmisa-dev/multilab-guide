@@ -266,3 +266,13 @@ test("item SEO generator and sitemap audit agree on canonical .html URLs",()=>{
  const globalWorkflow=read('.github/workflows/update-roblox-global.yml');
  assert.match(globalWorkflow,/roblox\/data\/catalog\.json/);
 });
+
+
+test("Cloudflare production deployment is serialized and dry-run validated",()=>{
+ const workflow=read(".github/workflows/deploy-cloudflare-worker.yml");
+ assert.match(workflow,/branches:\s*\[main\]/);
+ assert.match(workflow,/group:\s*cloudflare-production/);
+ assert.match(workflow,/CLOUDFLARE_API_TOKEN/);
+ assert.match(workflow,/deploy --dry-run/);
+ assert.match(workflow,/command:\s*deploy/);
+});
