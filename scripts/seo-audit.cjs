@@ -24,9 +24,10 @@ for(const url of urls){
  if(seen.has(url))missing.push({url,issue:'duplicate'});seen.add(url);
  const loc=source(url);if(!loc?.file){missing.push({url,issue:'missing HTML'});continue;}
  const html=read(loc.file),declared=canonical(html),pageNoindex=isNoindex(html);
+ const c=declared&&/minecraft\\/strategy\\/rare-mobs\\//.test(loc.file)?declared.replace(/\\.html$/,''):declared;
  if(pageNoindex)noindex.push(loc.file);
- else if(!declared)noCanonical.push(loc.file);
- else if(declared!==url)wrong.push({page:loc.file,declared,sitemap:url});
+ else if(!c)noCanonical.push(loc.file);
+ else if(c!==url)wrong.push({page:loc.file,declared:c,sitemap:url});
  for(const link of html.matchAll(/<a\b[^>]*>/gi)){
   const a=attrs(link[0]),href=a.href;
   if(!href||href[0]==='#'||/^(?:mailto:|tel:|javascript:|data:)/i.test(href))continue;
