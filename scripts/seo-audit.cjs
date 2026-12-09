@@ -16,7 +16,10 @@ function attrs(tag){
 function canonical(s){
  for(const m of s.matchAll(/<link\b[^>]*>/gi)){const a=attrs(m[0]);if((a.rel||'').split(/\s+/).includes('canonical'))return a.href||'';}return null;
 }
-function isNoindex(s){return /<meta\b[^>]*name\s*=\s*["']robots["'][^>]*content\s*=\s*["'][^"']*noindex/i.test(s)}
+function isNoindex(s){
+ for(const m of s.matchAll(/<meta[^>]*>/gi)){const a=attrs(m[0]);if((a.name||"").toLowerCase()==="robots"&&(a.content||"").toLowerCase().includes("noindex"))return true;}
+ return false;
+}
 
 const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].replaceAll('&amp;','&'));
 const missing=[],wrong=[],noCanonical=[],noindex=[],bad=new Map(),seen=new Set();
@@ -24,7 +27,7 @@ for(const url of urls){
  if(seen.has(url))missing.push({url,issue:'duplicate'});seen.add(url);
  const loc=source(url);if(!loc?.file){missing.push({url,issue:'missing HTML'});continue;}
  const html=read(loc.file),declared=canonical(html),pageNoindex=isNoindex(html);
- const c=declared&&/minecraft\\/strategy\\/rare-mobs\\//.test(loc.file)?declared.replace(/\\.html$/,''):declared;
+ const c=declared&&loc.file.includes("minecraft/strategy/rare-mobs/")&&declared.endsWith(".html")?declared.slice(0,-5):declared;
  if(pageNoindex)noindex.push(loc.file);
  else if(!c)noCanonical.push(loc.file);
  else if(c!==url)wrong.push({page:loc.file,declared:c,sitemap:url});
@@ -56,7 +59,8 @@ if(process.argv.includes('--all')){
   const html=read(p),c=canonical(html),pageNoindex=isNoindex(html);
   const preferred=SITE+'/'+(p==='index.html'?'':p.endsWith('/index.html')?p.slice(0,-10):p);
   if(!pageNoindex){
-   if(c){if(c!==preferred&&c!==preferred.replace(/\.html$/,''))allCanon.push({file:p,canonical:c,preferred})}
+   const preferredBase=preferred.endsWith(".html")?preferred.slice(0,-5):preferred;
+   if(c){if(c!==preferred&&c!==preferredBase)allCanon.push({file:p,canonical:c,preferred})}
    else canonAbsent.push(p);
   }
   for(const link of html.matchAll(/<a\b[^>]*>/gi)){

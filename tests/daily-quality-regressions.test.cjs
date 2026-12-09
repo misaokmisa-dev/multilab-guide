@@ -258,10 +258,10 @@ test("item SEO generator and sitemap audit agree on canonical .html URLs",()=>{
  assert.match(generator,/items\/detail\/\{slug\}\.html/);
  assert.match(generator,/if change_canonical\(path, slug\)/);
  assert.match(audit,/function isNoindex\(s\)/);
- assert.match(audit,/else if\(declared!==url\)/);
+ assert.match(audit,/else if\(c!==url\)/);
  assert.match(audit,/noncanonicalSitemapUrls:wrong\.map/);
  assert.match(audit,/rare-mobs/);
- assert.match(audit,/declared\.replace\(/);
+ assert.match(audit,/declared\.slice\(0,-5\)/);
  assert.match(audit,/noncanonicalSitemapUrls:wrong\.map/);
  const globalWorkflow=read('.github/workflows/update-roblox-global.yml');
  assert.match(globalWorkflow,/roblox\/data\/catalog\.json/);
