@@ -66,7 +66,7 @@ test("MOD pages scope their candidate set and expose a live refresh control",()=
   assert.match(page,/Modrinth全体の最新TOP100ではありません/);
   assert.match(page,/id="md-refresh-downloads"/);
   assert.match(page,/aria-live="polite"/);
-  assert.match(page,/<option value="26\.4">26\.4（開発版）<\/option>/);
+  assert.match(page,/<option value="26\.4">26\.4（正式版）<\/option>/);
  }
  const js=read("minecraft/mod-ranking.js");
  assert.match(js,/function loadCompatibility\(key,force=false\)/);
