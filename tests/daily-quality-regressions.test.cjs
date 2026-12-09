@@ -49,9 +49,15 @@ test("item SEO generation keeps all 1,686 items indexable and cache-busted",()=>
  assert.match(seo,/len\(new\) != 182/);
  assert.match(seo,/!= 1686/);
  assert.doesNotMatch(seo,/AdSense quality review|marked noindex/);
- assert.match(seo,/new_count == 0/);
+ assert.match(seo,/canonical_entries/);
+ assert.match(seo,/canonical_item_urls/);
  assert.match(english,/VERSION = "20261209deepfreeze1"/);
  assert.match(english,/texture-index-2026\.js/);
+ const sitemap=read("sitemap.xml");
+ const itemUrls=[...sitemap.matchAll(/<loc>(https:\/\/mlabg\.com\/minecraft\/strategy\/items\/detail\/[^<]+)<\/loc>/g)].map(m=>m[1]);
+ assert.equal(itemUrls.length,1686);
+ assert.equal(new Set(itemUrls).size,1686);
+ assert.ok(itemUrls.every(url=>url.endsWith(".html")));
 });
 
 test("MOD pages scope their candidate set and expose a live refresh control",()=>{
