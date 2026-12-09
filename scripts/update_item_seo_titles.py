@@ -150,33 +150,38 @@ def main() -> None:
         if change_title(path, title) or previous_content is None:
             new_changed += 1
 
-    # Replace old query URLs in the submitted sitemap with the static URLs.
-    sitemap_path = ROOT / "sitemap.xml"
-    sitemap = sitemap_path.read_text(encoding="utf-8")
-    for item in new:
+    # Normalize every item detail URL to its canonical .html page.
+    # This removes legacy extensionless duplicates while preserving all 1,686 items.
+    item_url_pattern = re.compile(
+        r"<url>\\s*<loc>(https://mlabg\\.com/minecraft/strategy/items/detail/[^<]+)</loc>"
+        r"(?:\\s*<lastmod>([^<]+)</lastmod>)?\\s*</url>",
+        re.S,
+    )
+    lastmods = {}
+    for match in item_url_pattern.finditer(sitemap):
+        existing_url, lastmod = match.groups()
+        tail = existing_url.split("/detail/", 1)[1]
+        slug = tail.split("?item=", 1)[1] if "?item=" in tail else tail.split("?", 1)[0]
+        slug = slug.removesuffix(".html")
+        if lastmod and (slug not in lastmods or existing_url.endswith(".html")):
+            lastmods[slug] = lastmod
+    sitemap = item_url_pattern.sub("", sitemap)
+    canonical_entries = []
+    for item in old + new:
         slug = item[1]
-        old_url = f"https://mlabg.com/minecraft/strategy/items/detail/new.html?item={slug}"
         new_url = f"https://mlabg.com/minecraft/strategy/items/detail/{slug}.html"
-        old_loc = f"<loc>{old_url}</loc>"
-        new_loc = f"<loc>{new_url}</loc>"
-        old_count, new_count = sitemap.count(old_loc), sitemap.count(new_loc)
-        if old_count == 1 and new_count == 0:
-            sitemap = sitemap.replace(old_loc, new_loc, 1)
-        elif old_count == 0 and new_count == 0:
-            # Newly generated item pages are indexable and must be discoverable.
-            sitemap = sitemap.replace(
-                "</urlset>",
-                f"  <url><loc>{new_url}</loc></url>\n</urlset>",
-                1,
-            )
-        elif old_count == 0 and new_count == 1:
-            pass
-        else:
-            raise ValueError(f"Sitemap item URL duplicated or conflicting: {slug}")
-    for item in new:
-        new_url = f"https://mlabg.com/minecraft/strategy/items/detail/{item[1]}.html"
-        if sitemap.count(f"<loc>{new_url}</loc>") != 1:
-            raise ValueError(f"New item URL missing or duplicated in sitemap: {item[1]}")
+        lastmod = lastmods.get(slug)
+        lastmod_xml = f"<lastmod>{lastmod}</lastmod>" if lastmod else ""
+        canonical_entries.append(f"<url><loc>{new_url}</loc>{lastmod_xml}</url>")
+    sitemap = sitemap.replace("</urlset>", "\\n".join(canonical_entries) + "\\n</urlset>", 1)
+    canonical_item_urls = re.findall(
+        r"<loc>(https://mlabg\\.com/minecraft/strategy/items/detail/[^<]+)</loc>",
+        sitemap,
+    )
+    if len(canonical_item_urls) != 1686 or len(set(canonical_item_urls)) != 1686:
+        raise ValueError(f"Expected 1,686 unique canonical item URLs, got {len(canonical_item_urls)}")
+    if any(not url.endswith(".html") for url in canonical_item_urls):
+        raise ValueError("Non-canonical extensionless item URL remains in sitemap")
     sitemap_path.write_text(sitemap, encoding="utf-8")
 
     # Preserve the generic query-based template for incoming older links.
