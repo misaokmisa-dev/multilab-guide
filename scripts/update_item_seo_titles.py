@@ -97,7 +97,7 @@ def build_new_item_page(template: str, item, category_names: dict[str, str], rec
     if previous not in source or 'data-item="' + slug + '"' not in source:
         raise ValueError(f"Item template changed unexpectedly: {slug}")
     source = source.replace(previous, fallback, 1)
-    if re.search(r'<meta\\s+name=["\\']robots["\\'][^>]*noindex', source, re.I):
+    if re.search(r'<meta\s+name=["\']robots["\'][^>]*noindex', source, re.I):
         raise ValueError(f"Refusing to generate a noindex item page: {slug}")
     return source
 
@@ -152,6 +152,9 @@ def main() -> None:
 
     # Normalize every item detail URL to its canonical .html page.
     # This removes legacy extensionless duplicates while preserving all 1,686 items.
+    sitemap_path = ROOT / "sitemap.xml"
+    sitemap = sitemap_path.read_text(encoding="utf-8")
+
     item_url_pattern = re.compile(
         r"<url>\s*<loc>(https://mlabg\.com/minecraft/strategy/items/detail/[^<]+)</loc>"
         r"(?:\s*<lastmod>([^<]+)</lastmod>)?\s*</url>",
