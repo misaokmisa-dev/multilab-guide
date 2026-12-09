@@ -99,10 +99,11 @@ test("human-centered design system and page-specific visual hierarchy",()=>{
  for(const bg of ["#be401d","#ad3416","#ba4022","#7b4cdb","#6840da","#1166cb","#004ebc"])
   assert.ok(contrast("#ffffff",bg)>=4.5,"CTA text contrast below AA: "+bg);
 
- for(const page of ["index.html","minecraft/index.html","minecraft/strategy/index.html","minecraft/strategy/updates/index.html","roblox/index.html","roblox/active-ranking.html","devices/index.html"]){
+ for(const page of ["index.html","minecraft/index.html","minecraft/strategy/index.html","minecraft/strategy/updates/index.html","minecraft/mods/index.html","minecraft/tools/index.html","minecraft/strategy/items/index.html","roblox/index.html","roblox/active-ranking.html","devices/index.html"]){
   const html=read(page);
   assert.ok(html.includes("site-unified.css?v=20261202kinetic1"),page+" missing theme version");
-  assert.ok(html.includes("global-site-header.css?v=20261202kinetic1"),page+" missing nav version");
+  const navVersion=["minecraft/index.html","minecraft/strategy/index.html","minecraft/strategy/updates/index.html","minecraft/mods/index.html","minecraft/tools/index.html","minecraft/strategy/items/index.html"].includes(page)?"20261209skip1":"20261202kinetic1";
+  assert.ok(html.includes("global-site-header.css?v="+navVersion),page+" missing nav version "+navVersion);
  }
  for(const type of ["gaming-pc","gaming-laptop","monitors","mice","keyboards","audio"]){
   const html=read("devices/"+type+".html");
