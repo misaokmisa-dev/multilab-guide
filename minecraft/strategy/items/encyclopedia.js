@@ -1,10 +1,10 @@
-/* MULTI LAB GUIDE complete Minecraft Java 1.21.11 item encyclopedia.
-   Exact game item names; fuzzy search, linked recipes, textured 3x3 craft grids. */
+/* MULTI LAB GUIDE Minecraft Java 26.4 item encyclopedia.
+   Official localized item names, fuzzy search, linked recipes, and verified 3x3 craft grids. */
 (()=>{
 "use strict";
 const B="/minecraft/strategy/items/";
 const ASSET="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.11/assets/minecraft/textures/";
-const ASSET_NEW="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4-snapshot-6/assets/minecraft/textures/";
+const ASSET_NEW="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/";
 const DATA=window.MLG_ITEMS, RECIPES=Object.assign({},window.MLG_RECIPES||{},window.MLG_RECIPES_2026||{}), TEX=window.MLG_TEXTURE_INDEX||{item:[],block:[]};
 const EXTRAS=window.MLG_ITEM_ADDITIONS?.items||[], TEX_NEW=window.MLG_TEXTURE_INDEX_2026||{item:[],block:[]};
 if(!DATA){document.querySelector("#ency-root")?.replaceChildren(document.createTextNode("図鑑データを読み込めませんでした。ページを再読み込みしてください。"));return;}
@@ -12,6 +12,7 @@ const items=[...DATA.items,...EXTRAS].map(a=>({id:a[0],name:a[1],jp:a[2],en:a[3]
 const byId=new Map(items.map(i=>[i.id,i])),bySlug=new Map(items.map(i=>[i.name,i]));
 const textureItem=new Set(TEX.item||[]),textureBlock=new Set(TEX.block||[]);
 const newItemTextures=new Set(TEX_NEW.item||[]),newBlockTextures=new Set(TEX_NEW.block||[]);
+const BLOCK_ICON_TEXTURES={calcite_pillar:"calcite_pillar_side",calcite_slab:"calcite",calcite_stairs:"calcite",calcite_wall:"calcite",polished_calcite:"polished_calcite",polished_calcite_slab:"polished_calcite",polished_calcite_stairs:"polished_calcite",polished_calcite_wall:"polished_calcite",polished_calcite_bricks:"polished_calcite_bricks",polished_calcite_brick_slab:"polished_calcite_bricks",polished_calcite_brick_stairs:"polished_calcite_bricks",polished_calcite_brick_wall:"polished_calcite_bricks",chiseled_soulshale:"chiseled_soulshale"};
 const groups=DATA.categories.map(a=>({id:a[0],title:a[1],intro:a[2]})), groupMap=new Map(groups.map(g=>[g.id,g]));
 const altNames={
  "diamond":["ダイヤ","ダイヤ石","宝石"],
@@ -21,6 +22,7 @@ const altNames={
  "redstone":["レッドストーン","レッドダスト","赤い粉","回路"],
  "ender_pearl":["エンダーパール","エンパ","瞬間移動","テレポート"],
  "ender_eye":["エンダーアイ","エンダーの目","要塞を探す"],
+ "music_disc_flurry":["Flurry","フルーリー","ハイパーポーションズ"],
  "elytra":["エリトラ","翼","空を飛ぶ","滑空"],
  "shield":["シールド","盾","防御"],
  "mace":["メイス","ハンマー","落下攻撃"],
@@ -101,7 +103,7 @@ function score(i,query){
  }
  return total;
 }
-// One practical item viewer instead of 1,672 automatically generated, thin SEO pages.
+// One practical item viewer instead of 1,686 automatically generated, thin SEO pages.
 function itemUrl(i){return B+"detail/"+encodeURIComponent(i.name);}
 const CHEST_ICON_URLS={chest:"https://minecraft.wiki/images/Invicon_Chest.png?1cab7",ender_chest:"https://minecraft.wiki/images/Invicon_Ender_Chest.png?b4e68",trapped_chest:"https://minecraft.wiki/images/Invicon_Trapped_Chest.png?cf2b7"};
 // Resolve every gallery and item-detail image with the same rule as tools:
@@ -117,6 +119,8 @@ function verifiedInventoryIcon(name){
  if(item.id>1504&&newItemTextures.has(name))return ASSET_NEW+"item/"+encodeURIComponent(name)+".png";
  if(textureItem.has(name))return ASSET+"item/"+encodeURIComponent(name)+".png";
  if(newItemTextures.has(name))return ASSET_NEW+"item/"+encodeURIComponent(name)+".png";
+ const blockTexture=BLOCK_ICON_TEXTURES[name];
+ if(blockTexture){if(newBlockTextures.has(blockTexture))return ASSET_NEW+"block/"+encodeURIComponent(blockTexture)+".png";if(textureBlock.has(blockTexture))return ASSET+"block/"+encodeURIComponent(blockTexture)+".png";}
  const title=WIKI_INVICON_ALIASES[name]||name.split("_").map(p=>p?p[0].toUpperCase()+p.slice(1):"").join("_");
  return "https://minecraft.wiki/images/Invicon_"+encodeURIComponent(title).replace(/'/g,"%27")+".png";
 }
@@ -132,7 +136,7 @@ function itemAnchor(i,cls="ency-item-link"){
  const a=document.createElement("a");a.href=itemUrl(i);a.className=cls;a.append(icon(i));
  const t=document.createElement("span");const b=document.createElement("strong");b.textContent=i.jp;const small=document.createElement("small");small.textContent=i.name;
  t.append(b,small);
- if(i.release==="26.4-snapshot-6"){const badge=document.createElement("small");badge.className="ency-preview-badge";badge.textContent="26.4 開発版";t.append(badge);}
+ 
  a.append(t);return a;
 }
 const categoryRepresentative={
@@ -579,15 +583,17 @@ function acquisitionSteps(item){
 
 function newItemAcquisition(item){
  const n=item.name;
- const wiki="入手条件が変わる可能性があるため、正式版・開発版の更新内容も確認してください。";
+ const wiki="入手条件が変わる場合があるため、対象バージョンの公式情報も確認してください。";
  if(n.endsWith("_spawn_egg"))return ["スポーンエッグは通常のサバイバルでは入手できません。","対応するバージョンのクリエイティブインベントリ、または権限のあるワールドで入手します。"];
  if(n.endsWith("_map"))return ["対応する構造物や村人の取引などで、探索用の地図を探します。","地図の種類によって入手場所が異なり、一部は廃キャンプのチェストで見つかります。"];
  if(n==="music_disc_bounce")return ["硫黄の洞窟に生成される廃坑を探します。","その廃坑にあるチェスト付きトロッコから、音楽ディスク「Bounce」が見つかることがあります。"];
+ if(n==="music_disc_flurry")return ["イグルー地下のチェストから見つかることがあります。","ジュークボックスで再生できます。コンパレーター出力は7です。"];
+ if(n==="chiseled_soulshale")return ["古代都市のチェストから入手できます。","模様入りのソウルシェールは26.4でサバイバル入手先が追加された装飾ブロックです。"];
  if(n==="sulfur_cube_bucket")return ["硫黄の洞窟で大きいサルファーキューブを探します。","空のバケツを持って大きいサルファーキューブに使用して捕まえます。"];
- if(n==="ice_ball")return ["26.4 Snapshotの氷の洞窟や寒冷地でフロストバイトを探します。","フロストバイトを倒すとドロップする氷の球を回収します。"+wiki];
- if(n==="ice_crystal")return ["26.4 Snapshotの氷の洞窟で、地面などに生成される氷の結晶を探します。","支えを失うと壊れるため、設置・採取時の条件を確認します。"+wiki];
- if(n==="icicle")return ["26.4 Snapshotの氷の洞窟で天井に生成されるつららを探します。","つららは落下すると危険です。採取方法は開発版の仕様を確認してください。"];
- if(n==="brittle_ice")return ["26.4 Snapshotの氷の洞窟でクレバスに生成される脆い氷を探します。","シルクタッチ付きの道具で回収できます。青氷に水を流すと生成する方法もあります。"];
+ if(n==="ice_ball")return ["26.4の氷の洞窟や寒冷地でフロストバイトを探します。","フロストバイトを倒すとドロップする氷の球を回収します。"+wiki];
+ if(n==="ice_crystal")return ["26.4の氷の洞窟で、地面などに生成される氷の結晶を探します。","支えを失うと壊れるため、設置・採取時の条件を確認します。"+wiki];
+ if(n==="icicle")return ["26.4の氷の洞窟で天井に生成されるつららを探します。","つららは落下すると危険です。採取方法は公式の26.4の仕様を確認してください。"];
+ if(n==="brittle_ice")return ["26.4の氷の洞窟でクレバスに生成される脆い氷を探します。","シルクタッチ付きの道具で回収できます。青氷に水を流すと生成する方法もあります。"];
  if(n==="sulfur_spike")return ["地下の硫黄の洞窟で硫黄の尖った鍾乳石を探します。","設置された硫黄の尖った鍾乳石を壊して回収します。"];
  if(n==="sulfur"||n==="cinnabar")return ["地下に生成される硫黄の洞窟を探索します。","硫黄または辰砂のブロックを採掘して回収します。"];
  if(n==="poplar_log"||n==="poplar_wood")return ["寒冷地に近い木漏れ日の森でポプラの木を探します。","ポプラの幹を伐採して回収します。"];
@@ -611,7 +617,7 @@ function initDetail(){
  const q=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
  root.replaceChildren();
  const hero=q("section","ency-detail-hero");hero.append(icon(item,105));
- const part=q("div");const tag=q("span","ency-kicker",groupMap.get(item.cat)?.title+" / Java "+(item.release==="26.4-snapshot-6"?"26.4 Snapshot 6（開発版）":item.release));
+ const part=q("div");const tag=q("span","ency-kicker",groupMap.get(item.cat)?.title+" / Java "+item.release);
  if(item.id>1504){
  if(!location.pathname.endsWith("/view")&&!location.pathname.endsWith("/view.html"))
   document.querySelector('link[rel="canonical"]')?.setAttribute("href",location.origin+itemUrl(item));
@@ -636,7 +642,7 @@ function initDetail(){
  idFact.append(q("dt","","アイテムID"),q("dd","ency-id-value","minecraft:"+item.name));
  names.append(idFact);
  part.append(tag,name,names);
- if(item.release==="26.4-snapshot-6"){part.append(q("p","ency-preview-status","26.4 開発版の発表済み要素・正式実装前。仕様と入手方法は変更される可能性があります。"));}
+ 
  hero.append(part);root.append(hero);
  // Keep all explanatory sections in one continuous card. Only the
  // separate "他のアイテムも調べる" navigation panel remains independent.
