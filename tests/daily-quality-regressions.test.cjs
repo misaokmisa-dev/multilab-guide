@@ -34,6 +34,9 @@ test("item encyclopedia includes the Java 26.4 additions and complete static fal
  assert.match(page,/模様入りのソウルシェール/);
  assert.ok(page.indexOf("正式版：Java 26.4")<page.indexOf('<aside class="as-slot as-inline-single"'));
  assert.equal((page.match(/class="ency-item-link"/g)||[]).length,1686);
+ const js=read("minecraft/strategy/items/encyclopedia.js");
+ assert.equal((page.match(/href="\\/minecraft\\/strategy\\/items\\/detail\\/[^"]+\\.html"/g)||[]).length,1686);
+ assert.match(js,/function itemUrl\\(i\\)\\{return B\\+"detail\\/"\\+encodeURIComponent\\(i\\.name\\)\\+"\\.html";\\}/);
  assert.match(base,/"version":"Java 26\.4"/);
  assert.match(data,/"latestStable":"26\.4"/);
  assert.match(data,/chiseled_soulshale/);
