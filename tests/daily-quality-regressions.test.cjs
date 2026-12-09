@@ -26,6 +26,7 @@ test("Minecraft update summaries reflect the latest official release and disting
 
 test("item encyclopedia includes the Java 26.4 additions and complete static fallback",()=>{
  const page=read("minecraft/strategy/items/index.html");
+ const base=read("minecraft/strategy/items/items-data.js");
  const data=read("minecraft/strategy/items/items-2026-data.js");
  const recipeText=read("minecraft/strategy/items/recipes-2026-data.js");
  assert.match(page,/方解石ブロックセット/);
@@ -33,6 +34,7 @@ test("item encyclopedia includes the Java 26.4 additions and complete static fal
  assert.match(page,/模様入りのソウルシェール/);
  assert.ok(page.indexOf("正式版：Java 26.4")<page.indexOf('<aside class="as-slot as-inline-single"'));
  assert.equal((page.match(/class="ency-item-link"/g)||[]).length,1686);
+ assert.match(base,/"version":"Java 26\.4"/);
  assert.match(data,/"latestStable":"26\.4"/);
  assert.match(data,/chiseled_soulshale/);
  assert.match(data,/music_disc_flurry/);
