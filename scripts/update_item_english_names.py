@@ -2,7 +2,7 @@
 """Keep crawlable Minecraft item-page English names/IDs in sync with registry.
 
 Run AFTER update_item_seo_titles.py so newly generated 2026 item pages are
-enriched as well. All 1,672 static pages gain the same clear terminology shown
+enriched as well. All 1,686 static pages gain the same clear terminology shown
 by encyclopedia.js on interactive load. Idempotent and safe for repeat runs.
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "minecraft/strategy/items"
 DETAILS = BASE / "detail"
-VERSION = "20261101english01"
+VERSION = "20261209deepfreeze1"
 
 
 def read_registry(file: str, var: str) -> dict:
@@ -60,14 +60,12 @@ def update_page(path: Path, item: list, craftable: bool, version: str) -> bool:
         if matches != 1:
             raise ValueError(f"Description tag missing: {path} {attrib}")
 
-    result = re.sub(
-        r'(/minecraft/strategy/items/encyclopedia\.css\?v=)[A-Za-z0-9]+',
-        lambda m: m.group(1) + VERSION, result,
-    )
-    result = re.sub(
-        r'(/minecraft/strategy/items/encyclopedia\.js\?v=)[A-Za-z0-9]+',
-        lambda m: m.group(1) + VERSION, result,
-    )
+    for asset in ("encyclopedia.css", "items-2026-data.js", "recipes-2026-data.js",
+                  "texture-index-2026.js", "encyclopedia.js"):
+        result = re.sub(
+            r'(/minecraft/strategy/items/' + re.escape(asset) + r'\?v=)[A-Za-z0-9]+',
+            lambda m: m.group(1) + VERSION, result,
+        )
     if result == original:
         return False
     path.write_text(result, encoding="utf-8")
@@ -80,8 +78,8 @@ def main() -> None:
     items = old_registry["items"] + new_registry["items"]
     recipes = read_registry("recipes-data.js", "MLG_RECIPES")
     recipes.update(read_registry("recipes-2026-data.js", "MLG_RECIPES_2026"))
-    if len(items) != 1672 or len({v[1] for v in items}) != 1672:
-        raise ValueError("Expected exactly 1,672 unique Minecraft items")
+    if len(items) != 1686 or len({v[1] for v in items}) != 1686:
+        raise ValueError("Expected exactly 1,686 unique Minecraft items")
 
     count = 0
     for item in items:
