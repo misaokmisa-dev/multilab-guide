@@ -153,8 +153,8 @@ def main() -> None:
     # Normalize every item detail URL to its canonical .html page.
     # This removes legacy extensionless duplicates while preserving all 1,686 items.
     item_url_pattern = re.compile(
-        r"<url>\\s*<loc>(https://mlabg\\.com/minecraft/strategy/items/detail/[^<]+)</loc>"
-        r"(?:\\s*<lastmod>([^<]+)</lastmod>)?\\s*</url>",
+        r"<url>\s*<loc>(https://mlabg\.com/minecraft/strategy/items/detail/[^<]+)</loc>"
+        r"(?:\s*<lastmod>([^<]+)</lastmod>)?\s*</url>",
         re.S,
     )
     lastmods = {}
@@ -173,9 +173,9 @@ def main() -> None:
         lastmod = lastmods.get(slug)
         lastmod_xml = f"<lastmod>{lastmod}</lastmod>" if lastmod else ""
         canonical_entries.append(f"<url><loc>{new_url}</loc>{lastmod_xml}</url>")
-    sitemap = sitemap.replace("</urlset>", "\\n".join(canonical_entries) + "\\n</urlset>", 1)
+    sitemap = sitemap.replace("</urlset>", "\n".join(canonical_entries) + "\n</urlset>", 1)
     canonical_item_urls = re.findall(
-        r"<loc>(https://mlabg\\.com/minecraft/strategy/items/detail/[^<]+)</loc>",
+        r"<loc>(https://mlabg\.com/minecraft/strategy/items/detail/[^<]+)</loc>",
         sitemap,
     )
     if len(canonical_item_urls) != 1686 or len(set(canonical_item_urls)) != 1686:
