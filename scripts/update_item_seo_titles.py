@@ -97,6 +97,8 @@ def build_new_item_page(template: str, item, category_names: dict[str, str], rec
     if previous not in source or 'data-item="' + slug + '"' not in source:
         raise ValueError(f"Item template changed unexpectedly: {slug}")
     source = source.replace(previous, fallback, 1)
+    if re.search(r'<meta\\s+name=["\\']robots["\\'][^>]*noindex', source, re.I):
+        raise ValueError(f"Refusing to generate a noindex item page: {slug}")
     return source
 
 
@@ -171,6 +173,10 @@ def main() -> None:
             pass
         else:
             raise ValueError(f"Sitemap item URL duplicated or conflicting: {slug}")
+    for item in new:
+        new_url = f"https://mlabg.com/minecraft/strategy/items/detail/{item[1]}.html"
+        if sitemap.count(f"<loc>{new_url}</loc>") != 1:
+            raise ValueError(f"New item URL missing or duplicated in sitemap: {item[1]}")
     sitemap_path.write_text(sitemap, encoding="utf-8")
 
     # Preserve the generic query-based template for incoming older links.
