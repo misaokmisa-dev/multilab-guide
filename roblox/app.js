@@ -7,9 +7,19 @@ const safeString=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const fmt=n=>Number.isFinite(Number(n))?new Intl.NumberFormat("ja-JP",{notation:"compact",maximumFractionDigits:1}).format(Number(n)):"–";
 const formatJst=raw=>{const d=new Date(raw);return Number.isNaN(d.getTime())?"時刻不明":d.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+" JST";};
 const roUrl=id=>"https://www.roblox.com/games/"+encodeURIComponent(id);
+const METRIC_MAX_AGE_MS=8*60*60*1000;
+const METRIC_CLOCK_SKEW_MS=5*60*1000;
 const last=()=>state.feed?.games||{};
 const hist=()=>state.feed?.rankings||{};
-function metric(g){return last()[g.placeId]||{}}
+function isFreshMetric(m){
+ const ts=Date.parse(m?.sampledAt||"");
+ const age=Date.now()-ts;
+ return Number.isFinite(ts)&&age>=-METRIC_CLOCK_SKEW_MS&&age<=METRIC_MAX_AGE_MS;
+}
+function metric(g){
+ const m=last()[g.placeId]||{};
+ return isFreshMetric(m)?m:{...m,playing:null,rating:null,metricStale:true};
+}
 function validImg(url){try{return /^https:$/i.test(new URL(url).protocol)&&(/\.rbxcdn\.com$/.test(new URL(url).hostname)||new URL(url).hostname==="tr.rbxcdn.com")}catch{return false}}
 function modes(){let h=hist();let measured={week:!!h.week?.ready,month:!!h.month?.ready,rising:!!h.rising?.ready};return measured}
 function updateRankingMethod(measured){
@@ -43,6 +53,10 @@ function updateRankingMethod(measured){
  }
  const note=$("#rb-ranking-method");if(note&&note.textContent!==message)note.textContent=message;
  const freshness=$("#freshness");
+ const metricRows=Object.values(last());
+ const freshMetricCount=metricRows.filter(isFreshMetric).length;
+ const metricTotal=state.catalog.length||metricRows.length;
+ const metricCoverage="個別データ："+freshMetricCount+"/"+metricTotal+"件が8時間以内（古い人数・評価は非表示）";
  let stamp="ゲーム統計の取得時刻は未確認（候補選定日："+date+"）",stale=false;
  if(state.feed?.updatedAt){
   const observed=new Date(state.feed.updatedAt).getTime(),age=Date.now()-observed;
@@ -55,7 +69,7 @@ function updateRankingMethod(measured){
   }
  }
  if(freshness){
-  freshness.textContent=stamp;freshness.classList.toggle("is-stale",stale);
+  freshness.textContent=stamp+" ／ "+metricCoverage;freshness.classList.toggle("is-stale",stale);
   freshness.style.border=stale?"1px solid #c58a42":"";
   freshness.style.background=stale?"#342414":"";
   freshness.style.color=stale?"#ffe0b5":"";
@@ -116,10 +130,11 @@ function render(){
 }
 function card(g,rank,measured){const m=metric(g), url=validImg(m.icon)?m.icon:"", fav=state.bookmarks.has(g.placeId), observed=hist()[state.tab], stat=observed?.ready?(observed.ranks||[]).find(x=>String(x.id)===g.placeId):null;
  let extra=stat?(state.tab==="rising"?"↗ "+(stat.value>=0?"+":"")+Math.round(stat.value)+"%":"平均 "+fmt(stat.value)+"人"):"";
+ const staleNote=m.metricStale?`<span class="rb-data-stale" title="${safeString(m.sampledAt?"最終観測："+formatJst(m.sampledAt):"観測データなし")}">人数データ未更新</span>`:"";
  return `<article class="rb-game"><div class="rb-cover tone-${safeString(COLORS.includes(g.tone)?g.tone:"blue")}"><span class="rb-emoji" aria-hidden="true">${safeString(g.icon)}</span>${url?`<img src="${safeString(url)}" alt="${safeString(g.name)} の公式ゲームアイコン" loading="lazy" referrerpolicy="no-referrer">`:""}<span class="rb-number ${rank<=3?"top3":""}">#${String(rank).padStart(2,"0")}</span></div>
  <div class="rb-card-body"><div class="rb-card-top"><span class="rb-tag">${safeString(g.genre)}</span><button type="button" class="rb-save ${fav?"saved":""}" data-save="${safeString(g.placeId)}" aria-label="${fav?"お気に入りから削除":"お気に入りに追加"}" title="お気に入り">${fav?"♥":"♡"}</button></div>
  <h3>${safeString(g.name)}</h3><p class="rb-desc">${safeString(g.short)}</p>
- <div class="rb-stats"><span>⏱ ${g.minutes}分〜</span><span>${safeString(g.difficulty)}</span>${Number.isFinite(m.playing)?`<span>👥 ${fmt(m.playing)}人</span>`:""}${Number.isFinite(m.rating)?`<span>👍 ${Math.round(m.rating)}%</span>`:""}${extra?`<span class="rb-hot">${safeString(extra)}</span>`:""}</div>
+ <div class="rb-stats"><span>⏱ ${g.minutes}分〜</span><span>${safeString(g.difficulty)}</span>${Number.isFinite(m.playing)?`<span>👥 ${fmt(m.playing)}人</span>`:""}${Number.isFinite(m.rating)?`<span>👍 ${Math.round(m.rating)}%</span>`:""}${staleNote}${extra?`<span class="rb-hot">${safeString(extra)}</span>`:""}</div>
  <div class="rb-card-bottom"><small>${safeString(g.tags.slice(0,2).join(" / "))}</small><a class="rb-play" href="${roUrl(g.placeId)}" target="_blank" rel="nofollow noopener noreferrer">ゲームを開く ↗</a></div></div></article>`}
 function initControls(){
  try{const arr=JSON.parse(localStorage.getItem("mlg-roblox-bookmarks")||"[]");if(Array.isArray(arr))state.bookmarks=new Set(arr.map(String))}catch{}

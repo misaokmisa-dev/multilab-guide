@@ -10,6 +10,8 @@ on:
       - 'ad-system.js'
       - 'index.html'
       - 'home-hero-slider.js'
+      - 'home-hero-slider.css'
+      - 'global-site-header.css'
       - 'tests/daily-quality-regressions.test.cjs'
       - '.github/workflows/daily-quality-regressions.yml'
   pull_request:
@@ -21,6 +23,8 @@ on:
       - 'ad-system.js'
       - 'index.html'
       - 'home-hero-slider.js'
+      - 'home-hero-slider.css'
+      - 'global-site-header.css'
       - 'tests/daily-quality-regressions.test.cjs'
       - '.github/workflows/daily-quality-regressions.yml'
 permissions:
