@@ -329,3 +329,14 @@ test("homepage carousel CTA keeps a 44px minimum touch target at tablet widths",
  assert.ok(css.includes(".mlg-home-slide-cta{"));
  assert.ok(!css.includes("min-height:38px"));
 });
+
+
+test("daily UX CSS and script changes use fresh cache keys on affected pages",()=>{
+ const home=read("index.html"),roblox=read("roblox/index.html");
+ assert.ok(home.includes("/home-hero-slider.css?v=20261209touch1"));
+ assert.ok(roblox.includes("/roblox/roblox.css?v=20261209touch1"));
+ assert.ok(roblox.includes("/roblox/app.js?v=20261209metric2"));
+ for(const path of ["minecraft/index.html","minecraft/strategy/index.html","minecraft/strategy/updates/index.html","minecraft/mods/index.html","minecraft/tools/index.html","minecraft/strategy/items/index.html"]){
+  assert.ok(read(path).includes("/global-site-header.css?v=20261209skip1"),path+" has stale header stylesheet cache key");
+ }
+});
