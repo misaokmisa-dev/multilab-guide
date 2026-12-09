@@ -4,39 +4,54 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const read=p=>fs.readFileSync(p,"utf8");
 
-test("Minecraft update summaries reflect the latest official RC2 and distinguish Preview tracks",()=>{
+test("Minecraft update summaries reflect the latest official release and distinguish Preview tracks",()=>{
  const page=read("minecraft/strategy/index.html");
  const detail=read("minecraft/strategy/updates/index.html");
  const items=read("minecraft/strategy/items/index.html");
- assert.match(page,/2026年12月8日10:50 JSTに再確認/);
- assert.match(page,/Release Candidate 2/);
- assert.match(page,/12月9日（日本時間）/);
- assert.match(page,/deep-freeze-official-release-date-jp/);
- assert.match(page,/50972710029069/);
- assert.match(page,/50854070328845/);
- assert.doesNotMatch(page,/直近72時間に新しいJava／BedrockのRelease・Snapshot・Pre-Release・RC・Previewは確認できませんでした/);
- assert.match(detail,/2026年12月8日10:50 JST/);
- assert.match(detail,/Release Candidate 2/);
- assert.match(detail,/12月9日（日本時間）/);
- assert.match(detail,/deep-freeze-official-release-date-jp/);
- assert.doesNotMatch(detail,/12月8日配信予定/);
- assert.match(detail,/50972710029069/);
- assert.match(detail,/Snapshot 8〜9/);
- assert.doesNotMatch(detail,/Snapshot 8〜10/);
- assert.match(detail,/deep-freeze-official-release-date/);
- assert.match(detail,/Deep Freeze系列Preview：26\.70\.26/);
- assert.match(detail,/別系列最新Preview：27\.0\.20/);
- assert.match(items,/2026年12月8日10:50 JST/);
- assert.match(items,/50972710029069/);
+ assert.match(page,/Java版26\.4と統合版26\.70は2026年12月8日に正式リリース/);
+ assert.match(page,/Bedrock Preview 27\.0\.20/);
+ assert.match(page,/minecraft-java-edition-26-4/);
+ assert.match(page,/50315932701837/);
+ assert.doesNotMatch(page,/正式版の公開は未確認|配信予定日は12月9日|Release Candidate 2が最新の開発版/);
+ assert.match(detail,/2026年12月9日10:05 JST/);
+ assert.match(detail,/Java版26\.4 正式リリース/);
+ assert.match(detail,/統合版26\.70 正式リリース/);
+ assert.match(detail,/Preview 27\.0\.20/);
+ assert.match(detail,/minecraft-java-edition-26-4/);
+ assert.match(detail,/50315932701837/);
+ assert.doesNotMatch(detail,/正式版の公開は確認できていません|配信予定/);
+ assert.match(items,/Java版26\.4正式版までの全1,686種類/);
+ assert.match(items,/2026年12月9日/);
 });
 
-test("item encyclopedia discloses Snapshot 7+ omissions before the first ad",()=>{
+test("item encyclopedia includes the Java 26.4 additions and complete static fallback",()=>{
  const page=read("minecraft/strategy/items/index.html");
- assert.match(page,/Snapshot 7で追加された方解石の建材セット・音楽ディスク/);
- assert.ok(page.indexOf("Snapshot 7で追加された")<page.indexOf('<aside class="as-slot as-inline-single"'));
- assert.match(page,/公式Snapshot 7/);
- assert.match(page,/Java版26\.3までの正式実装情報/);
- assert.doesNotMatch(page,/Minecraft Java 1\.21\.11のアイテム情報を基に/);
+ const data=read("minecraft/strategy/items/items-2026-data.js");
+ const recipeText=read("minecraft/strategy/items/recipes-2026-data.js");
+ assert.match(page,/方解石ブロックセット/);
+ assert.match(page,/レコード「Flurry」/);
+ assert.match(page,/模様入りのソウルシェール/);
+ assert.ok(page.indexOf("正式版：Java 26.4")<page.indexOf('<aside class="as-slot as-inline-single"'));
+ assert.equal((page.match(/class="ency-item-link"/g)||[]).length,1686);
+ assert.match(data,/"latestStable":"26\.4"/);
+ assert.match(data,/chiseled_soulshale/);
+ assert.match(data,/music_disc_flurry/);
+ const recipes=JSON.parse(recipeText.match(/window\.MLG_RECIPES_2026=(\{[\s\S]*\});/)[1]);
+ assert.ok(recipes["1677"]);
+ assert.ok(recipes["1681"]);
+ for(const id of [1673,1674,1675,1676,1678,1679,1680,1682,1683,1684])assert.equal(recipes[String(id)],undefined);
+ assert.doesNotMatch(page,/Snapshot 7で追加された方解石の建材セット・音楽ディスク/);
+});
+
+test("item SEO generation keeps all 1,686 items indexable and cache-busted",()=>{
+ const seo=read("scripts/update_item_seo_titles.py");
+ const english=read("scripts/update_item_english_names.py");
+ assert.match(seo,/len\(new\) != 182/);
+ assert.match(seo,/!= 1686/);
+ assert.doesNotMatch(seo,/AdSense quality review|marked noindex/);
+ assert.match(seo,/new_count == 0/);
+ assert.match(english,/VERSION = "20261209deepfreeze1"/);
+ assert.match(english,/texture-index-2026\.js/);
 });
 
 test("MOD pages scope their candidate set and expose a live refresh control",()=>{
