@@ -273,6 +273,7 @@ test("Cloudflare production deployment is serialized and dry-run validated",()=>
  assert.match(workflow,/branches:\s*\[main\]/);
  assert.match(workflow,/group:\s*cloudflare-production/);
  assert.match(workflow,/CLOUDFLARE_API_TOKEN/);
- assert.match(workflow,/deploy --dry-run/);
- assert.match(workflow,/command:\s*deploy/);
+ assert.match(workflow,/deploy --config wrangler\.jsonc --dry-run/);
+ assert.match(workflow,/command:\s*deploy --config wrangler\.jsonc/);
+ assert.match(workflow,/wranglerVersion: '3\.90\.0'/);
 });
