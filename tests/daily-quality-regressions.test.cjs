@@ -310,6 +310,8 @@ test("Minecraft MOD server availability note is checked against the current offi
  const page=read("minecraft/mods/index.html");
  assert.ok(page.includes("2026年12月9日確認"));
  assert.ok(page.includes("ConoHa for GAMEは新規受付を一時停止中"));
+ assert.ok(page.includes("空きが非常に少ない状況です"));
+ assert.ok(page.includes("新規申込みを受け付けられない場合"));
  assert.ok(!page.includes("2026年11月6日確認"));
 });
 
