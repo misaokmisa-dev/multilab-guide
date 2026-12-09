@@ -277,3 +277,12 @@ test("Cloudflare production deployment is serialized and dry-run validated",()=>
  assert.match(workflow,/command:\s*deploy --config wrangler\.jsonc/);
  assert.match(workflow,/wranglerVersion: '3\.90\.0'/);
 });
+
+
+test("ROBLOX static fallback no longer exposes an obsolete candidate date and cache-busts freshness scripts",()=>{
+ const page=read("roblox/index.html");
+ assert.doesNotMatch(page,/2026年10月26日選定/);
+ assert.match(page,/候補カタログの更新日を基準/);
+ assert.match(page,/app\.js\?v=20261209freshness1/);
+ assert.match(page,/active\.js\?v=20261209freshness1/);
+});
