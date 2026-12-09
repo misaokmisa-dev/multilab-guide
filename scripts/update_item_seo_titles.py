@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Synchronize Minecraft item-page search titles with actual crafting recipes.
 
-The site has 1,504 pre-rendered HTML pages and 168 query-driven new items.
-SEO-critical <title> and og:title must exist in the served HTML, not only JS.
+The registry has 1,504 base items and 182 Java 26.4 additions (1,686 total).
+Every item gets a crawlable canonical HTML page and a sitemap entry; noindex/AdSense review exclusions are not used.
 Crafting-table recipe -> 【マイクラ】 ○○の作り方と使い方
 No crafting-table recipe -> 【マイクラ】 ○○の入手方法
 """
@@ -105,9 +105,9 @@ def main() -> None:
     new = js_data("items-2026-data.js", "MLG_ITEM_ADDITIONS")["items"]
     recipes = js_data("recipes-data.js", "MLG_RECIPES")
     recipes.update(js_data("recipes-2026-data.js", "MLG_RECIPES_2026"))
-    if len(old) != 1504 or len(new) != 168:
+    if len(old) != 1504 or len(new) != 182:
         raise ValueError(f"Unexpected item registry size: {len(old)}+{len(new)}")
-    if len({item[1] for item in old + new}) != 1672:
+    if len({item[1] for item in old + new}) != 1686:
         raise ValueError("Item slugs are not unique")
 
     changed = created = obtained = 0
@@ -160,10 +160,14 @@ def main() -> None:
         old_count, new_count = sitemap.count(old_loc), sitemap.count(new_loc)
         if old_count == 1 and new_count == 0:
             sitemap = sitemap.replace(old_loc, new_loc, 1)
-        elif old_count == 0 and new_count in (0, 1):
-            # During the AdSense quality review, generic per-item pages are
-            # deliberately excluded from the sitemap (and marked noindex).
-            # Keep detailed-item URLs out until their content is enhanced.
+        elif old_count == 0 and new_count == 0:
+            # Newly generated item pages are indexable and must be discoverable.
+            sitemap = sitemap.replace(
+                "</urlset>",
+                f"  <url><loc>{new_url}</loc></url>\\n</urlset>",
+                1,
+            )
+        elif old_count == 0 and new_count == 1:
             pass
         else:
             raise ValueError(f"Sitemap item URL duplicated or conflicting: {slug}")
