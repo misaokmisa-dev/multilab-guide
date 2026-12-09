@@ -104,7 +104,7 @@ function score(i,query){
  return total;
 }
 // One practical item viewer instead of 1,686 automatically generated, thin SEO pages.
-function itemUrl(i){return B+"detail/"+encodeURIComponent(i.name);}
+function itemUrl(i){return B+"detail/"+encodeURIComponent(i.name)+".html";}
 const CHEST_ICON_URLS={chest:"https://minecraft.wiki/images/Invicon_Chest.png?1cab7",ender_chest:"https://minecraft.wiki/images/Invicon_Ender_Chest.png?b4e68",trapped_chest:"https://minecraft.wiki/images/Invicon_Trapped_Chest.png?cf2b7"};
 // Resolve every gallery and item-detail image with the same rule as tools:
 // exact flat item sprite is authoritative; block faces / unrelated materials
