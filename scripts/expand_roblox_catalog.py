@@ -6,6 +6,7 @@ editorial descriptions. Cross-check current game statistics with Roblox API in
 update_roblox.py. Failed pages are skipped, not replaced with invented games.
 """
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone, timedelta
 from html import unescape
 import json
 from pathlib import Path
@@ -47,7 +48,7 @@ def get(item):
     with urllib.request.urlopen(req,timeout=14) as resp:
       data=resp.read().decode("utf-8")
   except (urllib.error.URLError,TimeoutError,UnicodeError) as exc:
-    print("WARN fetch",url,str(exc),flush=True);return slug,page,[]
+    print("WARN fetch",url,str(exc),flush=True);return slug,page,[],False
   items=[]
   # Each listing card links to a real root place ID. Names come from h3 headings.
   for m in re.finditer(r'<a\s+class="game-card-link"\s+href="/games/(\d+)/[^"]*"[^>]*>(.*?)</a>',data,re.S):
@@ -58,18 +59,29 @@ def get(item):
     if not title or len(title)>120:continue
     uid=re.search(r'/data/game_images/(\d+)/',markup)
     items.append({"placeId":place,"name":title,"universeId":uid.group(1) if uid else None})
+  if not items:
+    print("WARN no parseable game cards",url,flush=True)
+    return slug,page,[],False
   print("source",slug,page,len(items),flush=True)
-  return slug,page,items
+  return slug,page,items,True
 
 def main():
   original=json.loads(PATH.read_text(encoding="utf-8"))
   old={str(g["placeId"]):g for g in original.get("games",[])}
   found={}
   tasks=[(slug,page) for slug in GROUPS for page in range(1,5)]
+  failed_pages=[]
+  successful_pages=0
+  successful_genres=set()
   # Moderate parallelism; no high-frequency repeated scraping.
   with ThreadPoolExecutor(max_workers=5) as ex:
     for future in as_completed([ex.submit(get,t) for t in tasks]):
-      slug,page,items=future.result()
+      slug,page,items,ok=future.result()
+      if not ok:
+        failed_pages.append((slug,page))
+        continue
+      successful_pages+=1
+      if GROUPS[slug]:successful_genres.add(GROUPS[slug])
       for pos,item in enumerate(items):
         id=item["placeId"]
         entry=found.setdefault(id,{"placeId":id,"genres":set(),"short":False,"solo":False,"friends":False,"ranks":[]})
@@ -124,12 +136,22 @@ def main():
     id=str(g["placeId"])
     if id in seen or not re.fullmatch(r'\d{6,20}',id):continue
     seen.add(id);clean.append(g)
-  if len(clean)<80:
-    print("Only",len(clean),"usable games; aborting unsafe replacement.")
+  if len(clean)<80 or len(found)<80 or len(successful_genres)<5 or successful_pages<12:
+    print("Insufficient fresh discovery coverage; preserving the existing catalog.",
+      "parsed_unique=",len(found),"successful_pages=",successful_pages,
+      "failed_pages=",len(failed_pages),"genre_groups=",len(successful_genres),flush=True)
     raise SystemExit(2)
+  now=datetime.now(timezone.utc).astimezone(JST)
   original["games"]=clean
-  original["date"]="2026-10-26"
-  original["basis"]="既存の編集部選定作品と、外部の公開ゲーム一覧にあるタイトル・公式ゲームIDから候補を拡張。プレイヤー数と評価はRoblox公開APIで検証・更新します。週間・月間の実測順位は観測データが十分に集まってから掲載します。"
+  original["date"]=now.date().isoformat()
+  original["discoveryUpdatedAt"]=now.isoformat(timespec="minutes")
+  original["discoveryCoverage"]={
+    "successfulPages":successful_pages,
+    "requestedPages":len(tasks),
+    "failedPages":len(failed_pages),
+    "genreGroups":sorted(successful_genres)
+  }
+  original["basis"]="日本語の公開ゲーム一覧から候補を再取得した日付を表示。ゲームIDとタイトルを確認し、プレイヤー数・評価はRoblox公開APIの観測値で別途更新します。週間・月間の実測順位は観測期間と件数が十分な場合のみ掲載します。"
   original["discoverySource"]="https://www.roburo.jp/genres/"
   PATH.write_text(json.dumps(original,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
   print("CATALOG_READY",len(clean),"byGenre",{g:sum(1 for x in clean if g in x.get("genres",[x["genre"]])) for g in DEFAULTS},flush=True)

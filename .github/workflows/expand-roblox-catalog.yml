@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'scripts/expand_roblox_catalog.py'
+  schedule:
+    - cron: '15 0 * * *'
   workflow_dispatch:
 permissions:
   contents: write

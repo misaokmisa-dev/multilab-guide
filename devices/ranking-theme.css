@@ -443,3 +443,19 @@
  .ranking-page .rank-item,.ranking-page .amazon-cta,.ranking-page .rank-tab{transition:none!important;animation:none!important}
  .ranking-page .rank-item:hover,.ranking-page .amazon-cta:hover{transform:none!important}
 }
+
+/* 2026-12-09 MOBILE LEGIBILITY PASS: preserve two columns on normal phones, avoid cramped 320–380px cards. */
+@media(max-width:680px){
+ .ranking-page .rank-details h3{font-size:14px;line-height:1.42;min-height:40px}
+ .ranking-page .rank-spec{font-size:12px;line-height:1.55}
+ .ranking-page .rank-amazon-meta{font-size:11px;line-height:1.45}
+}
+@media(max-width:380px){
+ .ranking-page .rank-list{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ranking-page .rank-item{min-height:0;padding:12px}
+ .ranking-page .rank-image{height:156px;min-height:156px}
+ .ranking-page .rank-details h3{font-size:15px;min-height:0}
+ .ranking-page .rank-spec{font-size:13px}
+ .ranking-page .rank-amazon-meta{font-size:12px}
+ .ranking-page .amazon-cta{min-height:48px;font-size:14px}
+}

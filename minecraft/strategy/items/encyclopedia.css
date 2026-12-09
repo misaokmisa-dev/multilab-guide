@@ -203,3 +203,11 @@ body.mc-ambient button.ency-button{min-height:44px}
  body.mc-ambient .ency-category-copy b{font-size:13px}
  body.mc-ambient .ency-category-copy small{font-size:11px}
 }
+
+/* 2026-12-09 MOBILE CATEGORY LEGIBILITY: larger labels and clearer icon anchors on narrow screens. */
+@media(max-width:560px){
+ body.mc-ambient .ency-category{gap:9px;padding:11px 10px;min-height:88px}
+ body.mc-ambient .ency-category .ency-icon{flex:0 0 48px!important;width:48px!important;height:48px!important}
+ body.mc-ambient .ency-category-copy b{font-size:13px;line-height:1.45}
+ body.mc-ambient .ency-category-copy small{font-size:11px;line-height:1.4}
+}

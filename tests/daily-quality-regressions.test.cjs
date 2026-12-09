@@ -193,3 +193,51 @@ test("ROBLOX ranking loading states and result counts are announced accessibly",
  assert.match(seo,/box\.setAttribute\("aria-busy","true"\)/);
  assert.match(seo,/box\.setAttribute\("aria-busy","false"\)/);
 });
+
+
+test("ROBLOX candidate discovery refreshes daily and fails closed on weak source coverage",()=>{
+ const script=read("scripts/expand_roblox_catalog.py");
+ const workflow=read(".github/workflows/expand-roblox-catalog.yml");
+ assert.match(script,/from datetime import datetime, timezone, timedelta/);
+ assert.match(script,/JST=timezone\(timedelta\(hours=9\)\)/);
+ assert.match(script,/successful_genres/);
+ assert.match(script,/len\(found\)<80/);
+ assert.match(script,/len\(successful_genres\)<5/);
+ assert.match(script,/datetime\.now\(timezone\.utc\)\.astimezone\(JST\)/);
+ assert.doesNotMatch(script,/original\["date"\]\s*=\s*["']2026-10-26["']/);
+ assert.match(workflow,/cron: '15 0 \* \* \*'/);
+ assert.match(workflow,/concurrency:/);
+});
+
+test("ROBLOX popular and global rankings disclose stale/fallback data",()=>{
+ const app=read("roblox/app.js"),active=read("roblox/active.js");
+ assert.match(app,/age>8\*60\*60\*1000/);
+ assert.match(app,/更新遅延・最終取得/);
+ assert.match(app,/classList\.toggle\("is-stale",stale\)/);
+ assert.match(active,/function setFreshness\(message,stale=false\)/);
+ assert.match(active,/現在の人数ではありません/);
+ assert.match(active,/公式の最新値を取得できませんでした/);
+});
+
+test("mobile device rankings and Minecraft category tiles remain readable on narrow screens",()=>{
+ const device=read("devices/ranking-theme.css"),items=read("minecraft/strategy/items/encyclopedia.css");
+ assert.match(device,/@media\(max-width:680px\)/);
+ assert.match(device,/@media\(max-width:380px\)/);
+ assert.match(device,/grid-template-columns:minmax\(0,1fr\)/);
+ assert.match(device,/font-size:15px/);
+ assert.match(device,/min-height:48px/);
+ assert.match(items,/MOBILE CATEGORY LEGIBILITY/);
+ assert.match(items,/min-height:88px/);
+ assert.match(items,/flex:0 0 48px!important/);
+});
+
+test("device review disclosure no longer claims stale November 2 rating data",()=>{
+ const pages=["devices/gaming-pc.html","devices/gaming-laptop.html","devices/monitors.html","devices/mice.html","devices/keyboards.html","devices/audio.html"];
+ for(const path of pages){
+  const page=read(path);
+  assert.match(page,/Amazonの星評価・レビュー件数は最新の認証済みデータを確認できないため表示していません/);
+  assert.doesNotMatch(page,/Amazon星評価・件数は2026年11月2日に確認した参考情報です/);
+  assert.match(page,/ranking-theme\.css\?v=20261209mobile1/);
+ }
+ assert.match(read("minecraft/strategy/items/index.html"),/encyclopedia\.css\?v=20261209readable1/);
+});

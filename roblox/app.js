@@ -42,8 +42,27 @@ function updateRankingMethod(measured){
   message="編集部が選定したおすすめ順です。実測の人気順位ではありません。";
  }
  const note=$("#rb-ranking-method");if(note&&note.textContent!==message)note.textContent=message;
- const stamp=state.feed?.updatedAt?"ゲーム統計最終取得："+formatJst(state.feed.updatedAt):"ゲーム統計の取得時刻は未確認（候補選定日："+date+"）";
- const freshness=$("#freshness");if(freshness&&freshness.textContent!==stamp)freshness.textContent=stamp;
+ const freshness=$("#freshness");
+ let stamp="ゲーム統計の取得時刻は未確認（候補選定日："+date+"）",stale=false;
+ if(state.feed?.updatedAt){
+  const observed=new Date(state.feed.updatedAt).getTime(),age=Date.now()-observed;
+  if(!Number.isFinite(observed)||age < -5*60*1000){
+   stale=true;stamp="統計の取得時刻を確認できません（候補選定日："+date+"）";
+  }else{
+   const ageLabel=age<60000?"1分未満前":age<3600000?Math.floor(age/60000)+"分前":Math.floor(age/3600000)+"時間前";
+   stale=age>8*60*60*1000;
+   stamp=(stale?"更新遅延・最終取得：":"ゲーム統計最終取得：")+formatJst(state.feed.updatedAt)+"（"+ageLabel+"）";
+  }
+ }
+ if(freshness){
+  freshness.textContent=stamp;freshness.classList.toggle("is-stale",stale);
+  freshness.style.border=stale?"1px solid #c58a42":"";
+  freshness.style.background=stale?"#342414":"";
+  freshness.style.color=stale?"#ffe0b5":"";
+  freshness.style.padding=stale?"7px 10px":"";
+  freshness.style.borderRadius=stale?"8px":"";
+  freshness.style.fontWeight=stale?"850":"";
+ }
 }
 function ordering(g){
  const mode=state.tab, observed=hist()[mode], ranks=observed?.ranks||[];
