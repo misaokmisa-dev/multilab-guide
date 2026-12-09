@@ -16,6 +16,7 @@ import urllib.request
 
 ROOT=Path(__file__).resolve().parent.parent
 PATH=ROOT/"roblox/data/catalog.json"
+JST=timezone(timedelta(hours=9))
 BASE="https://www.roburo.jp/genres/"
 GROUPS={
   "roleplay":"ロールプレイ",

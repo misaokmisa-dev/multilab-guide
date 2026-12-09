@@ -241,3 +241,24 @@ test("device review disclosure no longer claims stale November 2 rating data",()
  }
  assert.match(read("minecraft/strategy/items/index.html"),/encyclopedia\.css\?v=20261209readable1/);
 });
+
+
+test("Minecraft strategy overview distinguishes Java RC2 from stable 26.4",()=>{
+ const page=read("minecraft/strategy/index.html");
+ assert.match(page,/Release Candidate 2/);
+ assert.match(page,/12月7日公開/);
+ assert.match(page,/12月8日の正式版26\.4/);
+ assert.match(page,/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2/);
+});
+
+test("item SEO generator and sitemap audit agree on canonical .html URLs",()=>{
+ const generator=read("scripts/update_item_seo_titles.py");
+ const audit=read("scripts/seo-audit.cjs");
+ assert.match(generator,/def change_canonical\(path: Path, slug: str\)/);
+ assert.match(generator,/items\/detail\/\{slug\}\.html/);
+ assert.match(generator,/if change_canonical\(path, slug\)/);
+ assert.match(audit,/function isNoindex\(s\)/);
+ assert.match(audit,/else if\(declared!==url\)/);
+ assert.match(audit,/noncanonicalSitemapUrls:urls\.filter/);
+ assert.doesNotMatch(audit,/declared\.replace\(/);
+});

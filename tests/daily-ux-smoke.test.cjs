@@ -106,7 +106,7 @@ test("human-centered design system and page-specific visual hierarchy",()=>{
  }
  for(const type of ["gaming-pc","gaming-laptop","monitors","mice","keyboards","audio"]){
   const html=read("devices/"+type+".html");
-  assert.ok(html.includes("ranking-theme.css?v=20261202kinetic1"),type+" missing product theme");
+  assert.ok(html.includes("ranking-theme.css?v=20261209mobile1"),type+" missing product theme");
   assert.ok(html.includes("global-site-header.css?v=20261202kinetic1"),type+" missing nav version");
  }
  for(const [name,css] of [["global",style],["navigation",nav],["ranking",product]]){

@@ -26,6 +26,28 @@ def js_data(filename: str, variable: str):
     return json.loads(source[match.end():].strip().removesuffix(";"))
 
 
+def change_canonical(path: Path, slug: str) -> bool:
+    source = path.read_text(encoding="utf-8")
+    tags = list(re.finditer(r"<link\b[^>]*>", source, flags=re.I))
+    matches = [m for m in tags if re.search(r"""\brel\s*=\s*["']canonical["']""", m.group(0), flags=re.I)]
+    if len(matches) != 1:
+        raise ValueError(f"{path}: expected exactly one canonical link, found {len(matches)}")
+    match = matches[0]
+    canonical_url = f"https://mlabg.com/minecraft/strategy/items/detail/{slug}.html"
+    updated_tag, count = re.subn(
+        r"""(\bhref\s*=\s*["'])[^"']*(["'])""",
+        lambda m: m.group(1) + canonical_url + m.group(2),
+        match.group(0), count=1, flags=re.I
+    )
+    if count != 1:
+        raise ValueError(f"{path}: canonical link has no href attribute")
+    if updated_tag == match.group(0):
+        return False
+    updated = source[:match.start()] + updated_tag + source[match.end():]
+    path.write_text(updated, encoding="utf-8")
+    return True
+
+
 def change_title(path: Path, title: str) -> bool:
     source = path.read_text(encoding="utf-8")
     safe_text = html.escape(title, quote=False)
@@ -112,7 +134,7 @@ def main() -> None:
     if len({item[1] for item in old + new}) != 1686:
         raise ValueError("Item slugs are not unique")
 
-    changed = created = obtained = 0
+    changed = created = obtained = canonical_changed = 0
     missing = []
     for item_id, slug, japanese_name, *_ in old:
         has_craft = bool(recipes.get(str(item_id)))
@@ -124,6 +146,8 @@ def main() -> None:
             continue
         if change_title(path, title):
             changed += 1
+        if change_canonical(path, slug):
+            canonical_changed += 1
         if has_craft:
             created += 1
         else:
@@ -149,6 +173,8 @@ def main() -> None:
         title = "【マイクラ】 " + name + ("の作り方と使い方" if has_craft else "の入手方法")
         if change_title(path, title) or previous_content is None:
             new_changed += 1
+        if change_canonical(path, slug):
+            canonical_changed += 1
 
     # Normalize every item detail URL to its canonical .html page.
     # This removes legacy extensionless duplicates while preserving all 1,686 items.
@@ -194,7 +220,7 @@ def main() -> None:
     print(f"New items with individual HTML and sitemap URLs: {len(new)}; refreshed: {new_changed}.")
     print(
         f"Validated {len(old)} existing item pages; {created} crafting titles, "
-        f"{obtained} acquisition titles; {changed} updated. "
+        f"{obtained} acquisition titles; {changed} titles updated, {canonical_changed} canonical URLs normalized to .html. "
         f"Dynamic 2026 additions: {len(new)}; template changed: {template_changed}."
     )
 
