@@ -164,7 +164,7 @@ def main() -> None:
             # Newly generated item pages are indexable and must be discoverable.
             sitemap = sitemap.replace(
                 "</urlset>",
-                f"  <url><loc>{new_url}</loc></url>\\n</urlset>",
+                f"  <url><loc>{new_url}</loc></url>\n</urlset>",
                 1,
             )
         elif old_count == 0 and new_count == 1:
