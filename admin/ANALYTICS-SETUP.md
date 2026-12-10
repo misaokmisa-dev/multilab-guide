@@ -13,15 +13,26 @@ https://multilab-guide.mlguide.workers.dev/admin/affiliate-report.html
 - セッションの終了時にはデータが消えるので、必要なら集計CSVとして書き出し
 - 正式な報酬レポートがない項目は「—」表示（収益を推測しない）
 
-## Cloudflareの計測を有効にするための設定
-GitHubへのソース追加は済んでいますが、Cloudflareの現在のデプロイは静的ファイルのみを配信しており /api/affiliate-summary は404です。次の設定を Cloudflare 側で適用する必要があります。
+## Cloudflareの計測APIを有効にするための設定
 
-1. Cloudflare Workersのプロジェクト `multilab-guide` を開く。
-2. Git連携のビルド・デプロイコマンドを確認し、`npx wrangler@latest deploy --config wrangler.jsonc` で `worker/affiliate-analytics.js` をエントリポイントとしてデプロイする。Cloudflare側の設定が異なる場合は、既存の正常なサイト配信を保ちながら変更する。
-3. Workerの「Settings → Variables and Secrets」で `MLG_ADMIN_TOKEN` という Secret を登録（英数字ランダム32文字以上。値はGitHub・サイトに掲載しない）。
-4. `wrangler.jsonc` には `MLG_EVENTS` の Analytics Engine と `MLG_SQL` の Analytics SQL の binding を用意済み。デプロイで有効化される。Analytics SQL は Wrangler 4.145.0 以降が必要。
-5. `/api/affiliate-event` の GET は405、`/api/affiliate-summary` の認証なしGETは401になることを確認する（404ならWorkerが反映されていない）。
-6. 管理画面で `MLG_ADMIN_TOKEN` を入力し、「アクセス・クリックを更新」を押す。
+### 2026-12-10の稼働確認
+Worker自体は公開ドメインで稼働しています。確認できた応答は次のとおりです。
+
+- `GET /api/affiliate-event` → **405 Method Not Allowed**（POST専用ルートとして正常）
+- `GET /api/affiliate-summary` → **503 Service Unavailable**（管理用トークン未設定）
+- `GET /api/world-score-admin` → **401 Unauthorized**（認証が必要なルートとして応答）
+
+したがって、現在の問題は「Workerが未デプロイで404」ではありません。ソースの `worker/affiliate-analytics.js` では、`/api/affiliate-summary` は `MLG_ADMIN_TOKEN` が存在しない場合に503を返す実装です。**再デプロイを繰り返す前に、Cloudflare側のSecretを設定してください。**
+
+### 必要なCloudflare設定
+1. Cloudflare Dashboardで **Workers & Pages → multilab-guide → Settings → Variables and Secrets** を開く。
+2. Production環境に `MLG_ADMIN_TOKEN` という名前の **Secret** を追加する。値は推測されにくいランダムな32文字以上とし、GitHub・公開HTML・チャットには記載しない。
+3. `wrangler.jsonc` に定義済みの `MLG_EVENTS`（Analytics Engine）と `MLG_SQL`（Analytics SQL）のBindingがProductionに反映されていることを確認する。Analytics SQLにはWrangler 4.145.0以降が必要。
+4. Secretの保存後、Cloudflareが要求する場合のみWorkerを再デプロイする。通常のサイト静的ファイルや広告設定を変更する必要はない。
+5. 認証なしの `GET /api/affiliate-summary?days=7` が **401** になることを確認する。これはSecretが読み込まれ、認証チェックまで到達した状態。管理画面に同じトークンを入力すると、Authorization: Bearerヘッダーで集計JSONを取得する。
+6. Secret設定後も503が続く場合は、CloudflareのProduction環境における `MLG_SQL` BindingとAnalytics SQLの有効化・デプロイログを確認する。
+
+`/api/affiliate-event` はPOST専用です。GETが405であることは正常です。実際のページ表示・リンク表示・クリックは `affiliate-tracker.js` が送信します。テスト目的で本番APIへ架空イベントをPOSTすると実績を汚すため、送信しないでください。
 
 Cloudflare Analytics Engine はサイトのページ表示、アフィリエイトリンクの画面内表示、クリックをCookieなしで記録します。ASP広告iframe内のクリックは記録できません。サーバ側に個人名・IP・クエリ文字列・Cookieなどを集めない設計です。
 
