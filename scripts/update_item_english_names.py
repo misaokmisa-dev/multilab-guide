@@ -68,7 +68,7 @@ def update_page(path: Path, item: list, craftable: bool, version: str) -> bool:
             "<h2>概要・入手方法・使い道</h2>", 1,
         )
         result = re.sub(
-            r"(?:アイテムの)?材料や入手方法、3×3クラフトの配置図、",
+            r"(?:アイテムの)?材料や入手方法、(?:クラフトの)?3×3(?:クラフトの)?配置図、",
             "入手方法や使い道、", result, count=1,
         )
 

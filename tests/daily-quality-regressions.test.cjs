@@ -52,15 +52,19 @@ test("item encyclopedia includes the Java 26.4 additions and complete static fal
 
 test("item detail static fallback and SEO title reflect real crafting availability",()=>{
  const diamond=read("minecraft/strategy/items/detail/diamond.html");
+ const bedrock=read("minecraft/strategy/items/detail/bedrock.html");
  const nameTag=read("minecraft/strategy/items/detail/name_tag.html");
  const generator=read("scripts/update_item_english_names.py");
  const workflow=read(".github/workflows/update-item-seo-titles.yml");
- assert.match(diamond,/<title>【マイクラ】 ダイヤモンドの入手方法<\/title>/);
- assert.match(diamond,/name="description" content="[^"]*入手方法を紹介/);
- assert.doesNotMatch(diamond,/ダイヤモンドの作り方と使い方|概要・入手方法・作り方・使い道|3×3クラフトの配置図/);
+ assert.match(diamond,/<title>【マイクラ】 ダイヤモンドの作り方と使い方<\/title>/);
+ assert.match(diamond,/name="description" content="[^"]*作り方と使い方を紹介/);
+ assert.match(diamond,/3×3クラフトの配置図/);
+ assert.match(bedrock,/<title>【マイクラ】 岩盤の入手方法<\/title>/);
+ assert.match(bedrock,/name="description" content="[^"]*入手方法を紹介/);
+ assert.doesNotMatch(bedrock,/岩盤の作り方と使い方|クラフトの3×3配置図|3×3クラフトの配置図/);
  assert.match(nameTag,/recipes-2026-data\.js\?v=20261210deepfreeze2/);
  assert.match(nameTag,/名札の作り方と使い方/);
- assert.match(generator,/3×3クラフトの配置図/);
+ assert.match(generator,/\(\?:クラフトの\)\?3×3/);
  assert.match(workflow,/!contains\(github\.event\.head_commit\.message, 'Standardize/);
 });
 
