@@ -30,7 +30,18 @@ for(const [slug,expectedJapanese] of [['stone','石'],['diamond_sword','ダイ�
  if(slug==='diamond_sword') assert.ok(d.querySelector('.ency-craft-grid'),'Expected actual 3x3 recipe for '+slug);
  dom.window.close();
 }
+
+const tag=render("name_tag");
+assert.equal(tag.window.document.querySelector("#ency-detail h1")?.textContent.trim(),"名札");
+assert.ok(tag.window.document.querySelector("#ency-detail .ency-craft-grid"),"Expected the Java 26.4 name-tag recipe");
+assert.match(tag.window.document.title,/名札の作り方と使い方/);
+tag.window.close();
+const diamond=render("diamond");
+assert.equal(diamond.window.document.querySelector("#ency-detail h1")?.textContent.trim(),"ダイヤモンド");
+assert.equal(diamond.window.document.querySelector("#ency-detail .ency-craft-grid"),null,"Non-craftable diamond must not show a 3x3 recipe");
+assert.match(diamond.window.document.title,/ダイヤモンドの入手方法/);
+diamond.window.close();
 const bad=render('not_a_real_item_name');
 assert.match(bad.window.document.querySelector('#ency-detail').textContent,/見つかりません/);
 bad.window.close();
-console.log('Unified Minecraft item browser DOM: stone, diamond sword, 2026 added item, unknown item passed.');
+console.log('Unified Minecraft item browser DOM: stone, diamond sword, name tag 26.4 recipe, diamond no-recipe, 2026 added item, unknown item passed.');

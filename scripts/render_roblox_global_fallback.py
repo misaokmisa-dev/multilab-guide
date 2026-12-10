@@ -28,9 +28,9 @@ def render_page() -> str:
         '<p class="rb-seo-source" id="rb-seo-active-status" role="status" '
         'aria-live="polite" aria-atomic="true" data-updated-at="'
         + escape(raw_updated, quote=True)
-        + '">保存済み公式チャート：'
+        + '">保存済み公式チャート（現在の人数ではありません）：'
         + stamp
-        + ' JST。ページ表示時に最新APIも再取得します。人数は取得時点の値です。</p>'
+        + ' JST。ページ表示時に最新APIを再取得します。最新値の取得に失敗した場合は、この保存値を参考表示します。</p>'
     )
     rows = []
     for index, game in enumerate(games, 1):

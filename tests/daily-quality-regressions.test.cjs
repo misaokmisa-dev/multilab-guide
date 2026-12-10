@@ -9,19 +9,21 @@ test("Minecraft update summaries reflect the latest official release and disting
  const detail=read("minecraft/strategy/updates/index.html");
  const items=read("minecraft/strategy/items/index.html");
  assert.match(page,/Java版26\.4と統合版26\.70は2026年12月8日に正式リリース/);
- assert.match(page,/Bedrock Preview 27\.0\.20/);
+ assert.match(page,/Bedrock Preview 27\.0\.22/);
  assert.match(page,/minecraft-java-edition-26-4/);
  assert.match(page,/50315932701837/);
+ assert.match(page,/51028856552845/);
  assert.doesNotMatch(page,/正式版の公開は未確認|配信予定日は12月9日|Release Candidate 2が最新の開発版/);
- assert.match(detail,/2026年12月9日10:05 JST/);
+ assert.match(detail,/2026年12月10日10:44 JST/);
  assert.match(detail,/Java版26\.4 正式リリース/);
  assert.match(detail,/統合版26\.70 正式リリース/);
- assert.match(detail,/Preview 27\.0\.20/);
+ assert.match(detail,/Preview 27\.0\.22/);
  assert.match(detail,/minecraft-java-edition-26-4/);
  assert.match(detail,/50315932701837/);
+ assert.match(detail,/51028856552845/);
  assert.doesNotMatch(detail,/正式版の公開は確認できていません|配信予定/);
  assert.match(items,/Java版26\.4正式版までの全1,686種類/);
- assert.match(items,/2026年12月9日/);
+ assert.match(items,/2026年12月10日/);
 });
 
 test("item encyclopedia includes the Java 26.4 additions and complete static fallback",()=>{
@@ -48,6 +50,20 @@ test("item encyclopedia includes the Java 26.4 additions and complete static fal
  assert.doesNotMatch(page,/Snapshot 7で追加された方解石の建材セット・音楽ディスク/);
 });
 
+test("item detail static fallback and SEO title reflect real crafting availability",()=>{
+ const diamond=read("minecraft/strategy/items/detail/diamond.html");
+ const nameTag=read("minecraft/strategy/items/detail/name_tag.html");
+ const generator=read("scripts/update_item_english_names.py");
+ const workflow=read(".github/workflows/update-item-seo-titles.yml");
+ assert.match(diamond,/<title>【マイクラ】 ダイヤモンドの入手方法<\/title>/);
+ assert.match(diamond,/name="description" content="[^"]*入手方法を紹介/);
+ assert.doesNotMatch(diamond,/ダイヤモンドの作り方と使い方|概要・入手方法・作り方・使い道|3×3クラフトの配置図/);
+ assert.match(nameTag,/recipes-2026-data\.js\?v=20261210deepfreeze2/);
+ assert.match(nameTag,/名札の作り方と使い方/);
+ assert.match(generator,/3×3クラフトの配置図/);
+ assert.match(workflow,/!contains\(github\.event\.head_commit\.message, 'Standardize/);
+});
+
 test("item SEO generation keeps all 1,686 items indexable and cache-busted",()=>{
  const seo=read("scripts/update_item_seo_titles.py");
  const english=read("scripts/update_item_english_names.py");
@@ -56,7 +72,7 @@ test("item SEO generation keeps all 1,686 items indexable and cache-busted",()=>
  assert.doesNotMatch(seo,/AdSense quality review|marked noindex/);
  assert.match(seo,/canonical_entries/);
  assert.match(seo,/canonical_item_urls/);
- assert.match(english,/VERSION = "20261209deepfreeze1"/);
+ assert.match(english,/VERSION = "20261210deepfreeze2"/);
  assert.match(english,/texture-index-2026\.js/);
  const sitemap=read("sitemap.xml");
  const itemUrls=[...sitemap.matchAll(/<loc>(https:\/\/mlabg\.com\/minecraft\/strategy\/items\/detail\/[^<]+)<\/loc>/g)].map(m=>m[1]);
@@ -170,6 +186,8 @@ test("ROBLOX global ranking fallback is synchronized with its saved official sna
  assert.match(workflow,/render_roblox_global_fallback\.py/);
  assert.match(workflow,/git add roblox\/data\/global-active\.json roblox\/active-ranking\.html/);
  assert.match(read("scripts/render_roblox_global_fallback.py"),/--check/);
+ assert.match(page,/保存済み公式チャート（現在の人数ではありません）/);
+ assert.match(read("scripts/render_roblox_global_fallback.py"),/現在の人数ではありません/);
 });
 
 test("ROBLOX ranking loading states and result counts are announced accessibly",()=>{

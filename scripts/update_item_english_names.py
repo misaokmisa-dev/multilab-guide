@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "minecraft/strategy/items"
 DETAILS = BASE / "detail"
-VERSION = "20261209deepfreeze1"
+VERSION = "20261210deepfreeze2"
 
 
 def read_registry(file: str, var: str) -> dict:
@@ -59,6 +59,18 @@ def update_page(path: Path, item: list, craftable: bool, version: str) -> bool:
         )
         if matches != 1:
             raise ValueError(f"Description tag missing: {path} {attrib}")
+
+    if not craftable:
+        # Static HTML is the no-JavaScript/slow-connection fallback. Do not advertise
+        # a 3x3 recipe for items that have no crafting-table recipe.
+        result = result.replace(
+            "<h2>概要・入手方法・作り方・使い道</h2>",
+            "<h2>概要・入手方法・使い道</h2>", 1,
+        )
+        result = re.sub(
+            r"(?:アイテムの)?材料や入手方法、3×3クラフトの配置図、",
+            "入手方法や使い道、", result, count=1,
+        )
 
     for asset in ("encyclopedia.css", "items-2026-data.js", "recipes-2026-data.js",
                   "texture-index-2026.js", "encyclopedia.js"):

@@ -24,8 +24,8 @@ concurrency:
 
 jobs:
   titles:
-    # Prevent a second run on the bot's own normalized HTML commit.
-    if: github.actor != 'github-actions[bot]'
+    # Data-refresh bots must also trigger this idempotent pass; skip only its own output commit.
+    if: github.actor != 'github-actions[bot]' || !contains(github.event.head_commit.message, 'Standardize 【マイクラ】 titles across all Minecraft pages and sync item SEO')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
