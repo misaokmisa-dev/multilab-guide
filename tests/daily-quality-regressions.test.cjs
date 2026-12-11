@@ -10,11 +10,17 @@ test("Minecraft update summaries reflect the latest official release and disting
  const items=read("minecraft/strategy/items/index.html");
  assert.match(page,/Java版26\.4と統合版26\.70は2026年12月8日に正式リリース/);
  assert.match(page,/Bedrock Preview 27\.0\.22/);
+ assert.match(page,/26\.4\.1 Release Candidate 1/);
+ assert.match(page,/12月10日公開/);
+ assert.match(page,/51053298222477/);
  assert.match(page,/minecraft-java-edition-26-4/);
  assert.match(page,/50315932701837/);
  assert.match(page,/51028856552845/);
  assert.doesNotMatch(page,/正式版の公開は未確認|配信予定日は12月9日|Release Candidate 2が最新の開発版/);
- assert.match(detail,/2026年12月10日10:44 JST/);
+ assert.match(detail,/2026年12月11日10:55 JST/);
+ assert.match(detail,/26\.4\.1 Release Candidate 1/);
+ assert.match(detail,/5GBを超えるワールド/);
+ assert.match(detail,/51053298222477/);
  assert.match(detail,/Java版26\.4 正式リリース/);
  assert.match(detail,/統合版26\.70 正式リリース/);
  assert.match(detail,/Preview 27\.0\.22/);
@@ -265,12 +271,14 @@ test("device review disclosure no longer claims stale November 2 rating data",()
 });
 
 
-test("Minecraft strategy overview distinguishes Java RC2 from stable 26.4",()=>{
+test("Minecraft strategy overview surfaces Java 26.4.1 RC1 separately from stable 26.4",()=>{
  const page=read("minecraft/strategy/index.html");
- assert.match(page,/Release Candidate 2/);
- assert.match(page,/12月7日公開/);
+ assert.match(page,/26\.4\.1 Release Candidate 1/);
+ assert.match(page,/12月10日公開/);
+ assert.match(page,/正式版ではなくテスト版/);
+ assert.match(page,/51053298222477/);
  assert.match(page,/12月8日の正式版26\.4/);
- assert.match(page,/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2/);
+ assert.doesNotMatch(page,/Release Candidate 2（12月7日公開）は正式版前の検証版/);
 });
 
 test("item SEO generator and sitemap audit agree on canonical .html URLs",()=>{
