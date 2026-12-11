@@ -24,7 +24,7 @@
   const dt=new Date(raw);
   return Number.isNaN(dt.getTime())?"時刻不明":dt.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"})+" JST";
  };
- fetch("/api/roblox-live?fresh="+encodeURIComponent(Date.now()+"-"+Math.random().toString(36).slice(2)),{cache:"no-store",headers:{"Cache-Control":"no-cache"}}).then(r=>{
+ const controller=new AbortController();const fetchTimeout=window.setTimeout(()=>controller.abort(),8000);fetch("/api/roblox-live?fresh="+encodeURIComponent(Date.now()+"-"+Math.random().toString(36).slice(2)),{cache:"no-store",headers:{"Cache-Control":"no-cache"},signal:controller.signal}).then(r=>{
   if(!r.ok)throw Error("Live ranking unavailable");
   return r.json();
  }).then(data=>{
@@ -41,6 +41,6 @@
   const source=data.countSource==='experience-details'?"公式ゲーム詳細API":data.countSource==='mixed'?"ゲーム詳細 "+data.detailCount+"/"+data.totalCount+"件、ほかはチャート値":"公式チャート値（詳細API取得失敗）";
   status.textContent="同接取得："+formatTime(data.updatedAt)+" / "+source+"。Roblox側の更新周期により前回と同じ人数の場合があります。";
  }).catch(()=>{
-  status.textContent="最新データを取得できなかったため、保存時点のランキングを表示しています。人数は現在の同接数ではありません。";
- }).finally(()=>{box.setAttribute("aria-busy","false");document.documentElement.classList.remove("rb-seo-await-live")});
+  const savedAt=status.dataset.updatedAt;const savedText=savedAt?"保存時刻："+formatTime(savedAt)+"。":"保存時刻は不明。";status.textContent="最新データを取得できませんでした。"+savedText+"保存済みランキングを表示しています（現在の同接人数ではありません）。";
+ }).finally(()=>{window.clearTimeout(fetchTimeout);box.setAttribute("aria-busy","false");document.documentElement.classList.remove("rb-seo-await-live")});
 })();
