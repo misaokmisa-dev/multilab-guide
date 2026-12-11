@@ -1,7 +1,7 @@
 {
   "source": "Roblox public Explore API / top-playing-now, all countries and devices",
   "sourceUrl": "https://www.roblox.com/ja/charts/top-playing-now",
-  "updatedAt": "2026-12-11T02:16:17Z",
+  "updatedAt": "2026-12-11T02:16:48Z",
   "totalSourceEntries": 97,
   "games": [
     {
@@ -18,7 +18,7 @@
       "universeId": "10563114921",
       "name": "卵を盗む",
       "officialName": "Steal An Egg",
-      "playing": 472279,
+      "playing": 463315,
       "rating": 91.2,
       "icon": "https://tr.rbxcdn.com/180DAY-9fab7b04a7ddaa0238d4ba743321af5c/512/512/Image/Png/noFilter"
     },
@@ -27,7 +27,7 @@
       "universeId": "383310974",
       "name": "Adopt Me!（アドプトミー）",
       "officialName": "[DAY 10 🎁] Adopt Me!",
-      "playing": 393790,
+      "playing": 394817,
       "rating": 86.5,
       "icon": "https://tr.rbxcdn.com/180DAY-2a39f46e46f75d0615422e4bb883b6cf/512/512/Image/Png/noFilter"
     },
@@ -45,7 +45,7 @@
       "universeId": "994732206",
       "name": "ブロックスフルーツ",
       "officialName": "Blox Fruits",
-      "playing": 234420,
+      "playing": 234184,
       "rating": 92.3,
       "icon": "https://tr.rbxcdn.com/180DAY-8c9483d381a2da30608e6b1bce490bef/512/512/Image/Png/noFilter"
     },
@@ -54,7 +54,7 @@
       "universeId": "66654135",
       "name": "殺人ミステリー2（Murder Mystery 2）",
       "officialName": "Murder Mystery 2",
-      "playing": 168005,
+      "playing": 167009,
       "rating": 90.8,
       "icon": "https://tr.rbxcdn.com/180DAY-3ac5af325970a745b0156a5358174169/512/512/Image/Png/noFilter"
     },
@@ -63,7 +63,7 @@
       "universeId": "10776692342",
       "name": "動物のためのスナイプ",
       "officialName": "Snipe For Animals",
-      "playing": 145392,
+      "playing": 144512,
       "rating": 96.2,
       "icon": "https://tr.rbxcdn.com/180DAY-caff863df90c35293773b276f7f734cf/512/512/Image/Png/noFilter"
     },
@@ -81,7 +81,7 @@
       "universeId": "6035872082",
       "name": "ライバル",
       "officialName": "RIVALS",
-      "playing": 113390,
+      "playing": 113580,
       "rating": 93.6,
       "icon": "https://tr.rbxcdn.com/180DAY-e97e0e9e86a8d07642f7e416d273bc65/512/512/Image/Png/noFilter"
     },
@@ -99,7 +99,7 @@
       "universeId": "3508322461",
       "name": "呪術の大混乱",
       "officialName": "Jujutsu Shenanigans",
-      "playing": 94576,
+      "playing": 94599,
       "rating": 86.2,
       "icon": "https://tr.rbxcdn.com/180DAY-e27277bbda2ba2efdb47a1863df2da3d/512/512/Image/Png/noFilter"
     },
@@ -117,7 +117,7 @@
       "universeId": "3317771874",
       "name": "✨ Pet Simulator 99! (日本語)",
       "officialName": "🎁 [FREE GIFT] Pet Simulator 99! 🎉",
-      "playing": 78529,
+      "playing": 78753,
       "rating": 94.7,
       "icon": "https://tr.rbxcdn.com/180DAY-18b3347e5c3369039cb504950345cc68/512/512/Image/Png/noFilter"
     },
@@ -135,7 +135,7 @@
       "universeId": "7709344486",
       "name": "ブレインロットを盗む",
       "officialName": "Steal a Brainrot",
-      "playing": 75249,
+      "playing": 75057,
       "rating": 85.1,
       "icon": "https://tr.rbxcdn.com/180DAY-e508b0b97a32e994fa91222cc637b377/512/512/Image/Png/noFilter"
     },
@@ -144,7 +144,7 @@
       "universeId": "5569032992",
       "name": "ダンディの世界",
       "officialName": "🌻 Dandy's World [1.0]",
-      "playing": 70093,
+      "playing": 69846,
       "rating": 89.3,
       "icon": "https://tr.rbxcdn.com/180DAY-fb753c79a18f8d02d561f7cfea80cb6f/512/512/Image/Png/noFilter"
     },
@@ -153,7 +153,7 @@
       "universeId": "7219654364",
       "name": "[X2🎃デュエル] 殺人者VS保安官",
       "officialName": "[❄️PLUS DAYS] Murderers VS Sheriffs",
-      "playing": 64469,
+      "playing": 64563,
       "rating": 86.4,
       "icon": "https://tr.rbxcdn.com/180DAY-e3ec01625d4eb72943a414fbfc6a4f02/512/512/Image/Png/noFilter"
     },
@@ -171,7 +171,7 @@
       "universeId": "2711375305",
       "name": "Catalog Avatar Creator",
       "officialName": "Catalog Avatar Creator",
-      "playing": 63817,
+      "playing": 63775,
       "rating": 93.6,
       "icon": "https://tr.rbxcdn.com/180DAY-4091747afd807e31c643fac0b3ad3448/512/512/Image/Png/noFilter"
     },
@@ -180,7 +180,7 @@
       "universeId": "10776816185",
       "name": "エリア51への道",
       "officialName": "Road to Area 51",
-      "playing": 59156,
+      "playing": 58985,
       "rating": 93.7,
       "icon": "https://tr.rbxcdn.com/180DAY-cc6a63fbeb0cc2a3462e2447b2e195e9/512/512/Image/Png/noFilter"
     },
@@ -207,7 +207,7 @@
       "universeId": "3808081382",
       "name": "最強の戦場",
       "officialName": "The Strongest Battlegrounds",
-      "playing": 52056,
+      "playing": 51862,
       "rating": 83.7,
       "icon": "https://tr.rbxcdn.com/180DAY-7b7874f4274e0a0ea39a3957c419d7ff/512/512/Image/Png/noFilter"
     },
@@ -216,7 +216,7 @@
       "universeId": "10773149360",
       "name": "ハーフパンチ",
       "officialName": "Half Punch",
-      "playing": 49757,
+      "playing": 49724,
       "rating": 92.4,
       "icon": "https://tr.rbxcdn.com/180DAY-3ec7576ce77f9359563cc4fb73312a70/512/512/Image/Png/noFilter"
     },
@@ -225,7 +225,7 @@
       "universeId": "6931042565",
       "name": "バレーボールレジェンド",
       "officialName": "[UPD] Volleyball Legends",
-      "playing": 47724,
+      "playing": 47586,
       "rating": 95.1,
       "icon": "https://tr.rbxcdn.com/180DAY-1db45092e8060a10e04b46db872a47e8/512/512/Image/Png/noFilter"
     },
