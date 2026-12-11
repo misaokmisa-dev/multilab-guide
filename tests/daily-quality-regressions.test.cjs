@@ -103,6 +103,11 @@ test("MOD ranking uses a current Java 26.4-compatible Modrinth top 100 and keeps
  }
  assert.match(main,/2026年12月11日/);
  assert.match(main,/Java版26\.4正式版に対応する累計ダウンロード上位100件/);
+ assert.match(main,/mod-data\.js\?v=20261211snapshot1/);
+ assert.match(main,/mod-ranking\.js\?v=20261211snapshot1/);
+ assert.match(main,/保存スナップショット：2026年12月11日/);
+ assert.match(adventure,/保存スナップショット：2026年10月26日/);
+ assert.match(utility,/保存スナップショット：2026年10月26日/);
  assert.match(adventure,/Modrinth全体の最新TOP100ではありません/);
  assert.match(utility,/Modrinth全体の最新TOP100ではありません/);
  const source=read("minecraft/mod-data.js");
