@@ -219,7 +219,7 @@ function render(){
  if(updated){
   const liveAt=liveDownloadDates.get(category),liveCount=liveDownloadCounts.get(category)||0;
   const pending=compatPending.has(category),failed=liveDownloadErrors.has(category);
-  const savedDate=snapshot.asOf.replaceAll("-","/");
+  const savedDate=(snapshot.categoryAsOf?.[category]||snapshot.asOf).replaceAll("-","/");
   if(liveAt){
    const dateText=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(liveAt));
    updated.textContent="Modrinth最新累計DL数："+dateText+"取得（候補"+liveCount+"/100件）"+(pending?"・再取得中":failed?"・前回の再取得に失敗":"");

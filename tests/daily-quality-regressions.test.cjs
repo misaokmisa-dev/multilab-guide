@@ -91,19 +91,33 @@ test("item SEO generation keeps all 1,686 items indexable and cache-busted",()=>
  assert.ok(itemUrls.every(url=>url.endsWith(".html")));
 });
 
-test("MOD pages scope their candidate set and expose a live refresh control",()=>{
- for(const path of ["minecraft/mod-ranking.html","minecraft/mod-ranking-adventure.html","minecraft/mod-ranking-utility.html"]){
-  const page=read(path);
-  assert.match(page,/Modrinth全体の最新TOP100ではありません/);
+test("MOD ranking uses a current Java 26.4-compatible Modrinth top 100 and keeps curated subsets dated",()=>{
+ const main=read("minecraft/mod-ranking.html");
+ const adventure=read("minecraft/mod-ranking-adventure.html");
+ const utility=read("minecraft/mod-ranking-utility.html");
+ for(const page of [main,adventure,utility]){
   assert.match(page,/id="md-refresh-downloads"/);
   assert.match(page,/aria-live="polite"/);
+  assert.match(page,/<option value="26\.4\.1-rc-1">26\.4\.1 RC1（テスト版）<\/option>/);
   assert.match(page,/<option value="26\.4">26\.4（正式版）<\/option>/);
  }
+ assert.match(main,/2026年12月11日/);
+ assert.match(main,/Java版26\.4正式版に対応する累計ダウンロード上位100件/);
+ assert.match(adventure,/Modrinth全体の最新TOP100ではありません/);
+ assert.match(utility,/Modrinth全体の最新TOP100ではありません/);
+ const source=read("minecraft/mod-data.js");
+ const data=JSON.parse(source.match(/window\.MLG_MOD_DATA=(\{[\s\S]*?\});/)[1]);
+ assert.equal(data.asOf,"2026-12-11");
+ assert.equal(data.categoryAsOf.all,"2026-12-11");
+ assert.equal(data.categoryAsOf.utility,"2026-10-26");
+ assert.equal(data.categoryAsOf.play,"2026-10-26");
+ assert.equal(data.lists.all.length,100);
+ assert.equal(new Set(data.lists.all.map(x=>x.slug)).size,100);
+ assert.equal(data.lists.all[0].slug,"fabric-api");
+ assert.ok(data.lists.all.every((x,i,a)=>i===0||a[i-1].downloads>=x.downloads));
  const js=read("minecraft/mod-ranking.js");
- assert.match(js,/function loadCompatibility\(key,force=false\)/);
+ assert.match(js,/snapshot\.categoryAsOf\?\./);
  assert.match(js,/item\.downloads=live\.downloads/);
- assert.match(js,/AbortController/);
- assert.match(js,/loadCompatibility\(category\)/);
 });
 
 test("ROBLOX static catalog is not blocked by optional stats and live calls time out",()=>{
