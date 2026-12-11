@@ -69,7 +69,7 @@
 .rb-active-title{font-size:15px;font-weight:880;color:#1b2942;line-height:1.45;margin:0;overflow-wrap:anywhere}
 .rb-active-sub{color:#8b95a7;font-size:11px;margin-top:4px;display:block}
 .rb-active-stats{text-align:right}.rb-active-stats strong{display:block;color:#18254b;font-size:18px;font-variant-numeric:tabular-nums}.rb-active-stats small{color:#818ba0;font-size:10px}
-.rb-active-visit{background:#6743cc;color:#fff!important;text-align:center;text-decoration:none;border-radius:9px;padding:9px 8px;font-size:11px;font-weight:850}
+.rb-active-visit{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#6743cc;color:#fff!important;text-align:center;text-decoration:none;border-radius:9px;padding:9px 8px;font-size:11px;font-weight:850}
 .rb-active-adgap{margin:26px 0 30px;padding:18px 12px;border-radius:16px;border:1px dashed #dde1eb;background:#fff}
 .rb-active-adgap .rb-ad-mosaic{margin:0}
 .rb-active-footnote{color:#74819a;font-size:11px;margin-top:20px;line-height:1.8}.rb-active-footnote a{color:#7147ca}
@@ -78,7 +78,7 @@
 .rb-gacha-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
 .rb-gacha-shade{position:absolute;inset:0;background:#0d0c27db;backdrop-filter:blur(9px)}
 .rb-gacha-panel{position:relative;width:min(610px,100%);max-height:min(93dvh,880px);overflow-y:auto;text-align:center;color:white;border-radius:26px;border:1px solid #a895ff60;background:radial-gradient(circle at 50% 35%,#34307a 0,#171a43 55%,#0f1432 100%);padding:30px 30px 25px;box-shadow:0 35px 90px #0008}
-.rb-gacha-close{position:absolute;right:15px;top:12px;width:39px;height:39px;border:1px solid #ffffff40;border-radius:50%;background:#ffffff16;color:white;font-size:24px;line-height:1}
+.rb-gacha-close{position:absolute;right:15px;top:12px;width:44px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid #ffffff40;border-radius:50%;background:#ffffff16;color:white;font-size:24px;line-height:1}
 .rb-gacha-topline{display:flex;gap:8px;justify-content:center;color:#d5c9ff;font-weight:800;font-size:11px;letter-spacing:.14em}.rb-gacha-topline span{color:#9aece6}
 .rb-gacha-panel h2{color:white;font-size:32px;margin:13px 0 5px;letter-spacing:-.055em}
 .rb-gacha-sub{color:#cbcbe3;font-size:13px;margin:0}
@@ -179,3 +179,9 @@
 @media(max-width:600px){.rb-active-status-actions{justify-content:stretch;width:100%}.rb-active-status-actions .rb-source-stamp{flex:1 1 150px}.rb-active-refresh{flex:0 0 auto}}
 
 body.mlg-overdrive.rb-body .rb-stats .rb-data-stale{background:#3b241f!important;color:#ffd7c4!important;border-color:#b76c4c!important}
+
+
+/* 2026-12-11 mobile ergonomics: reliable thumb targets and keyboard focus. */
+.rb-body .rb-active-visit{min-height:44px;box-sizing:border-box}
+.rb-body .rb-gacha-close{width:44px;height:44px;min-width:44px;min-height:44px}
+.rb-body :is(.rb-active-visit,.rb-gacha-close,.rb-tab):focus-visible{outline:3px solid #c9aaff;outline-offset:3px}

@@ -40,7 +40,7 @@
 .ranking-page .rank-details h3{font-size:clamp(13px,1.0vw,16px);font-weight:900;color:#151923;margin:0 0 5px;line-height:1.35;min-height:39px}
 .ranking-page .rank-product-title{color:#111923!important;line-height:1.32}
 .ranking-page .rank-spec{font-size:12px;line-height:1.5;color:#636d7b;margin:0 0 8px;min-height:35px}
-.ranking-page .amazon-cta{display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#188bff,#0065dc);color:#fff!important;border:none;border-radius:7px;width:100%;min-height:43px;padding:9px 9px;font-size:13px;font-weight:900;text-decoration:none;box-shadow:0 2px 4px #135ebf22;margin-top:auto}
+.ranking-page .amazon-cta{display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#188bff,#0065dc);color:#fff!important;border:none;border-radius:7px;width:100%;min-height:48px;padding:9px 9px;font-size:13px;font-weight:900;text-decoration:none;box-shadow:0 2px 4px #135ebf22;margin-top:auto}
 .ranking-page .amazon-cta:hover{background:#0055bd;color:#fff!important}
 .ranking-page .rank-placeholder{min-height:150px;height:150px;max-width:100%;font-size:0;display:block;border-radius:6px;background:var(--rank-card-image) center/cover no-repeat;background-color:#e9edf1}
 .ranking-page .rank-placeholder:after{content:"参考イメージ";display:block;position:relative;top:128px;right:2px;text-align:right;color:#576174;font-size:10px;background:rgba(255,255,255,.88);width:max-content;margin-left:auto;padding:1px 5px;border-radius:3px}

@@ -17,7 +17,7 @@ test("Minecraft update summaries reflect the latest official release and disting
  assert.match(page,/50315932701837/);
  assert.match(page,/51028856552845/);
  assert.doesNotMatch(page,/正式版の公開は未確認|配信予定日は12月9日|Release Candidate 2が最新の開発版/);
- assert.match(detail,/2026年12月11日10:55 JST/);
+ assert.match(detail,/2026年12月11日11:19 JST/);
  assert.match(detail,/26\.4\.1 Release Candidate 1/);
  assert.match(detail,/5GBを超えるワールド/);
  assert.match(detail,/51053298222477/);
@@ -29,7 +29,7 @@ test("Minecraft update summaries reflect the latest official release and disting
  assert.match(detail,/51028856552845/);
  assert.doesNotMatch(detail,/正式版の公開は確認できていません|配信予定/);
  assert.match(items,/Java版26\.4正式版までの全1,686種類/);
- assert.match(items,/2026年12月10日/);
+ assert.match(items,/2026年12月11日/);
 });
 
 test("item encyclopedia includes the Java 26.4 additions and complete static fallback",()=>{
@@ -285,7 +285,7 @@ test("device review disclosure no longer claims stale November 2 rating data",()
   const page=read(path);
   assert.match(page,/Amazonの星評価・レビュー件数は最新の認証済みデータを確認できないため表示していません/);
   assert.doesNotMatch(page,/Amazon星評価・件数は2026年11月2日に確認した参考情報です/);
-  assert.match(page,/ranking-theme\.css\?v=20261209mobile1/);
+  assert.match(page,/ranking-theme\.css\?v=20261211touch2/);
  }
  assert.match(read("minecraft/strategy/items/index.html"),/encyclopedia\.css\?v=20261211touch1/);
 });
@@ -299,7 +299,7 @@ test("Minecraft strategy overview surfaces Java 26.4.1 RC1 separately from stabl
  assert.match(page,/51053298222477/);
  assert.match(page,/12月8日の正式版26\.4/);
  assert.doesNotMatch(page,/Release Candidate 2（12月7日公開）は正式版前の検証版/);
- assert.match(page,/2026年12月11日10:55 JST/);
+ assert.match(page,/2026年12月11日11:19 JST/);
  assert.match(page,/Bedrock Preview 27\.0\.22（12月9日公開）/);
  assert.doesNotMatch(page,/27\.0\.20/);
 });
@@ -389,9 +389,54 @@ test("homepage carousel CTA keeps a 44px minimum touch target at tablet widths",
 test("daily UX CSS and script changes use fresh cache keys on affected pages",()=>{
  const home=read("index.html"),roblox=read("roblox/index.html");
  assert.ok(home.includes("/home-hero-slider.css?v=20261209touch1"));
- assert.ok(roblox.includes("/roblox/roblox.css?v=20261209touch1"));
+ assert.ok(roblox.includes("/roblox/roblox.css?v=20261211touch2"));
  assert.ok(roblox.includes("/roblox/app.js?v=20261209metric2"));
  for(const path of ["minecraft/index.html","minecraft/strategy/index.html","minecraft/strategy/updates/index.html","minecraft/mods/index.html","minecraft/tools/index.html","minecraft/strategy/items/index.html"]){
   assert.ok(read(path).includes("/global-site-header.css?v=20261211touch1"),path+" has stale header stylesheet cache key");
  }
+});
+
+test("2026-12-11 official Minecraft links and stable item catalog boundaries are current",()=>{
+ const detail=read("minecraft/strategy/updates/index.html");
+ const strategy=read("minecraft/strategy/index.html");
+ const items=read("minecraft/strategy/items/index.html");
+ assert.match(detail,/2026年12月11日時点で公式Preview一覧の最新は27\\.0\\.22/);
+ assert.match(detail,/51028856552845-Minecraft-Beta-Preview-27-0-22/);
+ assert.match(detail,/公式の変更履歴：<a href="https:\\/\\/feedback\\.minecraft\\.net\\/hc\\/en-us\\/articles\\/51028856552845-Minecraft-Beta-Preview-27-0-22"/);
+ assert.match(detail,/内容確認日：2026年12月11日11:19 JST/);
+ assert.match(strategy,/2026年12月11日11:19 JST/);
+ assert.match(items,/最終確認日：2026年12月11日/);
+ assert.match(items,/Bedrock Preview 27\\.0\\.22はテスト版/);
+});
+
+test("device price footnotes are card-specific and all Amazon CTAs meet a 48px target",()=>{
+ const pages=["devices/gaming-laptop.html","devices/monitors.html","devices/mice.html","devices/keyboards.html","devices/audio.html"];
+ for(const path of pages){
+  const page=read(path);
+  assert.match(page,/価格・在庫は商品カードに記載した販売先・確認日・価格区分/);
+  assert.doesNotMatch(page,/表示している金額は2026年10月25日/);
+ }
+ const css=read("devices/ranking-theme.css");
+ assert.match(css,/\\.amazon-cta\\{[^}]*min-height:48px/);
+});
+
+test("ROBLOX hub play and gacha-close controls meet thumb-size and keyboard-focus requirements",()=>{
+ const css=read("roblox/roblox.css");
+ assert.match(css,/\\.rb-active-visit\\{[^}]*min-height:44px/);
+ assert.match(css,/\\.rb-gacha-close\\{[^}]*min-width:44px[^}]*min-height:44px/);
+ assert.match(css,/\\.rb-active-visit,.rb-gacha-close,.rb-tab\\):focus-visible/);
+});
+
+test("device and ROBLOX public pages load the current mobile header and page CSS",()=>{
+ const pages=[
+  "devices/audio.html","devices/extras.html","devices/gaming-laptop.html","devices/gaming-pc.html",
+  "devices/index.html","devices/keyboards.html","devices/mice.html","devices/monitors.html",
+  "devices/pc-diagnosis.html","devices/shop-guide.html",
+  "roblox/index.html","roblox/active-ranking.html","roblox/horror-games.html","roblox/raising-games.html"
+ ];
+ for(const path of pages)assert.match(read(path),/global-site-header\\.css\\?v=20261211touch1/,path+" has stale mobile header CSS");
+ for(const path of ["devices/gaming-pc.html","devices/gaming-laptop.html","devices/monitors.html","devices/mice.html","devices/keyboards.html","devices/audio.html"])
+  assert.match(read(path),/ranking-theme\\.css\\?v=20261211touch2/,path+" has stale CTA CSS");
+ assert.match(read("roblox/index.html"),/roblox\\.css\\?v=20261211touch2/);
+ assert.match(read("roblox/index.html"),/seo-pages\\.css\\?v=20261211resilience1/);
 });
