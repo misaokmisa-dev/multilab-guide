@@ -68,9 +68,31 @@ test("Roblox refresh distinguishes stale counts, has accessible control",()=>{
  assert.match(html,/id="rb-active-refresh"[^>]+aria-label="同接ランキングの最新データを再取得"/);
  assert.match(css,/\.rb-active-refresh\{[^}]*min-height:44px/);
 });
+test("mobile task controls meet comfortable touch target sizes",()=>{
+ const header=read("global-site-header.css");
+ const item=read("minecraft/strategy/items/encyclopedia.css");
+ const tools=read("minecraft/tools/tools.css");
+ const roblox=read("roblox/seo-pages.css");
+ assert.match(header,/mlg-site-context-link\{[^}]*min-height:44px!important/);
+ assert.match(item,/button\.ency-button\{[^}]*min-height:44px/);
+ assert.match(tools,/\.tool-switch\{[^}]*min-height:48px/);
+ assert.match(roblox,/\.rb-seo-page \.rb-active-visit\{[^}]*min-height:44px/);
+});
+test("Roblox SEO ranking bounds live refresh and preserves a dated fallback",()=>{
+ const js=read("roblox/seo-active.js");
+ const css=read("roblox/seo-pages.css");
+ assert.match(js,/new AbortController\(\)/);
+ assert.match(js,/controller\.abort\(\),8000/);
+ assert.match(js,/signal:controller\.signal/);
+ assert.match(js,/status\.dataset\.updatedAt/);
+ assert.match(js,/window\.clearTimeout\(fetchTimeout\)/);
+ assert.match(css,/rbSeoFallbackReveal/);
+ assert.match(css,/rbSeoLoadingHide/);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+});
 test("Changed public JavaScript files parse",()=>{
  const {execFileSync}=require("node:child_process");
- for(const name of ["minecraft/tools/tools.js","minecraft/tools/crash-log-analyzer.js","roblox/active.js"]){
+ for(const name of ["minecraft/tools/tools.js","minecraft/tools/crash-log-analyzer.js","roblox/active.js","roblox/seo-active.js","minecraft/mod-ranking.js"]){
   execFileSync(process.execPath,["--check",path.join(__dirname,"..",name)],{stdio:"pipe"});
  }
 });

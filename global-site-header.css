@@ -242,3 +242,12 @@ body .mlg-site-header .mlg-site-context-link[aria-current]{
 .mlg-skip-link{position:fixed;left:12px;top:10px;z-index:10020;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:2px solid #01e427;border-radius:10px;background:#f5fff7;color:#082315!important;font-weight:900;line-height:1.35;text-decoration:none!important;box-shadow:inset 0 2px 0 #fff,0 5px 0 #07682b,0 12px 22px #0008;transform:translateY(calc(-100% - 18px));transition:transform .15s ease}
 .mlg-skip-link:focus-visible{transform:translateY(0);outline:3px solid #ffd56b;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.mlg-skip-link{transition:none}}
+
+
+/* 2026-12-11 MOBILE TOUCH TARGET PASS */
+@media(max-width:760px){
+ body .mlg-site-header .mlg-site-context-link{min-height:44px!important;height:44px!important;padding:10px 12px!important;}
+ body .mlg-site-header .mlg-site-context-inner{min-height:48px!important;}
+ body .mlg-site-header .mlg-site-context{min-height:48px!important;}
+ html{scroll-padding-top:168px;}
+}
