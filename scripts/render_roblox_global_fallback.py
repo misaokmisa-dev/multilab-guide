@@ -83,6 +83,8 @@ def render_page() -> str:
     )
     if status_count != 1 or list_count != 1:
         raise ValueError("Could not locate the ROBLOX static fallback anchors")
+    page = re.sub(r"(/roblox/seo-pages\\.css\\?v=)[^\\\"]+", r"\\g<1>20261211resilience1", page)
+    page = re.sub(r"(/roblox/seo-active\\.js\\?v=)[^\\\"]+", r"\\g<1>20261211resilience1", page)
     return page
 
 

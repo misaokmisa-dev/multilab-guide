@@ -114,3 +114,7 @@
  .rb-seo-page .rb-seo-rank-item .rb-seo-game-icon{width:47px;height:47px;border-radius:9px}
  .rb-seo-page .rb-seo-curation .rb-seo-curation-thumb{width:80px;height:80px;margin:0 0 9px 12px}
 }
+
+
+/* Shared ROBLOX context navigation uses the same comfortable touch target as the ranking actions. */
+.rb-seo-page .mlg-site-context-link{min-height:44px;height:44px;padding:10px 12px;}

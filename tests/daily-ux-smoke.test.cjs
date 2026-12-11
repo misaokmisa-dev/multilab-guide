@@ -90,6 +90,13 @@ test("Roblox SEO ranking bounds live refresh and preserves a dated fallback",()=
  assert.match(css,/rbSeoLoadingHide/);
  assert.match(css,/prefers-reduced-motion:reduce/);
 });
+test("Roblox ranking page loads the refreshed fallback and mobile navigation assets",()=>{
+ const html=read("roblox/active-ranking.html");
+ const css=read("roblox/seo-pages.css");
+ assert.match(html,/seo-pages\.css\?v=20261211resilience1/);
+ assert.match(html,/seo-active\.js\?v=20261211resilience1/);
+ assert.match(css,/\.rb-seo-page \.mlg-site-context-link\{[^}]*min-height:44px/);
+});
 test("Changed public JavaScript files parse",()=>{
  const {execFileSync}=require("node:child_process");
  for(const name of ["minecraft/tools/tools.js","minecraft/tools/crash-log-analyzer.js","roblox/active.js","roblox/seo-active.js","minecraft/mod-ranking.js"]){
