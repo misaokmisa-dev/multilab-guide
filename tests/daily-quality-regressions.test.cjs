@@ -281,7 +281,7 @@ test("device review disclosure no longer claims stale November 2 rating data",()
   assert.doesNotMatch(page,/Amazon星評価・件数は2026年11月2日に確認した参考情報です/);
   assert.match(page,/ranking-theme\.css\?v=20261209mobile1/);
  }
- assert.match(read("minecraft/strategy/items/index.html"),/encyclopedia\.css\?v=20261209readable1/);
+ assert.match(read("minecraft/strategy/items/index.html"),/encyclopedia\.css\?v=20261211touch1/);
 });
 
 
@@ -383,6 +383,6 @@ test("daily UX CSS and script changes use fresh cache keys on affected pages",()
  assert.ok(roblox.includes("/roblox/roblox.css?v=20261209touch1"));
  assert.ok(roblox.includes("/roblox/app.js?v=20261209metric2"));
  for(const path of ["minecraft/index.html","minecraft/strategy/index.html","minecraft/strategy/updates/index.html","minecraft/mods/index.html","minecraft/tools/index.html","minecraft/strategy/items/index.html"]){
-  assert.ok(read(path).includes("/global-site-header.css?v=20261209skip1"),path+" has stale header stylesheet cache key");
+  assert.ok(read(path).includes("/global-site-header.css?v=20261211touch1"),path+" has stale header stylesheet cache key");
  }
 });
