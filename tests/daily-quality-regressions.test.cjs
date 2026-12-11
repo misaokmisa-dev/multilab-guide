@@ -299,6 +299,9 @@ test("Minecraft strategy overview surfaces Java 26.4.1 RC1 separately from stabl
  assert.match(page,/51053298222477/);
  assert.match(page,/12月8日の正式版26\.4/);
  assert.doesNotMatch(page,/Release Candidate 2（12月7日公開）は正式版前の検証版/);
+ assert.match(page,/2026年12月11日10:55 JST/);
+ assert.match(page,/Bedrock Preview 27\.0\.22（12月9日公開）/);
+ assert.doesNotMatch(page,/27\.0\.20/);
 });
 
 test("item SEO generator and sitemap audit agree on canonical .html URLs",()=>{
