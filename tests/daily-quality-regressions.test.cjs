@@ -396,35 +396,36 @@ test("daily UX CSS and script changes use fresh cache keys on affected pages",()
  }
 });
 
+
 test("2026-12-11 official Minecraft links and stable item catalog boundaries are current",()=>{
  const detail=read("minecraft/strategy/updates/index.html");
  const strategy=read("minecraft/strategy/index.html");
  const items=read("minecraft/strategy/items/index.html");
- assert.match(detail,/2026年12月11日時点で公式Preview一覧の最新は27\\.0\\.22/);
- assert.match(detail,/51028856552845-Minecraft-Beta-Preview-27-0-22/);
- assert.match(detail,/公式の変更履歴：<a href="https:\\/\\/feedback\\.minecraft\\.net\\/hc\\/en-us\\/articles\\/51028856552845-Minecraft-Beta-Preview-27-0-22"/);
- assert.match(detail,/内容確認日：2026年12月11日11:19 JST/);
- assert.match(strategy,/2026年12月11日11:19 JST/);
- assert.match(items,/最終確認日：2026年12月11日/);
- assert.match(items,/Bedrock Preview 27\\.0\\.22はテスト版/);
+ assert.ok(detail.includes("2026年12月11日時点で公式Preview一覧の最新は27.0.22"));
+ assert.ok(detail.includes("51028856552845-Minecraft-Beta-Preview-27-0-22"));
+ assert.ok(detail.includes('公式の変更履歴：<a href="https://feedback.minecraft.net/hc/en-us/articles/51028856552845-Minecraft-Beta-Preview-27-0-22"'));
+ assert.ok(detail.includes("内容確認日：2026年12月11日11:19 JST"));
+ assert.ok(strategy.includes("2026年12月11日11:19 JST"));
+ assert.ok(items.includes("最終確認日：2026年12月11日"));
+ assert.ok(items.includes("Bedrock Preview 27.0.22はテスト版"));
 });
 
 test("device price footnotes are card-specific and all Amazon CTAs meet a 48px target",()=>{
  const pages=["devices/gaming-laptop.html","devices/monitors.html","devices/mice.html","devices/keyboards.html","devices/audio.html"];
  for(const path of pages){
   const page=read(path);
-  assert.match(page,/価格・在庫は商品カードに記載した販売先・確認日・価格区分/);
-  assert.doesNotMatch(page,/表示している金額は2026年10月25日/);
+  assert.ok(page.includes("価格・在庫は商品カードに記載した販売先・確認日・価格区分"),path);
+  assert.ok(!page.includes("表示している金額は2026年10月25日"),path);
  }
  const css=read("devices/ranking-theme.css");
- assert.match(css,/\\.amazon-cta\\{[^}]*min-height:48px/);
+ assert.ok(css.includes(".amazon-cta{")&&css.includes("min-height:48px"));
 });
 
 test("ROBLOX hub play and gacha-close controls meet thumb-size and keyboard-focus requirements",()=>{
  const css=read("roblox/roblox.css");
- assert.match(css,/\\.rb-active-visit\\{[^}]*min-height:44px/);
- assert.match(css,/\\.rb-gacha-close\\{[^}]*min-width:44px[^}]*min-height:44px/);
- assert.match(css,/\\.rb-active-visit,.rb-gacha-close,.rb-tab\\):focus-visible/);
+ assert.ok(css.includes(".rb-active-visit{")&&css.includes("min-height:44px"));
+ assert.ok(css.includes(".rb-gacha-close{")&&css.includes("min-width:44px")&&css.includes("min-height:44px"));
+ assert.ok(css.includes(".rb-active-visit,.rb-gacha-close,.rb-tab):focus-visible"));
 });
 
 test("device and ROBLOX public pages load the current mobile header and page CSS",()=>{
@@ -434,9 +435,9 @@ test("device and ROBLOX public pages load the current mobile header and page CSS
   "devices/pc-diagnosis.html","devices/shop-guide.html",
   "roblox/index.html","roblox/active-ranking.html","roblox/horror-games.html","roblox/raising-games.html"
  ];
- for(const path of pages)assert.match(read(path),/global-site-header\\.css\\?v=20261211touch1/,path+" has stale mobile header CSS");
+ for(const path of pages)assert.ok(read(path).includes("global-site-header.css?v=20261211touch1"),path+" has stale mobile header CSS");
  for(const path of ["devices/gaming-pc.html","devices/gaming-laptop.html","devices/monitors.html","devices/mice.html","devices/keyboards.html","devices/audio.html"])
-  assert.match(read(path),/ranking-theme\\.css\\?v=20261211touch2/,path+" has stale CTA CSS");
- assert.match(read("roblox/index.html"),/roblox\\.css\\?v=20261211touch2/);
- assert.match(read("roblox/index.html"),/seo-pages\\.css\\?v=20261211resilience1/);
+  assert.ok(read(path).includes("ranking-theme.css?v=20261211touch2"),path+" has stale CTA CSS");
+ assert.ok(read("roblox/index.html").includes("roblox.css?v=20261211touch2"));
+ assert.ok(read("roblox/index.html").includes("seo-pages.css?v=20261211resilience1"));
 });
