@@ -129,7 +129,7 @@ test("human-centered design system and page-specific visual hierarchy",()=>{
  const navPages=[...themePages,"minecraft/mods/index.html","minecraft/tools/index.html","minecraft/strategy/items/index.html"];
  for(const page of navPages){
   const html=read(page);
-  const navVersion=["minecraft/index.html","minecraft/strategy/index.html","minecraft/strategy/updates/index.html","minecraft/mods/index.html","minecraft/tools/index.html","minecraft/strategy/items/index.html"].includes(page)?"20261209skip1":"20261202kinetic1";
+  const navVersion=["minecraft/index.html","minecraft/strategy/index.html","minecraft/strategy/updates/index.html","minecraft/mods/index.html","minecraft/tools/index.html","minecraft/strategy/items/index.html"].includes(page)?"20261211touch1":"20261202kinetic1";
   assert.ok(html.includes("global-site-header.css?v="+navVersion),page+" missing nav version "+navVersion);
  }
  for(const type of ["gaming-pc","gaming-laptop","monitors","mice","keyboards","audio"]){
