@@ -170,6 +170,7 @@
   });
   dialog.addEventListener("keydown",e=>{
    if(modified(e))return;
+   if(e.key==="Escape"){e.preventDefault();dialog.close();return;}
    const entries=all(".pr-result:not([hidden])",list),i=entries.indexOf(e.target);
    if(e.target!==input&&i<0)return;
    if(e.key==="Enter"&&e.target===input&&input.value.trim()&&entries.length){e.preventDefault();entries[0].click();}
@@ -255,9 +256,37 @@
  before.before(box);
 }
 
- function init(){
-  if(!document.body.classList.contains("mlg-playroom"))return;
-  symbols();header();launcher();sectionIndex();
+ // Bind the header and home controls as soon as their markup is complete.
+ // Ad slots farther down the page can still be loading at that point.
+ let headerReady=false,launcherReady=false;
+ function bindAvailable(){
+  const body=document.body;
+  if(!body?.classList.contains("mlg-playroom"))return false;
+  if(!headerReady&&one(".mlg-site-primary")&&one("main")){
+   header();headerReady=true;
+  }
+  if(!launcherReady&&headerReady){
+   const home=body.classList.contains("is-home"),guide=body.classList.contains("guide-home");
+   if(home&&!one("#mlg-direct-item-query"))return false;
+   if(guide&&!one(".mlg-command-deck ~ *"))return false;
+   if(home||guide){symbols();launcher();}
+   launcherReady=home||guide;
+   return true;
+  }
+  return headerReady;
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+ function finish(){
+  if(!document.body?.classList.contains("mlg-playroom"))return;
+  if(!headerReady)header();
+  if(!launcherReady){symbols();launcher();}
+  sectionIndex();
+ }
+ if(document.readyState==="loading"){
+  let observer;
+  if(!bindAvailable()){
+   observer=new MutationObserver(()=>{if(bindAvailable())observer.disconnect();});
+   observer.observe(document.documentElement,{childList:true,subtree:true});
+  }
+  document.addEventListener("DOMContentLoaded",()=>{observer?.disconnect();finish();},{once:true});
+ }else finish();
 })();

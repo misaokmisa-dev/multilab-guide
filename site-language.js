@@ -72,11 +72,11 @@
   ["同時プレイヤー数や急上昇ランキング、好きなジャンルから次に遊ぶゲームを探せます。", "Browse live player counts, trending games and your favorite genres.", "동시 접속자 수, 급상승 순위 또는 장르별로 게임을 찾아보세요.", "根据在线人数、上升榜或喜爱的类型查找游戏。"],
   ["ランキングを見る", "View rankings", "순위 보기", "查看排行"],
   ["ガチャを引く", "Random game", "게임 뽑기", "随机抽取游戏"],
-  ["PCや周辺機器の仕様、参考価格、選び方をカテゴリ別に比較できます。掲載順は当サイト独自の比較基準によるものです。", "Compare PC and accessory specifications, prices and buying guides by category. We rank products using our own criteria.", "카테고리별로 PC와 주변기기의 사양, 참고 가격, 구매 가이드를 비교하세요. 자체 기준에 따라 순위를 매깁니다.", "按类别比较电脑与外设的规格、参考价和选购建议。顺序按本站标准排列。"],
+  ["PCや周辺機器の仕様と参考価格を比較できます。掲載順は当サイトの独自基準で、販売台数ランキングではありません。", "Compare PC and accessory specs and prices. Rankings reflect our own criteria, independent of sales volume.", "PC와 주변기기의 사양 및 참고 가격을 비교하세요. 순위는 판매량과 무관하게 자체 기준으로 정합니다.", "对比电脑和外设的规格及参考价。本站按独立标准排序，与销量无关。"],
   ["PC診断（8問）", "PC finder (8 Qs)", "PC 추천 (8문항)", "电脑推荐（8题）"],
   ["ゲーミングPC診断（8問）", "PC finder (8 questions)", "게이밍 PC 추천 (8문항)", "游戏电脑推荐（8题）"],
   ["バージョンと収録範囲", "Versions and coverage", "버전과 수록 범위", "版本与收录范围"],
-  ["アイテム名や用途から、入手方法・作り方・使い道を調べられます。", "Search by item name or purpose to find sources, recipes and uses.", "이름이나 용도로 아이템을 검색해 획득 방법, 제작법, 쓰임새를 확인하세요.", "按名称或用途查找物品的来源、配方及用法。"],
+  ["Java版26.4正式版までの全1,686種類。名前や用途から入手方法・作り方を探せます。", "Search all 1,686 items through Java 26.4 by name or use to find sources and recipes.", "Java 26.4까지의 아이템 1,686개를 이름이나 용도로 검색하고 획득 방법과 제작법을 확인하세요.", "按名称或用途搜索截至 Java 26.4 正式版的全部 1,686 种物品，查看来源和配方。"],
   ['英語名（English）','English name','영어 이름','英文名称'],
   ['アイテムID','Item ID','아이템 ID','物品 ID'],
   ['コピー','Copy','복사','复制'],
@@ -180,7 +180,13 @@
      const items=d[l]&&typeof d[l]==='object'?d[l]:{};
      pretranslated[l]=new Map([...Object.entries(items),...Object.entries(encyclopedia[l]||{})]);
    }
-   repaint();
+   if(lang!=='ja')repaint();
+ }
+ let catalogRequested=false;
+ function ensureCatalog(){
+   if(catalogRequested)return;
+   catalogRequested=true;
+   preloadCatalog();preloadEncyclopediaCatalog();
  }
  function preloadCatalog(){
    if(window.MLG_I18N_CATALOG){hydrateCatalog();return;}
@@ -344,6 +350,7 @@
     });
  }
  function open(open){
+    if(open)ensureCatalog();
     root.classList.toggle('is-open',open);
     trigger.setAttribute('aria-expanded',String(open));
     menu.hidden=!open;
@@ -355,6 +362,7 @@
    lang=newLang;
    document.documentElement.lang=lang==='zh'?'zh-CN':lang;
    try{localStorage.setItem(STORE,lang);}catch(_){}
+   if(lang!=='ja')ensureCatalog();
    updateUI();repaint();
    document.dispatchEvent(new CustomEvent('mlg:languagechange',{detail:{lang}}));
  }
@@ -401,10 +409,17 @@
      }))return;
      schedule();
    });
-   repaint();
-   preloadCatalog();
-   preloadEncyclopediaCatalog();
+   if(lang!=='ja'){repaint();ensureCatalog();}
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
- else mount();
+ // Let the switcher work while the rest of a long page is still being parsed.
+ if(document.readyState==='loading'){
+   const available=()=>document.querySelector('.mlg-site-header .mlg-site-primary')&&document.querySelector('main');
+   let watch;
+   if(available())mount();
+   else{
+     watch=new MutationObserver(()=>{if(available()){watch.disconnect();mount();}});
+     watch.observe(document.documentElement,{childList:true,subtree:true});
+   }
+   document.addEventListener('DOMContentLoaded',()=>{watch?.disconnect();if(!root)mount();else if(lang!=='ja')schedule();},{once:true});
+ }else mount();
 })();

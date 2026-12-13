@@ -199,8 +199,8 @@ test("fixed bottom ad reserves scroll space only when visible",()=>{
  assert.match(css,/padding-bottom:calc\(138px/);
 });
 
-test("mobile browser chrome matches the dark site shell",()=>{
- assert.match(read("index.html"),/name="theme-color" content="#07111f"/);
+test("mobile browser chrome matches the white navigation bar",()=>{
+ assert.match(read("index.html"),/name="theme-color" content="#ffffff"/);
 });
 
 test("ROBLOX global ranking fallback is synchronized with its saved official snapshot",()=>{
@@ -388,7 +388,14 @@ test("homepage carousel CTA keeps a 44px minimum touch target at tablet widths",
 
 test("daily UX CSS and script changes use fresh cache keys on affected pages",()=>{
  const home=read("index.html"),roblox=read("roblox/index.html");
- assert.ok(home.includes("/home-hero-slider.css?v=20261209touch1"));
+ const manifest=read("scripts/apply_overdrive_all_pages.py");
+ for(const key of ["PLAY_CSS","PLAY_JS"]){
+  const asset=manifest.split(key+'="')[1].split('"')[0];
+  assert.match(asset,/^\/playroom\.(css|js)\?v=\d{8}[a-z]+\d+$/);
+  assert.ok(home.includes('"'+asset+'"'),key+" cache key must match the shared release");
+ }
+ assert.ok(!home.includes("home-hero-slider.css"));
+ assert.ok(home.includes("/assets/home/covers-v1.webp"));
  assert.ok(roblox.includes("/roblox/roblox.css?v=20261211touch2"));
  assert.ok(roblox.includes("/roblox/app.js?v=20261209metric2"));
  for(const path of ["minecraft/index.html","minecraft/strategy/index.html","minecraft/strategy/updates/index.html","minecraft/mods/index.html","minecraft/tools/index.html","minecraft/strategy/items/index.html"]){
