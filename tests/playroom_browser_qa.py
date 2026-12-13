@@ -37,6 +37,22 @@ with sync_playwright() as p:
        jumpCount:document.querySelectorAll('.pr-jump a').length};
     }""")
    data.update(route=route,width=size[0],status=response.status if response else None)
+   # Verify the actual shared language control, rather than just its stylesheet.
+   trigger=page.locator(".mlg-lang-trigger")
+   if trigger.count():
+    trigger.first.click()
+    menu=page.locator(".mlg-lang-menu")
+    options=menu.locator("button[data-lang]")
+    assert menu.is_visible() and options.count()==4, (route,"language menu")
+    assert trigger.first.bounding_box()["height"]>=44, (route,"language touch target")
+    assert options.first.bounding_box()["height"]>=48, (route,"language option target")
+    assert menu.evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(255, 255, 255)", (route,"language surface")
+    assert menu.locator("button[aria-selected=true]").count()==1
+    page.keyboard.press("ArrowDown")
+    assert page.evaluate("document.activeElement.matches('.mlg-lang-menu button')")
+    page.keyboard.press("Escape")
+    assert not menu.is_visible() and trigger.first.evaluate("(e)=>document.activeElement===e")
+    data["languageControl"]="passed"
    if data["navCount"]!=1 or data["navHref"]!="/sitemap.html#mlg-sitemap-query" or not data["theme"] or data["status"]!=200:fatal.append(data)
    if data["header"]!="rgb(255, 255, 255)":fatal.append({"route":route,"headerMismatch":data["header"],"width":size[0]})
    if data["jumpCount"]:
