@@ -13,20 +13,28 @@ function walk(dir){
 }
 test("all content pages load only the neutral console-inspired theme and retain advertising",()=>{
  const pages=walk(ROOT);
- let count=0,ads=0,redirects=0;
+ let count=0,ads=0,redirects=0,minecraft=0,languageHeaders=0;
  for(const full of pages){
   const rel=path.relative(ROOT,full).replace(/\\/g,"/"),html=fs.readFileSync(full,"utf8");
   if(/<meta\b[^>]*http-equiv\s*=\s*["']refresh|\blocation\.(?:replace|assign)\s*\(/i.test(html)||!/<\/main\s*>/i.test(html)){redirects++;continue}
   count++;
+  if(rel.startsWith("minecraft/")){
+   assert.match(html,/<body\b[^>]*class=["'][^"']*\bmlg-minecraft\b[^"']*["']/i,rel+" missing Minecraft design scope");
+   minecraft++;
+  }
+  if(html.includes('class="mlg-site-header"')){
+   assert.match(html,/src="\/site-language\.js\?v=20261213switchlang1"/,rel+" outdated language control");
+   languageHeaders++;
+  }
   assert.match(html,/<body\b[^>]*class=["'][^"']*\bmlg-playroom\b[^"']*["']/i,rel+" theme scope");
-  assert.equal((html.match(/href="\/playroom\.css\?v=20261213switchboard2"/g)||[]).length,1,rel+" theme CSS");
-  assert.equal((html.match(/src="\/playroom\.js\?v=20261213switchboard2"/g)||[]).length,1,rel+" theme JS");
+  assert.equal((html.match(/href="\/playroom\.css\?v=20261213switchboard3"/g)||[]).length,1,rel+" theme CSS");
+  assert.equal((html.match(/src="\/playroom\.js\?v=20261213switchboard3"/g)||[]).length,1,rel+" theme JS");
   assert.doesNotMatch(html,/<(?:link|script)\b[^>]*(?:design-depth\.css|arcade-overdrive\.(?:css|js))/i,rel+" retired theme");
   if(!rel.startsWith("admin/")){assert.match(html,/ad-review-gate\.js|adm\.shinobi\.jp\/s\/|\/ad-system\.js|data-admax-id\s*=/i,rel+" ad loader");ads++}
   else assert.doesNotMatch(html,/mlg-auto-placed-ad/,rel+" private report");
  }
  assert.ok(count>=1750);assert.ok(ads>=1750);assert.ok(redirects>=1);
- console.log(JSON.stringify({html:pages.length,themed:count,adPages:ads,redirects}));
+ assert.ok(minecraft>=1700);console.log(JSON.stringify({html:pages.length,themed:count,minecraft,languageHeaders,adPages:ads,redirects}));
 });
 test("six previously ad-free content pages have clear publisher markup",()=>{
  const paths=[
@@ -50,4 +58,13 @@ test("Switch 2 study uses neutral colors and a direct image launcher",()=>{
  assert.equal((home.match(/class="portal-card (?:minecraft|roblox|devices)"/g)||[]).length,3);
  assert.match(js,/createElementNS/);assert.match(js,/ArrowRight/);assert.match(js,/sitemap\.html#mlg-sitemap-query/);
  require("node:child_process").execFileSync(process.execPath,["--check",path.join(ROOT,"playroom.js")]);
+});
+
+test("Minecraft subpage families have actual component-level neutral theme rules",()=>{
+ const css=fs.readFileSync(path.join(ROOT,"playroom.css"),"utf8").split("MINECRAFT FAMILY COMPLETION")[1];
+ assert.ok(css);
+ for(const cls of [".md-hero",".md-ranking-panel",".md-tab",".quiz-card",".st-card",".st-detail-head",".st-hero-odds",".ency-detail-hero",".ency-detail-joined",".fs-hero",".fs-step",".sc-hero",".sc-map-panel",".hard-rank-hero",".upd-hero",".ml-i-hero",".cl-hero",".wd-hero",".wd-panel",".tool-switch"]){assert.ok(css.includes(cls),cls)}
+ assert.match(css,/background:#ebebeb!important/);
+ assert.match(css,/background:#fff!important/);
+ assert.match(css,/\.tool-switch\[aria-pressed=true\]/);
 });
