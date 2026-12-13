@@ -87,6 +87,13 @@ with sync_playwright() as p:
     data["launcherAndSearch"]="passed"
     tiles.first.focus()
     page.evaluate("window.scrollTo(0,0)")
+   if route=="/devices/":
+    bounds=page.locator("#categories .dv-grid > .dv-topic").evaluate_all("""els => els.map(e=>{
+     const r=e.getBoundingClientRect();
+     return {x:r.x,right:r.right,width:r.width,height:r.height};
+    })""")
+    assert len(bounds)==7 and all(b["x"]>=0 and b["right"]<=size[0]+1 and b["width"]>=230 and 60<b["height"]<600 for b in bounds),bounds
+    data["categoryWidths"]=[round(b["width"]) for b in bounds]
    if route.startswith("/minecraft/"):
     mc=page.evaluate("""() => {const el=document.querySelector('main :is(.ml-hero,.md-hero,.hero,.rare-hero,.st-hero,.ency-hero,.ency-detail-hero,.fs-hero,.sc-hero,.hard-rank-hero,.upd-hero,.tool-hero,.ml-i-hero,.cl-hero,.wd-hero,.st-detail-head,.ml-article)');return {scope:document.body.classList.contains("mlg-minecraft"),surface:el?getComputedStyle(el).backgroundColor:null,heading:el?.querySelector("h1")?getComputedStyle(el.querySelector("h1")).color:null}}""")
     data["minecraftStyle"]=mc
