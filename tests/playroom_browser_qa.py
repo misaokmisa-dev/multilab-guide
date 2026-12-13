@@ -1,0 +1,53 @@
+"""Render representative public routes at desktop and mobile sizes.
+Network-isolated: external ad networks/analytics are blocked during QA;
+the real publisher markup remains untouched. This is not an ad-delivery test.
+"""
+import json, os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ROUTES=[
+ ("/","home"),("/minecraft/","minecraft"),("/roblox/","roblox"),("/devices/","devices"),
+ ("/minecraft/strategy/items/","items"),("/minecraft/strategy/items/detail/abandoned_camp_map.html","item"),
+ ("/minecraft/strategy/rare-mobs/","mobs"),("/minecraft/tools/material-planner.html","materials"),
+ ("/roblox/horror-games.html","horror"),("/devices/mice.html","mouse"),("/sitemap.html","search")
+]
+OUT=Path("playroom-qa");OUT.mkdir(exist_ok=True)
+report=[];fatal=[]
+with sync_playwright() as p:
+ browser=p.chromium.launch(headless=True)
+ for size in [(1280,900),(390,844)]:
+  context=browser.new_context(viewport={"width":size[0],"height":size[1]},reduced_motion="reduce")
+  context.route("**/*",lambda route:route.continue_() if route.request.url.startswith("http://127.0.0.1:8765/") else route.abort())
+  page=context.new_page()
+  for route,name in ROUTES:
+   response=page.goto("http://127.0.0.1:8765"+route,wait_until="domcontentloaded",timeout=30000)
+   page.wait_for_selector("body.mlg-playroom")
+   page.wait_for_selector(".pr-search-link",timeout=10000)
+   page.wait_for_timeout(150)
+   data=page.evaluate("""() => {
+     const body=document.body,header=document.querySelector('.mlg-site-header');
+     const text=document.querySelector('main h1, main h2');
+     const computed=e=>e?getComputedStyle(e):null;
+     return {theme:body.classList.contains('mlg-playroom'),background:computed(body).backgroundColor,
+       header:computed(header)?.backgroundColor,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
+       h1:text?.textContent.trim().slice(0,100),
+       navCount:document.querySelectorAll('.pr-search-link').length,
+       navHref:document.querySelector('.pr-search-link')?.getAttribute('href'),
+       adMarkup:!!document.querySelector('[data-admax-id],script[src*="ad-system"],script[src*="top-ad-loader"]'),
+       jumpCount:document.querySelectorAll('.pr-jump a').length};
+    }""")
+   data.update(route=route,width=size[0],status=response.status if response else None)
+   if data["navCount"]!=1 or data["navHref"]!="/sitemap.html#mlg-sitemap-query" or not data["theme"] or data["status"]!=200:fatal.append(data)
+   if data["header"]!="rgb(255, 255, 255)":fatal.append({"route":route,"headerMismatch":data["header"],"width":size[0]})
+   if data["jumpCount"]:
+    page.locator(".pr-jump summary").first.click()
+    data["jumpOpened"]=page.locator(".pr-jump").first.get_attribute("open") is not None
+    if not data["jumpOpened"]:fatal.append({"route":route,"jump":"not opened"})
+    page.locator(".pr-jump summary").first.click()
+   page.screenshot(path=str(OUT/f"{name}-{size[0]}.png"),animations="disabled",timeout=15000)
+   report.append(data)
+  context.close()
+ browser.close()
+(OUT/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+print(json.dumps({"pages":report,"fatal":fatal,"note":"External ads and assets intentionally blocked; overflow reported for subsequent fixes."},ensure_ascii=False,indent=2))
+if fatal:raise SystemExit(1)
