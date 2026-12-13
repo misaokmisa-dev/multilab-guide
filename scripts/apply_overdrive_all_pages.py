@@ -7,8 +7,8 @@ ROOT=Path(__file__).resolve().parents[1]
 DEPTH="/design-depth.css?v=20261204depth2"
 CSS="/arcade-overdrive.css?v=20261204chromatic2"
 JS="/arcade-overdrive.js?v=20261204arcade1"
-PLAY_CSS="/playroom.css?v=20261213switchboard2"
-PLAY_JS="/playroom.js?v=20261213switchboard2"
+PLAY_CSS="/playroom.css?v=20261213switchboard3"
+PLAY_JS="/playroom.js?v=20261213switchboard3"
 AD_ID="8f484decc94c10e43e237e6221290bc5"
 AD_SLOT=('<aside class="as-slot as-inline-single mlg-auto-placed-ad" aria-label="広告">'
  '<span class="as-slot-label">広告</span><div class="as-ad-content">'
@@ -33,12 +33,12 @@ def skip_reason(path,html):
  if REDIRECT.search(html) or not MAIN.search(html): return 'redirect_fragment'
  if not BODY.search(html) or not HEAD.search(html): return 'invalid_markup'
  return None
-def set_class(s):
+def set_class(s,rel):
  def change(match):
   body=match.group();m=CLASS.search(body)
-  if not m:return body[:-1]+' class="mlg-playroom">'
+  if not m:return body[:-1]+' class="mlg-playroom'+(' mlg-minecraft' if rel.startswith('minecraft/') else '')+'">'
   words=[v for v in m.group(2).split() if v not in ('mlg-depth-ui','mlg-overdrive')]
-  for v in ('mlg-playroom',):
+  for v in (('mlg-playroom','mlg-minecraft') if rel.startswith('minecraft/') else ('mlg-playroom',)):
    if v not in words:words.append(v)
   return body[:m.start(2)]+' '.join(words)+body[m.end(2):]
  return BODY.sub(change,s,count=1)
@@ -48,6 +48,9 @@ def set_assets(s):
  # Disconnect historical visual layers, not just cover their colors.
  for exp in (DEPTH_LINK,CSS_LINK,SCRIPT_TAG,PLAY_LINK,PLAY_SCRIPT):
   s=exp.sub('',s)
+ # Every public page with the shared header must have a language selector.
+ if 'mlg-site-header' in s and not re.search(r'<script\b[^>]*\bsrc=["\x27][^"\x27]*site-language\.js',s,re.I):
+  s=HEAD.sub(lambda m:'<script defer src="/site-language.js?v=20261213switchlang1"></script>'+m.group(),s,count=1)
  # Keep exactly one theme at the end of head, after all local page styles.
  return HEAD.sub(lambda m:'<link rel="stylesheet" href="'+PLAY_CSS+'"><script defer src="'+PLAY_JS+'"></script>'+m.group(),s,count=1)
 def add_ads(s,rel):
@@ -66,11 +69,13 @@ def main():
   reason=skip_reason(path,old)
   if reason:stats['skipped_'+reason]+=1;continue
   rel=path.relative_to(ROOT).as_posix();stats['eligible_pages']+=1
-  s=set_assets(set_class(old));s,ad_added=add_ads(s,rel)
+  s=set_assets(set_class(old,rel));s,ad_added=add_ads(s,rel)
   if ad_added:new_ads.append(rel)
   if s!=old:
    stats['modified_pages']+=1;modified.append(rel)
    if not args.check:path.write_text(s,encoding='utf-8')
+  if rel.startswith('minecraft/') and 'mlg-minecraft' not in BODY.search(s).group():bad.append(rel)
+  if 'mlg-site-header' in s and '/site-language.js?v=20261213switchlang1' not in s:bad.append(rel)
   if not all(x in s for x in ('mlg-playroom',PLAY_CSS,PLAY_JS)) or (not rel.startswith('admin/') and not ADS.search(s)):bad.append(rel)
  stats['added_publisher_ads']=len(new_ads)
  print(json.dumps({'mode':'check' if args.check else 'apply','stats':dict(stats),'new_ad_pages':new_ads[:60],'changed_examples':modified[:20],'errors':bad[:20]},ensure_ascii=False,indent=2))
