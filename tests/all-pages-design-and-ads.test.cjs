@@ -26,6 +26,10 @@ test("all non-redirect HTML files use overdrive, and all public content has an a
   assert.ok(html.includes("/design-depth.css?v=20261204depth2"),rel+" lacks base depth CSS");
   assert.ok(html.includes("/arcade-overdrive.css?v=20261204chromatic2"),rel+" lacks full arcade design CSS");
   assert.ok(html.includes("/arcade-overdrive.js?v=20261204arcade1"),rel+" lacks feedback JS");
+  assert.match(html,/<body\b[^>]*class=["'][^"']*\bmlg-playroom\b[^"']*["']/i,rel+" lacks Playroom scope");
+  assert.ok(html.includes("/playroom.css?v=20261213a"),rel+" lacks new theme");
+  assert.ok(html.includes("/playroom.js?v=20261213a"),rel+" lacks new navigation");
+  assert.ok(html.indexOf("/playroom.css?v=20261213a")>html.indexOf("/arcade-overdrive.css?v="),rel+" loads old palette after Playroom");
   if(!rel.startsWith("admin/")){
    assert.match(html,/ad-review-gate\.js|adm\.shinobi\.jp\/s\/|\/ad-system\.js|data-admax-id\s*=/i,rel+" has no actual publisher ad loading path");
    ads++;
@@ -88,4 +92,18 @@ test("the full site uses a legible chromatic gaming palette with distinct brand 
   ["Minecraft CTA","#07230c","#01e427"]]){
   assert.ok(contrast(foreground,background)>=4.5,label+" must preserve WCAG AA text contrast");
  }
+});
+
+test("Playroom prioritizes discoverability and inclusive touch/keyboard access",()=>{
+ const css=fs.readFileSync(path.join(ROOT,"playroom.css"),"utf8");
+ const js=fs.readFileSync(path.join(ROOT,"playroom.js"),"utf8");
+ for(const v of ["PLAYROOM 2026-12-13","--pr-bg:#f5f3ed","--pr-accent:#176c42","--pr-accent:#6538b5","--pr-accent:#175e95",".pr-jump",".pr-search-link",":focus-visible","prefers-reduced-motion:reduce","min-height:44px"]){assert.ok(css.includes(v),"missing "+v)}
+ assert.match(js,/sitemap\.html#mlg-sitemap-query/);
+ assert.match(js,/document\.createElement\("details"\)/);
+ assert.doesNotMatch(js,/\bfetch\(|XMLHttpRequest|localStorage|sessionStorage/);
+ require("node:child_process").execFileSync(process.execPath,["--check",path.join(ROOT,"playroom.js")]);
+ const home=fs.readFileSync(path.join(ROOT,"index.html"),"utf8");
+ assert.ok(home.indexOf('id="categories"')<home.indexOf("mlg-command-deck--home"),"main categories should precede quick tools");
+ const contrast=(a,b)=>{const L=h=>h.match(/.{2}/g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);const [lo,hi]=[L(a),L(b)].sort((x,y)=>x-y);return(hi+.05)/(lo+.05)};
+ for(const [fg,bg] of [["ffffff","145dba"],["ffffff","176c42"],["ffffff","6538b5"],["ffffff","175e95"],["202d3b","f5f3ed"],["4c5e70","edf4e8"]])assert.ok(contrast(fg,bg)>=4.5,fg+" on "+bg);
 });
