@@ -43,6 +43,8 @@ def set_class(s):
   return body[:m.start(2)]+' '.join(words)+body[m.end(2):]
  return BODY.sub(change,s,count=1)
 def set_assets(s):
+ # Refresh the shared language script without changing its loading attributes.
+ s=re.sub(r'(<script\b[^>]*\bsrc=["\x27])(?:/|\.\./)*site-language\.js(?:\?[^"\x27]*)?(["\x27])',r'\g<1>/site-language.js?v=20261213switchlang1\g<2>',s,flags=re.I)
  # Disconnect historical visual layers, not just cover their colors.
  for exp in (DEPTH_LINK,CSS_LINK,SCRIPT_TAG,PLAY_LINK,PLAY_SCRIPT):
   s=exp.sub('',s)
