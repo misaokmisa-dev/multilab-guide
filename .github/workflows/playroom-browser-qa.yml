@@ -1,6 +1,9 @@
 name: Playroom desktop and mobile browser QA
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Publish full-site overdrive UI and fill missing advertising']
+    types: [completed]
   push:
     branches: [main]
     paths:
@@ -10,10 +13,13 @@ on:
       - '.github/workflows/playroom-browser-qa.yml'
 jobs:
   browser:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -24,6 +30,7 @@ jobs:
       - name: Run full-page static and responsive browser checks
         run: |
           python scripts/apply_overdrive_all_pages.py --check
+          node tests/all-pages-design-and-ads.test.cjs
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/mlg-http.log 2>&1 &
           python tests/playroom_browser_qa.py
       - uses: actions/upload-artifact@v4
