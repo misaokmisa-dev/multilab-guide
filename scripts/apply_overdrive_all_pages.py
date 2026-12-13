@@ -7,8 +7,8 @@ ROOT=Path(__file__).resolve().parents[1]
 DEPTH="/design-depth.css?v=20261204depth2"
 CSS="/arcade-overdrive.css?v=20261204chromatic2"
 JS="/arcade-overdrive.js?v=20261204arcade1"
-PLAY_CSS="/playroom.css?v=20261213switchboard1"
-PLAY_JS="/playroom.js?v=20261213switchboard1"
+PLAY_CSS="/playroom.css?v=20261213switchboard2"
+PLAY_JS="/playroom.js?v=20261213switchboard2"
 AD_ID="8f484decc94c10e43e237e6221290bc5"
 AD_SLOT=('<aside class="as-slot as-inline-single mlg-auto-placed-ad" aria-label="広告">'
  '<span class="as-slot-label">広告</span><div class="as-ad-content">'
