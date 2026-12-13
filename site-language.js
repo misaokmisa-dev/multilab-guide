@@ -314,23 +314,36 @@
    const nav=document.querySelector('.mlg-site-header .mlg-site-primary');
    if(!nav||document.querySelector('.mlg-site-lang'))return;
    const style=document.createElement('link');
-   style.rel='stylesheet';style.href='/site-language.css?v=20261027a';document.head.appendChild(style);
+   style.rel='stylesheet';style.href='/site-language.css?v=20261213switchlang1';document.head.appendChild(style);
    root=document.createElement('div');
    root.className='mlg-site-lang';root.dataset.i18nIgnore='';
-   root.innerHTML='<button type="button" class="mlg-lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 言語"><span class="mlg-lang-icon" aria-hidden="true">◎</span><span class="mlg-lang-value"></span><span class="mlg-lang-caret" aria-hidden="true">⌄</span></button><div class="mlg-lang-menu" role="listbox" aria-label="Language" hidden></div>';
+   root.innerHTML='<button type="button" class="mlg-lang-trigger" aria-haspopup="listbox" aria-controls="mlg-lang-options" aria-expanded="false" aria-label="Language / 言語"><span class="mlg-lang-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span><span class="mlg-lang-value"></span><span class="mlg-lang-caret" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></button><div class="mlg-lang-menu" role="listbox" id="mlg-lang-options" aria-label="Language / 言語" hidden><span class="mlg-lang-heading" role="presentation" aria-hidden="true">Language / 言語</span></div>';
    trigger=root.querySelector('.mlg-lang-trigger');
    menu=root.querySelector('.mlg-lang-menu');
    for(const [code,label] of Object.entries(LANGS)){
      const btn=document.createElement('button');
      btn.type='button';btn.dataset.lang=code;
-     btn.setAttribute('role','option');btn.textContent=label;
-     btn.addEventListener('click',()=>select(code));
+     btn.setAttribute('role','option');btn.lang=code==='zh'?'zh-CN':code;btn.textContent=label;
+     btn.addEventListener('click',()=>{select(code);trigger.focus();});
      menu.appendChild(btn);
    }
    nav.insertAdjacentElement('afterend',root);
-   trigger.addEventListener('click',()=>open(!root.classList.contains('is-open')));
+   const options=()=>Array.from(menu.querySelectorAll('button[data-lang]'));
+   const focusCurrent=()=>{(menu.querySelector('.is-current')||options()[0])?.focus();};
+   trigger.addEventListener('click',()=>{const show=menu.hidden;open(show);if(show)focusCurrent();});
+   trigger.addEventListener('keydown',e=>{
+     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open(true);focusCurrent();}
+   });
+   menu.addEventListener('keydown',e=>{
+     const list=options(),i=list.indexOf(document.activeElement);
+     if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+     e.preventDefault();
+     const next=e.key==='Home'?0:e.key==='End'?list.length-1:e.key==='ArrowDown'?(i+1)%list.length:(i-1+list.length)%list.length;
+     list[next]?.focus();
+   });
    document.addEventListener('click',e=>{if(!root.contains(e.target))open(false)});
-   document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+   root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))open(false);});
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){e.preventDefault();open(false);trigger.focus();}});
    window.addEventListener('resize',updateUI,{passive:true});
    updateUI();
    observer=new MutationObserver(changes=>{
