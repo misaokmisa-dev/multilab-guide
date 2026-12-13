@@ -1,4 +1,4 @@
-/* PLAYROOM: accessible navigation enhancement, no tracking or network requests. */
+/* SWITCHBOARD: native links, directional launcher navigation, article index. */
 (()=>{
 "use strict";
 function init(){
@@ -8,6 +8,18 @@ function init(){
   const search=document.createElement("a");
   search.className="mlg-site-link pr-search-link";search.href="/sitemap.html#mlg-sitemap-query";
   search.textContent="ページを探す";nav.append(search);
+ }
+ // HOME launcher uses ordinary links; directional keys move focus but never activate.
+ const launcher=document.querySelector("#categories .portal-grid");
+ if(launcher){
+  launcher.addEventListener("keydown",event=>{
+   if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+   const links=[...launcher.querySelectorAll("a.portal-card")],i=links.indexOf(event.target.closest("a.portal-card"));
+   if(i<0)return;
+   const next=event.key==="ArrowRight"?i+1:event.key==="ArrowLeft"?i-1:event.key==="Home"?0:event.key==="End"?links.length-1:-1;
+   if(!["ArrowRight","ArrowLeft","Home","End"].includes(event.key))return;
+   event.preventDefault();links[Math.max(0,Math.min(links.length-1,next))]?.focus();
+  });
  }
  const main=document.querySelector("main");
  if(!main||location.pathname==="/"||/^\/admin\//.test(location.pathname))return;
