@@ -23,12 +23,13 @@ test("all content pages load only the neutral console-inspired theme and retain 
    minecraft++;
   }
   if(html.includes('class="mlg-site-header"')){
-   assert.match(html,/src="\/site-language\.js\?v=20261213switchlang1"/,rel+" outdated language control");
+   assert.match(html,/src="\/site-language\.js\?v=20261213lang2"/,rel+" outdated language control");
    languageHeaders++;
   }
   assert.match(html,/<body\b[^>]*class=["'][^"']*\bmlg-playroom\b[^"']*["']/i,rel+" theme scope");
-  assert.equal((html.match(/href="\/playroom\.css\?v=20261213switchboard3"/g)||[]).length,1,rel+" theme CSS");
-  assert.equal((html.match(/src="\/playroom\.js\?v=20261213switchboard3"/g)||[]).length,1,rel+" theme JS");
+  assert.equal((html.match(/<meta name="theme-color" content="#ffffff">/g)||[]).length,1,rel+" unified mobile browser bar");
+  assert.equal((html.match(/href="\/playroom\.css\?v=20261213home4"/g)||[]).length,1,rel+" theme CSS");
+  assert.equal((html.match(/src="\/playroom\.js\?v=20261213home4"/g)||[]).length,1,rel+" theme JS");
   assert.doesNotMatch(html,/<(?:link|script)\b[^>]*(?:design-depth\.css|arcade-overdrive\.(?:css|js))/i,rel+" retired theme");
   if(!rel.startsWith("admin/")){assert.match(html,/ad-review-gate\.js|adm\.shinobi\.jp\/s\/|\/ad-system\.js|data-admax-id\s*=/i,rel+" ad loader");ads++}
   else assert.doesNotMatch(html,/mlg-auto-placed-ad/,rel+" private report");
@@ -56,6 +57,11 @@ test("Switch 2 study uses neutral colors and a direct image launcher",()=>{
  assert.doesNotMatch(home,/id="mlg-home-rotator"/);
  assert.match(home,/<span class="sb-device-art"/);
  assert.equal((home.match(/class="portal-card (?:minecraft|roblox|devices)"/g)||[]).length,3);
+ assert.match(home,/class="portal-card tools"/);
+ assert.equal((home.match(/class="quick-circle"/g)||[]).length,8);
+ assert.match(home,/<form class="mlg-direct-item-search" method="get" action="\/minecraft\/strategy\/items\/"/);
+ assert.ok(home.includes("/assets/home/covers-v1.webp")&&css.includes("/assets/home/covers-v1.webp"));
+ assert.ok(fs.statSync(path.join(ROOT,"assets/home/covers-v1.webp")).size<400*1024);
  assert.match(js,/createElementNS/);assert.match(js,/ArrowRight/);assert.match(js,/sitemap\.html#mlg-sitemap-query/);
  require("node:child_process").execFileSync(process.execPath,["--check",path.join(ROOT,"playroom.js")]);
 });

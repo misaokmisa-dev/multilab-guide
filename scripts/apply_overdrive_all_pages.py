@@ -7,8 +7,8 @@ ROOT=Path(__file__).resolve().parents[1]
 DEPTH="/design-depth.css?v=20261204depth2"
 CSS="/arcade-overdrive.css?v=20261204chromatic2"
 JS="/arcade-overdrive.js?v=20261204arcade1"
-PLAY_CSS="/playroom.css?v=20261213switchboard3"
-PLAY_JS="/playroom.js?v=20261213switchboard3"
+PLAY_CSS="/playroom.css?v=20261213home4"
+PLAY_JS="/playroom.js?v=20261213home4"
 AD_ID="8f484decc94c10e43e237e6221290bc5"
 AD_SLOT=('<aside class="as-slot as-inline-single mlg-auto-placed-ad" aria-label="広告">'
  '<span class="as-slot-label">広告</span><div class="as-ad-content">'
@@ -43,16 +43,19 @@ def set_class(s,rel):
   return body[:m.start(2)]+' '.join(words)+body[m.end(2):]
  return BODY.sub(change,s,count=1)
 def set_assets(s):
- # Refresh the shared language script without changing its loading attributes.
- s=re.sub(r'(<script\b[^>]*\bsrc=["\x27])(?:/|\.\./)*site-language\.js(?:\?[^"\x27]*)?(["\x27])',r'\g<1>/site-language.js?v=20261213switchlang1\g<2>',s,flags=re.I)
+ # Match the phone's browser bar to the white navigation on every route.
+ s=re.sub(r'<meta\b[^>]*\bname\s*=\s*["\x27]theme-color["\x27][^>]*>', '',s,flags=re.I)
+ # Controls can load independently of publisher scripts below the header.
+ s=re.sub(r'(<script\b[^>]*\bsrc=["\x27])(?:/|\.\./)*site-language\.js(?:\?[^"\x27]*)?(["\x27])',r'\g<1>/site-language.js?v=20261213lang2\g<2>',s,flags=re.I)
  # Disconnect historical visual layers, not just cover their colors.
  for exp in (DEPTH_LINK,CSS_LINK,SCRIPT_TAG,PLAY_LINK,PLAY_SCRIPT):
   s=exp.sub('',s)
  # Every public page with the shared header must have a language selector.
  if 'mlg-site-header' in s and not re.search(r'<script\b[^>]*\bsrc=["\x27][^"\x27]*site-language\.js',s,re.I):
-  s=HEAD.sub(lambda m:'<script defer src="/site-language.js?v=20261213switchlang1"></script>'+m.group(),s,count=1)
+  s=HEAD.sub(lambda m:'<script defer src="/site-language.js?v=20261213lang2"></script>'+m.group(),s,count=1)
+ s=s.replace('<script defer src="/site-language.js?', '<script async src="/site-language.js?')
  # Keep exactly one theme at the end of head, after all local page styles.
- return HEAD.sub(lambda m:'<link rel="stylesheet" href="'+PLAY_CSS+'"><script defer src="'+PLAY_JS+'"></script>'+m.group(),s,count=1)
+ return HEAD.sub(lambda m:'<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="'+PLAY_CSS+'"><script async src="'+PLAY_JS+'"></script>'+m.group(),s,count=1)
 def add_ads(s,rel):
  if rel.startswith('admin/') or ADS.search(s):return s,False
  s=HEAD.sub(lambda m:AD_HEAD+'\n'+m.group(),s,count=1)
@@ -75,7 +78,7 @@ def main():
    stats['modified_pages']+=1;modified.append(rel)
    if not args.check:path.write_text(s,encoding='utf-8')
   if rel.startswith('minecraft/') and 'mlg-minecraft' not in BODY.search(s).group():bad.append(rel)
-  if 'mlg-site-header' in s and '/site-language.js?v=20261213switchlang1' not in s:bad.append(rel)
+  if 'mlg-site-header' in s and '/site-language.js?v=20261213lang2' not in s:bad.append(rel)
   if not all(x in s for x in ('mlg-playroom',PLAY_CSS,PLAY_JS)) or (not rel.startswith('admin/') and not ADS.search(s)):bad.append(rel)
  stats['added_publisher_ads']=len(new_ads)
  print(json.dumps({'mode':'check' if args.check else 'apply','stats':dict(stats),'new_ad_pages':new_ads[:60],'changed_examples':modified[:20],'errors':bad[:20]},ensure_ascii=False,indent=2))
