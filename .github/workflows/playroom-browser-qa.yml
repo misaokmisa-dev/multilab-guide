@@ -1,0 +1,33 @@
+name: Playroom desktop and mobile browser QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'playroom.css'
+      - 'playroom.js'
+      - 'tests/playroom_browser_qa.py'
+      - '.github/workflows/playroom-browser-qa.yml'
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Chromium test environment
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Run full-page static and responsive browser checks
+        run: |
+          python scripts/apply_overdrive_all_pages.py --check
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/mlg-http.log 2>&1 &
+          python tests/playroom_browser_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playroom-desktop-mobile-review
+          path: playroom-qa/
