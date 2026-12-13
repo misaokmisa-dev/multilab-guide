@@ -71,6 +71,8 @@
   ["MOD向けPCを比較", "Compare PCs for mods", "MOD용 PC 비교", "比较适用 MOD 的电脑"],
   ["同時プレイヤー数や急上昇ランキング、好きなジャンルから次に遊ぶゲームを探せます。", "Browse live player counts, trending games and your favorite genres.", "동시 접속자 수, 급상승 순위 또는 장르별로 게임을 찾아보세요.", "根据在线人数、上升榜或喜爱的类型查找游戏。"],
   ["ランキングを見る", "View rankings", "순위 보기", "查看排行"],
+  ["デバイスガイド", "Device guide", "기기 가이드", "设备指南"],
+  ["今日の結果を見る", "Today's pick", "오늘의 결과", "今日结果"],
   ["ガチャを引く", "Random game", "게임 뽑기", "随机抽取游戏"],
   ["PCや周辺機器の仕様と参考価格を比較できます。掲載順は当サイトの独自基準で、販売台数ランキングではありません。", "Compare PC and accessory specs and prices. Rankings reflect our own criteria, independent of sales volume.", "PC와 주변기기의 사양 및 참고 가격을 비교하세요. 순위는 판매량과 무관하게 자체 기준으로 정합니다.", "对比电脑和外设的规格及参考价。本站按独立标准排序，与销量无关。"],
   ["PC診断（8問）", "PC finder (8 Qs)", "PC 추천 (8문항)", "电脑推荐（8题）"],

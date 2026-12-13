@@ -66,7 +66,7 @@
    top.classList.toggle("is-expanded",on);
    menu.setAttribute("aria-expanded",String(on));
    const key=on?"close":"menu";
-   one("svg",menu).replaceWith(icon(key));
+   one("path",menu).setAttribute("d",paths[key]);
   }
   expand(false);
   menu.addEventListener("click",()=>{
@@ -75,7 +75,10 @@
    if(opening)one("a",nav)?.focus({preventScroll:true});
   });
   const dismiss=(e)=>{
-   if(top.classList.contains("is-expanded")&&!nav.contains(e.target)&&!menu.contains(e.target))expand(false);
+   if(!top.classList.contains("is-expanded"))return;
+   // A pointer can land on the icon path inside this button.
+   const chain=e.composedPath();
+   if(!chain.includes(nav)&&!chain.includes(menu))expand(false);
   };
   document.addEventListener("click",dismiss);
   document.addEventListener("focusin",dismiss);

@@ -10,7 +10,7 @@ const save=v=>{try{localStorage.setItem(storageKey,JSON.stringify(v));return tru
 let choices=[],stats={},busy=false,timer=null,audio=null;
 function random(n){if(!n)return 0;try{const arr=new Uint32Array(1);crypto.getRandomValues(arr);return Math.floor(arr[0]/4294967296*n)}catch{return Math.floor(Math.random()*n)}}
 function tone(f,d=.065,vol=.065){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!audio)audio=new C();if(audio.state==="suspended")audio.resume();const now=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(vol,now);g.gain.exponentialRampToValueAtTime(.001,now+d);o.connect(g);g.connect(audio.destination);o.start(now);o.stop(now+d+.01)}catch{}}
-function refresh(){btn.textContent=getLast()?"🎁 今日の結果を見る":"🎁 ガチャを引く"}
+function refresh(){(btn.querySelector("[data-gacha-label]")||btn).textContent=getLast()?"今日の結果を見る":"ガチャを引く"}
 function open(){modal.hidden=false;modal.setAttribute("aria-hidden","false");document.body.classList.add("rb-modal-open");$(".rb-gacha-close").focus()}
 function close(){if(busy)return;modal.hidden=true;modal.setAttribute("aria-hidden","true");document.body.classList.remove("rb-modal-open");btn.focus()}
 modal.querySelectorAll("[data-gacha-close]").forEach(el=>el.addEventListener("click",close));
