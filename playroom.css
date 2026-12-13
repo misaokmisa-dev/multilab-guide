@@ -2,8 +2,8 @@
    Independent UI. Neutral surfaces; artwork is the color. No legacy depth or
    Playroom palette. Functional category styles and publisher ads stay intact. */
 body.mlg-playroom.mlg-playroom.mlg-playroom{
- --ui-bg:#f2f2f2;--ui-white:#ffffff;--ui-ink:#222222;--ui-muted:#555555;--ui-line:#d6d6d6;--ui-focus:#007c85;--ui-action:#006e77;
- margin:0;background:#f2f2f2!important;background-image:none!important;color:#222!important;
+ --ui-bg:#ebebeb;--ui-white:#ffffff;--ui-ink:#222222;--ui-muted:#555555;--ui-line:#d6d6d6;--ui-focus:#007c85;--ui-action:#006e77;
+ margin:0;background:#ebebeb!important;background-image:none!important;color:#222!important;
  font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.65;letter-spacing:0;
 }
 body.mlg-playroom.mlg-playroom.mc-ambient::before,body.mlg-playroom.mlg-playroom.mc-ambient::after{display:none!important}
@@ -77,7 +77,7 @@ body.mlg-playroom.mlg-playroom :is(.ml-card,.ml-mini,.dv-topic,.rb-game,.rb-mode
 body.mlg-playroom.mlg-playroom :is(.ml-card,.ml-mini,.dv-topic,.rb-mode-btn,.rb-tab,.ency-category,.ency-item-link,.rare-card,.tool-index-card):active{transform:scale(.985)!important}
 body.mlg-playroom.mlg-playroom :is(.ml-card,.portal-mini a,.dv-topic)::after{box-shadow:none!important}
 body.mlg-playroom.mlg-playroom .ml-card::after{display:none!important}
-body.mlg-playroom.mlg-playroom :is(.ml-card .ml-chip,.dv-topic-icon,.ency-recipe,.tool-results,.rare-card-visual,.ency-search-wrap){background:#f2f2f2!important;border-color:#d6d6d6!important;color:#222!important;box-shadow:none!important}
+body.mlg-playroom.mlg-playroom :is(.ml-card .ml-chip,.dv-topic-icon,.ency-recipe,.tool-results,.rare-card-visual,.ency-search-wrap){background:#ebebeb!important;border-color:#d6d6d6!important;color:#222!important;box-shadow:none!important}
 body.mlg-playroom.mlg-playroom :is(.ml-arrow,.dv-link,.mlg-editorial-card>a,.mlg-direct-search-controls button,.ency-button,.ency-quick-action,.tool-action,.rare-back,.md-mod-link,.md-next,.rb-active-visit,.dv-btn:not(.secondary),.amazon-cta){background:#006e77!important;color:#fff!important;border:1px solid #006e77!important;border-radius:6px!important;box-shadow:none!important;min-height:44px;text-shadow:none!important;font-weight:700}
 body.mlg-playroom.mlg-playroom :is(.rb-mode-btn.is-active,.rb-tab.is-active,.rb-tab[aria-selected="true"],.rank-tab.selected,.ency-category.is-current,.md-tab[aria-current]){background:#fff!important;color:#006e77!important;border:2px solid #008b95!important;box-shadow:0 0 0 1px #008b95!important}
 body.mlg-playroom.mlg-playroom :is(.rb-mode-btn.is-active,.rb-tab.is-active,.rb-tab[aria-selected="true"],.rank-tab.selected,.ency-category.is-current) :is(span,b,strong,small){color:#006e77!important}
@@ -102,7 +102,7 @@ body.mlg-playroom.mlg-playroom .pr-jump summary{min-height:48px;display:flex;ali
 body.mlg-playroom.mlg-playroom .pr-jump summary::after{content:"＋"}
 body.mlg-playroom.mlg-playroom .pr-jump[open] summary::after{content:"−"}
 body.mlg-playroom.mlg-playroom .pr-jump ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px;padding:0 0 16px;margin:0;list-style:none}
-body.mlg-playroom.mlg-playroom .pr-jump a{display:flex;align-items:center;min-height:44px;padding:8px 10px;background:#f2f2f2;border-radius:4px;color:#006e77!important;text-decoration:none}
+body.mlg-playroom.mlg-playroom .pr-jump a{display:flex;align-items:center;min-height:44px;padding:8px 10px;background:#ebebeb;border-radius:4px;color:#006e77!important;text-decoration:none}
 body.mlg-playroom.mlg-playroom :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #007c85!important;outline-offset:3px!important}
 body.mlg-playroom.mlg-playroom .portal-card:focus-visible{outline:none!important}
 @media(max-width:700px){
@@ -120,3 +120,70 @@ body.mlg-playroom.mlg-playroom .portal-card:focus-visible{outline:none!important
  body.mlg-playroom.mlg-playroom .mlg-site-header .mlg-site-topline{min-height:54px!important}
 }
 @media(prefers-reduced-motion:reduce){body.mlg-playroom.mlg-playroom :is(.portal-card,.portal-card *,.mlg-deck-tile,.mlg-deck-icon,.ml-card,.ml-mini,.dv-topic,.rb-game,.rb-mode-btn,.rb-tab,.ency-category,.ency-item-link,.rare-card,.tool-index-card,.rank-item){transition:none!important;animation:none!important;transform:none!important}}
+
+/* SWITCH 2 HOME STUDY · 2026-12-13
+   Reference: https://support.nintendo.com/jp/switch2/play/use/homemenu/index.html
+   Independent launcher: neutral background, rounded artwork, compact function strip.
+   The website keeps its text, native links and original content/artwork. */
+body.mlg-playroom.mlg-playroom.mlg-playroom{
+ --ui-bg:#ebebeb;--ui-white:#ffffff;--ui-ink:#222222;--ui-muted:#555555;
+ --ui-line:#d0d0d0;--ui-focus:#245bc1;--ui-action:#2255ac;
+ background:#ebebeb!important;color:#222222!important;
+}
+body.mlg-playroom.mlg-playroom #categories{max-width:1016px;padding-top:clamp(24px,4vw,54px)!important}
+body.mlg-playroom.mlg-playroom #categories .section-label{display:none!important}
+body.mlg-playroom.mlg-playroom #categories h1{font-size:clamp(22px,3vw,32px);margin-bottom:8px!important}
+body.mlg-playroom.mlg-playroom #categories .portal-grid{gap:clamp(12px,2vw,22px)!important}
+body.mlg-playroom.mlg-playroom .portal-card :is(.mlg-category-visual,.sb-device-art){
+ border-radius:12px!important;border:2px solid #fff!important;box-shadow:none!important;
+ transition:box-shadow .14s ease,outline-color .14s ease,transform .12s ease;
+}
+body.mlg-playroom.mlg-playroom .portal-card :is(.mlg-category-visual,.sb-device-art) img{border-radius:inherit}
+body.mlg-playroom.mlg-playroom .portal-card h2{font-size:clamp(16px,2.1vw,23px)!important;margin-top:3px!important}
+body.mlg-playroom.mlg-playroom .portal-card .portal-action{color:#2255ac!important;font-weight:650!important;padding-inline:0!important}
+body.mlg-playroom.mlg-playroom .portal-card:focus-visible :is(.mlg-category-visual,.sb-device-art){
+ outline:3px solid #245bc1!important;outline-offset:4px!important;box-shadow:0 0 0 3px #fff!important
+}
+@media(hover:hover) and (pointer:fine){
+ body.mlg-playroom.mlg-playroom .portal-card:hover :is(.mlg-category-visual,.sb-device-art){outline:3px solid #245bc1!important;outline-offset:4px!important;box-shadow:0 0 0 3px #fff!important}
+}
+body.mlg-playroom.mlg-playroom .mlg-command-deck{
+ width:min(920px,calc(100% - 32px));border:0!important;
+ margin:24px auto 36px!important;padding:0!important;
+}
+body.mlg-playroom.mlg-playroom .mlg-deck-heading{margin:0 0 12px!important;text-align:center}
+body.mlg-playroom.mlg-playroom .mlg-deck-heading h2{font-size:17px!important}
+body.mlg-playroom.mlg-playroom .mlg-deck-grid{
+ background:#fafafa!important;border:1px solid #fff!important;border-radius:34px!important;
+ padding:14px 12px!important;gap:8px!important;box-sizing:border-box;
+}
+body.mlg-playroom.mlg-playroom a.mlg-deck-tile{padding:8px 4px!important;min-height:72px!important;border-radius:20px!important}
+body.mlg-playroom.mlg-playroom .mlg-deck-icon{
+ background:transparent!important;border:0!important;box-shadow:none!important;border-radius:50%!important;
+ width:48px;height:48px;margin:0 auto 5px;color:#2255ac!important;
+}
+body.mlg-playroom.mlg-playroom .mlg-deck-icon svg{width:30px;height:30px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.mlg-playroom.mlg-playroom a.mlg-deck-tile:is(:hover,:focus-visible) .mlg-deck-icon{
+ outline:3px solid #245bc1!important;outline-offset:3px!important;
+}
+body.mlg-playroom.mlg-playroom .mlg-deck-title{font-size:14px!important}
+body.mlg-playroom.mlg-playroom .mlg-deck-description{font-size:12px!important}
+body.mlg-playroom.mlg-playroom .mlg-site-header :is(.mlg-site-link[aria-current],.mlg-site-context-link[aria-current]){color:#2255ac!important;box-shadow:inset 0 -3px 0 #245bc1!important}
+body.mlg-playroom.mlg-playroom :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #245bc1!important;outline-offset:3px!important}
+body.mlg-playroom.mlg-playroom .portal-card:focus-visible{outline:none!important}
+body.mlg-playroom.mlg-playroom :is(.rb-mode-btn.is-active,.rb-tab.is-active,.rb-tab[aria-selected="true"],.rank-tab.selected,.ency-category.is-current,.md-tab[aria-current]){border-color:#245bc1!important;box-shadow:0 0 0 1px #245bc1!important;color:#2255ac!important}
+body.mlg-playroom.mlg-playroom :is(.rb-mode-btn.is-active,.rb-tab.is-active,.rb-tab[aria-selected="true"],.rank-tab.selected,.ency-category.is-current) :is(span,b,strong,small){color:#2255ac!important}
+body.mlg-playroom.mlg-playroom .portal-card :is(.mlg-category-visual,.sb-device-art){flex:none}
+@media(max-width:700px){
+ body.mlg-playroom.mlg-playroom #categories{width:calc(100% - 32px)}
+ body.mlg-playroom.mlg-playroom .portal-card :is(.mlg-category-visual,.sb-device-art){border-radius:9px!important}
+ body.mlg-playroom.mlg-playroom .portal-card h2{font-size:clamp(13px,3.6vw,17px)!important}
+ body.mlg-playroom.mlg-playroom .portal-card .portal-action{font-size:12px!important;line-height:1.45}
+ body.mlg-playroom.mlg-playroom .mlg-deck-grid{padding:10px 6px!important;gap:4px!important;border-radius:24px!important}
+ body.mlg-playroom.mlg-playroom .mlg-deck-title{font-size:12px!important;line-height:1.5}
+ body.mlg-playroom.mlg-playroom .mlg-deck-description{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.mlg-playroom.mlg-playroom .portal-card :is(.mlg-category-visual,.sb-device-art),
+ body.mlg-playroom.mlg-playroom a.mlg-deck-tile .mlg-deck-icon{transition:none!important;transform:none!important}
+}
