@@ -6,6 +6,10 @@ import json, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROUTES=[
+ ("/minecraft/strategy/","strategy"),("/minecraft/mod-ranking.html","mod-ranking"),("/minecraft/mod-diagnosis.html","mod-quiz"),("/minecraft/server.html","server"),("/minecraft/mods/install.html","mod-guide"),
+ ("/minecraft/articles/free-vs-paid.html","article"),("/minecraft/strategy/items/category/tools.html","item-category"),("/minecraft/strategy/rare-mobs/baby-pink-sheep.html","mob-detail"),
+ ("/minecraft/strategy/farm-designer/","farm"),("/minecraft/strategy/farm-designer/bamboo.html","farm-detail"),("/minecraft/strategy/slime-chunks/","slime"),("/minecraft/strategy/hardest-items/","hardest"),
+ ("/minecraft/strategy/updates/","updates"),("/minecraft/strategy/updates/ver-26-3.html","update-detail"),("/minecraft/tools/stack-calculator.html","stack"),("/minecraft/tools/nether-coordinates.html","nether"),("/minecraft/tools/item-command-search.html","command"),("/minecraft/tools/crash-log-analyzer.html","crash"),("/minecraft/world-development.html","world"),
  ("/","home"),("/minecraft/","minecraft"),("/roblox/","roblox"),("/devices/","devices"),
  ("/minecraft/strategy/items/","items"),("/minecraft/strategy/items/detail/abandoned_camp_map.html","item"),
  ("/minecraft/strategy/rare-mobs/","mobs"),("/minecraft/tools/material-planner.html","materials"),
@@ -39,6 +43,8 @@ with sync_playwright() as p:
    data.update(route=route,width=size[0],status=response.status if response else None)
    # Verify the actual shared language control, rather than just its stylesheet.
    trigger=page.locator(".mlg-lang-trigger")
+   trigger.first.wait_for(state="visible",timeout=10000)
+   page.wait_for_function("""() => {const e=document.querySelector(".mlg-lang-trigger");return e&&getComputedStyle(e).backgroundColor==="rgb(255, 255, 255)"&&e.getBoundingClientRect().height>=44}""",timeout=10000)
    if trigger.count():
     trigger.first.click()
     menu=page.locator(".mlg-lang-menu")
@@ -53,6 +59,11 @@ with sync_playwright() as p:
     page.keyboard.press("Escape")
     assert not menu.is_visible() and trigger.first.evaluate("(e)=>document.activeElement===e")
     data["languageControl"]="passed"
+   if route.startswith("/minecraft/"):
+    mc=page.evaluate("""() => {const el=document.querySelector('main :is(.ml-hero,.md-hero,.hero,.rare-hero,.st-hero,.ency-hero,.ency-detail-hero,.fs-hero,.sc-hero,.hard-rank-hero,.upd-hero,.tool-hero,.ml-i-hero,.cl-hero,.wd-hero,.st-detail-head,.ml-article)');return {scope:document.body.classList.contains("mlg-minecraft"),surface:el?getComputedStyle(el).backgroundColor:null,heading:el?.querySelector("h1")?getComputedStyle(el.querySelector("h1")).color:null}}""")
+    data["minecraftStyle"]=mc
+    if not mc["scope"] or data["background"]!="rgb(235, 235, 235)" or (mc["surface"] is not None and mc["surface"]!="rgb(255, 255, 255)"):
+     fatal.append({"route":route,"size":size[0],"style":mc,"background":data["background"]})
    if data["navCount"]!=1 or data["navHref"]!="/sitemap.html#mlg-sitemap-query" or not data["theme"] or data["status"]!=200:fatal.append(data)
    if data["header"]!="rgb(255, 255, 255)":fatal.append({"route":route,"headerMismatch":data["header"],"width":size[0]})
    if data["jumpCount"]:
