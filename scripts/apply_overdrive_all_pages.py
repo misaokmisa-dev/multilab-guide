@@ -7,8 +7,8 @@ ROOT=Path(__file__).resolve().parents[1]
 DEPTH="/design-depth.css?v=20261204depth2"
 CSS="/arcade-overdrive.css?v=20261204chromatic2"
 JS="/arcade-overdrive.js?v=20261204arcade1"
-PLAY_CSS="/playroom.css?v=20261213a"
-PLAY_JS="/playroom.js?v=20261213a"
+PLAY_CSS="/playroom.css?v=20261213switchboard1"
+PLAY_JS="/playroom.js?v=20261213switchboard1"
 AD_ID="8f484decc94c10e43e237e6221290bc5"
 AD_SLOT=('<aside class="as-slot as-inline-single mlg-auto-placed-ad" aria-label="広告">'
  '<span class="as-slot-label">広告</span><div class="as-ad-content">'
@@ -36,24 +36,18 @@ def skip_reason(path,html):
 def set_class(s):
  def change(match):
   body=match.group();m=CLASS.search(body)
-  if not m:return body[:-1]+' class="mlg-depth-ui mlg-overdrive mlg-playroom">'
-  words=m.group(2).split()
-  for v in ('mlg-depth-ui','mlg-overdrive','mlg-playroom'):
+  if not m:return body[:-1]+' class="mlg-playroom">'
+  words=[v for v in m.group(2).split() if v not in ('mlg-depth-ui','mlg-overdrive')]
+  for v in ('mlg-playroom',):
    if v not in words:words.append(v)
   return body[:m.start(2)]+' '.join(words)+body[m.end(2):]
  return BODY.sub(change,s,count=1)
 def set_assets(s):
- missing=[]
- for exp,tag in [
-  (DEPTH_LINK,'<link rel="stylesheet" href="'+DEPTH+'">'),
-  (CSS_LINK,'<link rel="stylesheet" href="'+CSS+'">'),
-  (SCRIPT_TAG,'<script defer src="'+JS+'"></script>'),
-  (PLAY_LINK,'<link rel="stylesheet" href="'+PLAY_CSS+'">'),
-  (PLAY_SCRIPT,'<script defer src="'+PLAY_JS+'"></script>')]:
-  if exp.search(s):s=exp.sub(tag,s)
-  else:missing.append(tag)
- if missing:s=HEAD.sub(lambda m:'\n'+'\n'.join(missing)+'\n'+m.group(),s,count=1)
- return s
+ # Disconnect historical visual layers, not just cover their colors.
+ for exp in (DEPTH_LINK,CSS_LINK,SCRIPT_TAG,PLAY_LINK,PLAY_SCRIPT):
+  s=exp.sub('',s)
+ # Keep exactly one theme at the end of head, after all local page styles.
+ return HEAD.sub(lambda m:'<link rel="stylesheet" href="'+PLAY_CSS+'"><script defer src="'+PLAY_JS+'"></script>'+m.group(),s,count=1)
 def add_ads(s,rel):
  if rel.startswith('admin/') or ADS.search(s):return s,False
  s=HEAD.sub(lambda m:AD_HEAD+'\n'+m.group(),s,count=1)
@@ -75,7 +69,7 @@ def main():
   if s!=old:
    stats['modified_pages']+=1;modified.append(rel)
    if not args.check:path.write_text(s,encoding='utf-8')
-  if not all(x in s for x in ('mlg-depth-ui','mlg-overdrive','mlg-playroom',DEPTH,CSS,JS,PLAY_CSS,PLAY_JS)) or (not rel.startswith('admin/') and not ADS.search(s)):bad.append(rel)
+  if not all(x in s for x in ('mlg-playroom',PLAY_CSS,PLAY_JS)) or (not rel.startswith('admin/') and not ADS.search(s)):bad.append(rel)
  stats['added_publisher_ads']=len(new_ads)
  print(json.dumps({'mode':'check' if args.check else 'apply','stats':dict(stats),'new_ad_pages':new_ads[:60],'changed_examples':modified[:20],'errors':bad[:20]},ensure_ascii=False,indent=2))
  if bad or (args.check and modified):raise SystemExit(1)
