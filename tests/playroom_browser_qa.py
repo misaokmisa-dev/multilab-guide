@@ -59,6 +59,34 @@ with sync_playwright() as p:
     page.keyboard.press("Escape")
     assert not menu.is_visible() and trigger.first.evaluate("(e)=>document.activeElement===e")
     data["languageControl"]="passed"
+   if route=="/":
+    tiles=page.locator(".portal-grid a")
+    shortcuts=page.locator(".quick-dock a")
+    assert tiles.count()==4 and shortcuts.count()==8
+    assert shortcuts.evaluate_all("els=>els.every(e=>{const b=e.getBoundingClientRect();return b.width>=44 && b.height>=44})")
+    assert tiles.evaluate_all("els => new Set(els.map(e=>Math.round(e.offsetTop))).size")== (1 if size[0]>900 else 2)
+    tiles.first.focus()
+    page.keyboard.press("ArrowRight")
+    assert tiles.nth(1).evaluate("e=>e===document.activeElement&&e.classList.contains('is-focused')")
+    page.keyboard.press("End")
+    page.keyboard.press("ArrowDown")
+    assert page.evaluate("document.activeElement.matches('.quick-dock a')")
+    page.keyboard.press("ArrowUp")
+    assert page.evaluate("document.activeElement.matches('.portal-card')")
+    page.locator(".pr-search-link").click()
+    page.locator(".pr-input").fill("座標")
+    page.locator(".pr-result:visible").first.wait_for(timeout=8000)
+    assert page.locator(".pr-result:visible").first.evaluate("e=>e.dataset.source.includes('座標')")
+    page.keyboard.press("Escape")
+    assert page.evaluate("document.activeElement.matches('.pr-search-link')")
+    if size[0]==390:
+     page.locator(".pr-menu-button").click()
+     assert page.locator(".mlg-site-primary").is_visible()
+     page.keyboard.press("Escape")
+     assert not page.locator(".mlg-site-primary").is_visible()
+    data["launcherAndSearch"]="passed"
+    tiles.first.focus()
+    page.evaluate("window.scrollTo(0,0)")
    if route.startswith("/minecraft/"):
     mc=page.evaluate("""() => {const el=document.querySelector('main :is(.ml-hero,.md-hero,.hero,.rare-hero,.st-hero,.ency-hero,.ency-detail-hero,.fs-hero,.sc-hero,.hard-rank-hero,.upd-hero,.tool-hero,.ml-i-hero,.cl-hero,.wd-hero,.st-detail-head,.ml-article)');return {scope:document.body.classList.contains("mlg-minecraft"),surface:el?getComputedStyle(el).backgroundColor:null,heading:el?.querySelector("h1")?getComputedStyle(el.querySelector("h1")).color:null}}""")
     data["minecraftStyle"]=mc

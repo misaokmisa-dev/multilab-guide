@@ -29,6 +29,54 @@
  try{lang=valid(localStorage.getItem(STORE));}catch(_){}
  document.documentElement.lang=lang==='zh'?'zh-CN':lang;
  const UI = [
+  ["ページを探す", "Find a page", "페이지 찾기", "查找页面"],
+  ["閉じる", "Close", "닫기", "关闭"],
+  ["メニュー", "Menu", "메뉴", "菜单"],
+  ["検索結果", "Results", "검색 결과", "搜索结果"],
+  ["該当するページがありません", "No matching pages", "일치하는 페이지가 없습니다", "没有匹配的页面"],
+  ["記事一覧からページを探せます。", "Browse all articles to find a page.", "글 목록에서 찾아보세요.", "请在文章列表中查找。"],
+  ["例：MOD、マイクラ、PC、座標", "Try mods, Minecraft, PC or coordinates", "예: MOD, 마인크래프트, PC, 좌표", "如 MOD、Minecraft、PC、坐标"],
+  ["例：ダイヤ、ネザライト、収納", "Try diamond or netherite", "예: 다이아몬드, 네더라이트", "如 钻石、下界合金"],
+  ["ゲームガイドと便利ツール", "Game guides and tools", "게임 가이드와 도구", "游戏指南和工具"],
+  ["Minecraft ガイド", "Minecraft Guide", "Minecraft 가이드", "Minecraft 指南"],
+  ["ROBLOX ガイド", "ROBLOX Guide", "ROBLOX 가이드", "ROBLOX 指南"],
+  ["攻略・MOD・サーバー診断", "Guides, mods and server options", "공략, MOD, 서버 추천", "攻略、MOD 和服务器推荐"],
+  ["人気ランキング・ジャンル別ゲーム", "Rankings and games by genre", "인기 순위와 장르별 게임", "排行榜和游戏分类"],
+  ["ゲーミングデバイス", "Gaming Gear", "게이밍 기기", "游戏设备"],
+  ["PC・モニター・周辺機器の比較", "Compare PCs, displays and peripherals", "PC, 모니터, 주변기기 비교", "比较电脑、显示器和外设"],
+  ["マイクラ便利ツール", "Minecraft Tools", "마인크래프트 도구", "Minecraft 工具"],
+  ["座標・材料・スタック数の計算", "Coordinates, materials and stack counts", "좌표, 재료, 스택 계산", "坐标、材料和堆叠计算"],
+  ["便利ツール", "Tools", "도구", "工具"],
+  ["よく使う機能", "Shortcuts", "바로가기", "快捷方式"],
+  ["選択", "Select", "선택", "选择"],
+  ["開く", "Open", "열기", "打开"],
+  ["材料計算", "Materials", "재료 계산", "材料计算"],
+  ["スライム探索", "Slime finder", "슬라임 찾기", "查找史莱姆"],
+  ["ワールド採点", "World score", "월드 점수", "世界评分"],
+  ["同接TOP", "Live charts", "동접 순위", "在线排行"],
+  ["図鑑", "Items", "도감", "图鉴"],
+  ["座標検索", "Coordinates", "좌표 찾기", "坐标查询"],
+  ["採点", "Score", "점수", "评分"],
+  ["マイクラのアイテム検索", "Find a Minecraft item", "마인크래프트 아이템 찾기", "搜索 Minecraft 物品"],
+  ["マイクラ全アイテム図鑑で探す", "Search all Minecraft items", "마인크래프트 전체 아이템 검색", "搜索所有 Minecraft 物品"],
+  ["マイクラの計算・採点ツール", "Minecraft calculators and scores", "마인크래프트 계산 및 채점 도구", "Minecraft 计算与评分工具"],
+  ["座標や材料の計算、ワールドの採点ができます。すべて無料で、登録は不要です。", "Calculate coordinates and materials or score a world for free. No sign-up needed.", "좌표와 재료 계산, 월드 채점을 회원가입 없이 무료로 이용하세요.", "免费计算坐标和材料、评估世界，无需注册。"],
+  ["座標を探す", "Coordinates", "좌표 찾기", "查找坐标"],
+  ["材料を集計", "Materials", "재료 합계", "统计材料"],
+  ["履歴を振り返る", "Statistics", "기록 확인", "查看记录"],
+  ["編集方針", "Editorial policy", "편집 방침", "编辑方针"],
+  ["攻略情報", "Guides", "공략 정보", "攻略信息"],
+  ["アイテムの入手方法やクラフトを調べたり、遊び方に合うMODを探したりできます。", "Look up recipes and item sources, or find mods that fit your play style.", "아이템 획득 방법과 제작법을 알아보거나 플레이 스타일에 맞는 MOD를 찾아보세요.", "查询物品获取方法和合成配方，或寻找适合你的 MOD。"],
+  ["人気MOD TOP100", "Top 100 mods", "인기 MOD 100", "热门 MOD 前100"],
+  ["MOD向けPCを比較", "Compare PCs for mods", "MOD용 PC 비교", "比较适用 MOD 的电脑"],
+  ["同時プレイヤー数や急上昇ランキング、好きなジャンルから次に遊ぶゲームを探せます。", "Browse live player counts, trending games and your favorite genres.", "동시 접속자 수, 급상승 순위 또는 장르별로 게임을 찾아보세요.", "根据在线人数、上升榜或喜爱的类型查找游戏。"],
+  ["ランキングを見る", "View rankings", "순위 보기", "查看排行"],
+  ["ガチャを引く", "Random game", "게임 뽑기", "随机抽取游戏"],
+  ["PCや周辺機器の仕様、参考価格、選び方をカテゴリ別に比較できます。掲載順は当サイト独自の比較基準によるものです。", "Compare PC and accessory specifications, prices and buying guides by category. We rank products using our own criteria.", "카테고리별로 PC와 주변기기의 사양, 참고 가격, 구매 가이드를 비교하세요. 자체 기준에 따라 순위를 매깁니다.", "按类别比较电脑与外设的规格、参考价和选购建议。顺序按本站标准排列。"],
+  ["PC診断（8問）", "PC finder (8 Qs)", "PC 추천 (8문항)", "电脑推荐（8题）"],
+  ["ゲーミングPC診断（8問）", "PC finder (8 questions)", "게이밍 PC 추천 (8문항)", "游戏电脑推荐（8题）"],
+  ["バージョンと収録範囲", "Versions and coverage", "버전과 수록 범위", "版本与收录范围"],
+  ["アイテム名や用途から、入手方法・作り方・使い道を調べられます。", "Search by item name or purpose to find sources, recipes and uses.", "이름이나 용도로 아이템을 검색해 획득 방법, 제작법, 쓰임새를 확인하세요.", "按名称或用途查找物品的来源、配方及用法。"],
   ['英語名（English）','English name','영어 이름','英文名称'],
   ['アイテムID','Item ID','아이템 ID','物品 ID'],
   ['コピー','Copy','복사','复制'],
@@ -327,7 +375,7 @@
      btn.addEventListener('click',()=>{select(code);trigger.focus();});
      menu.appendChild(btn);
    }
-   nav.insertAdjacentElement('afterend',root);
+   (nav.parentElement.querySelector('.pr-search-link')||nav).insertAdjacentElement('afterend',root);
    const options=()=>Array.from(menu.querySelectorAll('button[data-lang]'));
    const focusCurrent=()=>{(menu.querySelector('.is-current')||options()[0])?.focus();};
    trigger.addEventListener('click',()=>{const show=menu.hidden;open(show);if(show)focusCurrent();});
@@ -344,10 +392,10 @@
    document.addEventListener('click',e=>{if(!root.contains(e.target))open(false)});
    root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))open(false);});
    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){e.preventDefault();open(false);trigger.focus();}});
-   window.addEventListener('resize',updateUI,{passive:true});
+   window.matchMedia('(max-width:760px)').addEventListener('change',updateUI);
    updateUI();
    observer=new MutationObserver(changes=>{
-     if(changes.every(change=>{
+     if(lang==='ja'||changes.every(change=>{
        const el=change.target.nodeType===1?change.target:change.target.parentElement;
        return el?.closest?.('.mlg-site-lang');
      }))return;
