@@ -94,6 +94,26 @@ with sync_playwright() as p:
     })""")
     assert len(bounds)==7 and all(b["x"]>=0 and b["right"]<=size[0]+1 and b["width"]>=230 and 60<b["height"]<600 for b in bounds),bounds
     data["categoryWidths"]=[round(b["width"]) for b in bounds]
+   if name in ("strategy","updates"):
+    assert page.locator(".mc-news .mu-ver").count()==2, (route,"both stable releases")
+    assert page.locator(".mc-news").evaluate("(e)=>e.scrollWidth<=e.clientWidth+1"), (route,"news overflow")
+   if name=="updates":
+    page.locator("#stable-builds [data-edition=java]").click(timeout=6000)
+    assert not page.locator("#bedrock-stable").is_visible() and page.locator("#java-stable").is_visible()
+    assert not page.locator("#bedrock-preview").is_visible()
+    page.locator("#stable-builds [data-edition=all]").click(timeout=6000)
+    assert page.locator("#bedrock-stable").is_visible()
+    page.locator("#mu-block").select_option("雪ブロック")
+    page.locator("#mu-count").fill("65")
+    assert "雪ブロックが68個" in page.locator("#mu-result").inner_text()
+    assert "余り3個" in page.locator("#mu-result").inner_text()
+    page.locator("#mu-count").fill("0")
+    assert page.locator("#mu-count").get_attribute("aria-invalid")=="true"
+    page.locator(".mu-kit input").first.check(timeout=6000)
+    assert "1 / 5" in page.locator(".mu-progress output").inner_text()
+    page.locator("#mu-reset").click(timeout=6000)
+    assert "0 / 5" in page.locator(".mu-progress output").inner_text()
+    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
    if route.startswith("/minecraft/"):
     mc=page.evaluate("""() => {const el=document.querySelector('main :is(.ml-hero,.md-hero,.hero,.rare-hero,.st-hero,.ency-hero,.ency-detail-hero,.fs-hero,.sc-hero,.hard-rank-hero,.upd-hero,.tool-hero,.ml-i-hero,.cl-hero,.wd-hero,.st-detail-head,.ml-article)');return {scope:document.body.classList.contains("mlg-minecraft"),surface:el?getComputedStyle(el).backgroundColor:null,heading:el?.querySelector("h1")?getComputedStyle(el.querySelector("h1")).color:null}}""")
     data["minecraftStyle"]=mc

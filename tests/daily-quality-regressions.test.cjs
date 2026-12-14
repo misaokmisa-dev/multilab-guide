@@ -4,32 +4,33 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const read=p=>fs.readFileSync(p,"utf8");
 
-test("Minecraft update summaries reflect the latest official release and distinguish Preview tracks",()=>{
+test("Minecraft update summaries and structured data match all four official release channels",()=>{
  const page=read("minecraft/strategy/index.html");
  const detail=read("minecraft/strategy/updates/index.html");
+ const feed=JSON.parse(read("minecraft/strategy/updates/releases.json"));
  const items=read("minecraft/strategy/items/index.html");
- assert.match(page,/Java版26\.4と統合版26\.70は2026年12月8日に正式リリース/);
- assert.match(page,/Bedrock Preview 27\.0\.22/);
- assert.match(page,/26\.4\.1 Release Candidate 1/);
- assert.match(page,/12月10日公開/);
- assert.match(page,/51053298222477/);
- assert.match(page,/minecraft-java-edition-26-4/);
- assert.match(page,/50315932701837/);
- assert.match(page,/51028856552845/);
- assert.doesNotMatch(page,/正式版の公開は未確認|配信予定日は12月9日|Release Candidate 2が最新の開発版/);
- assert.match(detail,/2026年12月11日11:19 JST/);
- assert.match(detail,/26\.4\.1 Release Candidate 1/);
- assert.match(detail,/5GBを超えるワールド/);
- assert.match(detail,/51053298222477/);
- assert.match(detail,/Java版26\.4 正式リリース/);
- assert.match(detail,/統合版26\.70 正式リリース/);
- assert.match(detail,/Preview 27\.0\.22/);
- assert.match(detail,/minecraft-java-edition-26-4/);
- assert.match(detail,/50315932701837/);
- assert.match(detail,/51028856552845/);
- assert.doesNotMatch(detail,/正式版の公開は確認できていません|配信予定/);
+ const article=JSON.parse(detail.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])["@graph"].find(o=>o["@type"]==="TechArticle");
+ assert.equal(article.dateModified,feed.reviewed);
+ for(const c of ["bedrock","java","bedrock-test","java-test"]){
+  const row=feed.releases.find(r=>r.channel===c);
+  const key=c.endsWith("-test")?"testing":"stable";
+  const block=detail.split("<!-- mc:"+key+" -->")[1].split("<!-- /mc:"+key+" -->")[0];
+  assert.ok(block.includes('data-build="'+c+'" data-version="'+row.version+'"'));
+  assert.ok(block.includes('href="'+row.source+'"'));
+  assert.ok(block.includes('datetime="'+(row.japan||row.date)+'"'));
+  assert.ok(article.citation.includes(row.source));
+  assert.ok(page.includes(row.version));
+  if(!c.endsWith("-test")) assert.ok(article.headline.includes(row.version));
+ }
+ for(const html of [page,detail]){
+  assert.ok(html.includes('datetime="'+feed.reviewed+'"'));
+  assert.ok(html.includes('src="'+feed.feature.photo+'"'));
+  assert.doesNotMatch(html,/正式版の公開は未確認|配信予定日は12月9日|Release Candidate 2が最新の開発版/);
+ }
  assert.match(items,/Java版26\.4正式版までの全1,686種類/);
  assert.match(items,/2026年12月11日/);
+ require("node:child_process").execFileSync("python3",["scripts/render_minecraft_updates.py","--check"]);
+ require("node:child_process").execFileSync("python3",["tests/test_minecraft_updates.py"],{stdio:"pipe"});
 });
 
 test("item encyclopedia includes the Java 26.4 additions and complete static fallback",()=>{
@@ -291,17 +292,20 @@ test("device review disclosure no longer claims stale November 2 rating data",()
 });
 
 
-test("Minecraft strategy overview surfaces Java 26.4.1 RC1 separately from stable 26.4",()=>{
+test("Minecraft strategy overview keeps test releases, articles and advertising separate",()=>{
  const page=read("minecraft/strategy/index.html");
- assert.match(page,/26\.4\.1 Release Candidate 1/);
- assert.match(page,/12月10日公開/);
- assert.match(page,/正式版ではなくテスト版/);
- assert.match(page,/51053298222477/);
- assert.match(page,/12月8日の正式版26\.4/);
- assert.doesNotMatch(page,/Release Candidate 2（12月7日公開）は正式版前の検証版/);
- assert.match(page,/2026年12月11日11:19 JST/);
- assert.match(page,/Bedrock Preview 27\.0\.22（12月9日公開）/);
- assert.doesNotMatch(page,/27\.0\.20/);
+ const brief=page.split("<!-- mc:brief -->")[1].split("<!-- /mc:brief -->")[0];
+ const stable=brief.split('class="mu-testing-strip"')[0];
+ const test=brief.split('class="mu-testing-strip"')[1];
+ assert.match(stable,/正式版/);
+ assert.doesNotMatch(stable,/Preview|Release Candidate|Snapshot|Pre-Release/);
+ assert.match(test,/テスト版/);
+ assert.match(test,/updates\/#latest-builds/);
+ assert.doesNotMatch(brief,/<aside|data-admax-id|as-mosaic|<a [^>]*>(?:(?!<\/a>).)*<a /s);
+ assert.ok(brief.includes('class="mu-primary" href="/minecraft/strategy/updates/"'));
+ assert.equal((brief.match(/class="mu-ver"/g)||[]).length,2);
+ assert.match(page,/\/minecraft\/tools\/world-quests/);
+ assert.match(page,/\/minecraft\/strategy\/items\//);
 });
 
 test("item SEO generator and sitemap audit agree on canonical .html URLs",()=>{
@@ -404,15 +408,25 @@ test("daily UX CSS and script changes use fresh cache keys on affected pages",()
 });
 
 
-test("2026-12-11 official Minecraft links and stable item catalog boundaries are current",()=>{
+test("official Minecraft links, illustrated field notes and stable catalog boundaries",()=>{
  const detail=read("minecraft/strategy/updates/index.html");
- const strategy=read("minecraft/strategy/index.html");
  const items=read("minecraft/strategy/items/index.html");
- assert.ok(detail.includes("2026年12月11日時点で公式Preview一覧の最新は27.0.22"));
- assert.ok(detail.includes("51028856552845-Minecraft-Beta-Preview-27-0-22"));
- assert.ok(detail.includes('公式の変更履歴：<a href="https://feedback.minecraft.net/hc/en-us/articles/51028856552845-Minecraft-Beta-Preview-27-0-22"'));
- assert.ok(detail.includes("内容確認日：2026年12月11日11:19 JST"));
- assert.ok(strategy.includes("2026年12月11日11:19 JST"));
+ const feed=JSON.parse(read("minecraft/strategy/updates/releases.json"));
+ for(const row of feed.releases){
+  assert.ok(detail.includes('data-build="'+row.channel+'" data-version="'+row.version+'"'));
+  assert.ok(detail.includes('href="'+row.source+'"'));
+ }
+ for(const needle of ["51053298222477","51028856552845-Minecraft-Beta-Preview-27-0-22","5GBを超えるワールド","50315932701837","minecraft-java-edition-26-4"])assert.ok(detail.includes(needle));
+ const shots=Array.from(detail.matchAll(/<figure class="mu-shot">([\s\S]*?)<\/figure>/g));
+ assert.ok(shots.length>=5);
+ for(const [,figure] of shots){
+  assert.match(figure,/<img src="https:\/\/www\.minecraft\.net\/content\/dam\/minecraftnet\/[^"]+"[^>]+alt="[^"]+"/);
+  assert.match(figure,/<figcaption>.*画像引用元.*Minecraft公式.*© Mojang AB/);
+ }
+ const ids=new Set([...detail.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]));
+ for(const [,ref] of detail.matchAll(/href="#([^"]+)"/g))assert.ok(ids.has(ref),ref);
+ for(const [,ref] of detail.matchAll(/href="(\/minecraft\/strategy\/items\/detail\/[^"]+)"/g))assert.ok(items.includes('href="'+ref+'"'),ref);
+ assert.equal((detail.match(/href="\/minecraft\/strategy\/updates\/ver-/g)||[]).length,9);
  assert.ok(items.includes("最終確認日：2026年12月11日"));
  assert.ok(items.includes("Bedrock Preview 27.0.22はテスト版"));
 });
