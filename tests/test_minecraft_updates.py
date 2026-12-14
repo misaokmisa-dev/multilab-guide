@@ -1,7 +1,9 @@
 """Run against the real templates without writing files or contacting Mojang."""
 from copy import deepcopy
+from html import unescape
 from pathlib import Path
 import json
+import re
 import unittest
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
@@ -46,6 +48,51 @@ class ReleasePages(unittest.TestCase):
         row["source"] = row["source"].removesuffix("-Release-Candidate-1")
         row["version"] += " Release Candidate 1"
         with self.assertRaises(ValueError): mc.validate(self.data)
+
+    def test_distinct_search_and_share_metadata_follow_the_stable_versions(self):
+        new_java = self.candidate()
+        self.data["feature"]["name"] = 'Ice & "Snow" </script>'
+        records = {}
+        for path, text in mc.outputs(self.data).items():
+            def one(pattern):
+                match, = re.findall(pattern, text)
+                return unescape(match)
+            title = one(r"<title>([^<]*)</title>")
+            desc = one(r'<meta name="description" content="([^"]*)">')
+            url = one(r'<link rel="canonical" href="([^"]*)">')
+            self.assertEqual(title.count("マイクラ"), 1)
+            self.assertEqual(text.count("<h1"), 1)
+            for key, value in (("title", title), ("description", desc), ("url", url)):
+                self.assertEqual(one(rf'<meta property="og:{key}" content="([^"]*)">'), value)
+            ld, = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+            page, crumbs = json.loads(ld)["@graph"]
+            self.assertEqual(page.get("headline", page.get("name")), title)
+            self.assertEqual(page["description"], desc)
+            self.assertEqual(crumbs["itemListElement"][-1]["item"], url)
+            self.assertEqual(url, mc.GUIDE_URL if path.parent == mc.BASE else mc.URL)
+            records[url] = title, desc
+        guide, detail = records[mc.GUIDE_URL], records[mc.URL]
+        self.assertIn("アイテム図鑑", guide[0])
+        self.assertIn("最新アップデート", detail[0])
+        self.assertNotEqual(guide[1], detail[1])
+        for value in detail:
+            self.assertIn("Java版" + new_java["version"], value)
+            self.assertIn("統合版" + self.latest["bedrock"]["version"], value)
+            for key in ("java-test", "bedrock-test"):
+                self.assertNotIn(self.latest[key]["version"], value)
+        self.assertIn(self.data["feature"]["name"], detail[1])
+        self.assertIn(mc.jp(self.data["feature"]["date"]), detail[1])
+
+    def test_sitemap_only_advances_the_two_guide_dates(self):
+        def entry(url, day):
+            return f"<url><loc>{url}</loc><lastmod>{day}</lastmod></url>"
+        other = entry(mc.URL + "ver-26-3", "2026-10-29")
+        newer = entry(mc.GUIDE_URL, "2026-12-16")
+        xml = other + newer + entry(mc.URL, "2026-10-29")
+        stamp = "2026-12-14T21:19:58+09:00"
+        result = mc.sitemap_dates(xml, stamp)
+        self.assertEqual(result, other + newer + entry(mc.URL, "2026-12-14"))
+        self.assertEqual(result, mc.sitemap_dates(result, stamp))
 
     def test_untrusted_source_future_date_duplicate_or_downgrade(self):
         row = self.candidate()

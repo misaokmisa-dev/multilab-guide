@@ -1,6 +1,7 @@
 """Render both public update summaries from the same verified release records.
 
 Edit minecraft/strategy/updates/releases.json, then run this script and --check.
+Include sitemap.xml in a partial checkout to sync the two lastmod dates too.
 Dates are those printed in the official changelog. Only add 'japan' when
 an official Japanese date exists. Never promote a test release by renaming it.
 The feature and its practical article change only for a new content drop.
@@ -14,8 +15,10 @@ import json
 import re
 
 BASE = Path(__file__).resolve().parents[1] / "minecraft/strategy"
+SITEMAP = BASE.parents[1] / "sitemap.xml"
 ROUTE = "/minecraft/strategy/updates/"
 URL = "https://mlabg.com" + ROUTE
+GUIDE_URL = URL.removesuffix("updates/")
 DATA = BASE / "updates/releases.json"
 CHANNELS = {"java": "Java版", "bedrock": "統合版",
             "java-test": "Java版", "bedrock-test": "統合版"}
@@ -91,6 +94,35 @@ def link(url, label, cls="mu-source"):
     return f'<a class="{cls}" href="{official(url)}" target="_blank" rel="noopener noreferrer">{escape(label)} <span aria-hidden="true">↗</span></a>'
 
 
+def search_head(title, description, *, article=None):
+    """Use plain text for structured data and escape once for HTML."""
+    trail = [("マイクラTOP", "https://mlabg.com/minecraft/"), ("攻略ガイド", GUIDE_URL)]
+    if article:
+        trail.append(("最新アップデート情報", URL))
+        page = {"@type": "TechArticle", "headline": title,
+                "mainEntityOfPage": {"@type": "WebPage", "@id": URL},
+                "author": {"@type": "Organization", "name": "MULTI LAB GUIDE"}, **article}
+    else:
+        page = {"@type": "CollectionPage", "name": title, "url": GUIDE_URL}
+    page.update(description=description, inLanguage="ja-JP")
+    breadcrumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": pos, "name": name, "item": url}
+        for pos, (name, url) in enumerate(trail, 1)
+    ]}
+    graph = {"@context": "https://schema.org", "@graph": [page, breadcrumbs]}
+    structured = json.dumps(graph, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    url = trail[-1][1]
+    title, desc = escape(title), escape(description)
+    modified = f'<meta property="article:modified_time" content="{escape(article["dateModified"])}">\n' if article else ""
+    return f'''<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:site_name" content="MULTI LAB GUIDE"><meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="{"article" if article else "website"}"><meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">
+{modified}<script type="application/ld+json">{structured}</script>'''
+
+
 def render(data):
     latest = validate(data)
     stamp = data["reviewed"]
@@ -98,19 +130,15 @@ def render(data):
     raw = data["feature"]
     feature = {k:escape(v) for k,v in raw.items()}
     versions = {k:escape(v["version"]) for k,v in latest.items()}
-    title = f'【マイクラ】最新アップデート情報｜統合版{versions["bedrock"]}・Java版{versions["java"]}'
-    desc = f'{jp(stamp[:10])}更新。{title}の変更点と{feature["name"]}の攻略。{versions["bedrock-test"]}とJava版{versions["java-test"]}はテスト版の履歴で解説。'
-    old = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', (BASE/"updates/index.html").read_text(), re.S).group(1))
-    article = next(obj for obj in old["@graph"] if obj["@type"] == "TechArticle")
-    article.update(headline=title, description=desc, dateModified=stamp, citation=[r["source"] for r in latest.values()]+[raw["source"],raw["announcement"]])
-    structured = json.dumps(old, ensure_ascii=False, separators=(",", ":")).replace("<",r"\u003c")
-    head = f'''<title>{title} | MULTI LAB GUIDE</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="{URL}">
-<meta property="og:type" content="article"><meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}"><meta property="og:url" content="{URL}">
-<meta property="article:modified_time" content="{stamp}">
-<script type="application/ld+json">{structured}</script>'''
+    guide_head = search_head(
+        "【マイクラ】攻略ガイド｜アイテム図鑑・レアモブ・便利ツール",
+        "マインクラフトのアイテム図鑑で入手方法やクラフトレシピを検索。レアモブの出現条件や統合版・Java版の最新アップデートを調べられます。スライムチャンク検索やネザー座標計算も使えます。")
+    bedrock, java = latest["bedrock"]["version"], latest["java"]["version"]
+    head = search_head(
+        f"【マイクラ】最新アップデートの変更点｜統合版{bedrock}・Java版{java}",
+        f'最新バージョンは統合版{bedrock}とJava版{java}。大型アプデ「{raw["name"]}」は日本時間{jp(raw["date"])}配信。{raw["lead"]}',
+        article={"dateModified": stamp, "citation": [r["source"] for r in latest.values()]
+                 + [raw["source"], raw["announcement"]]})
     photo = f'''<figure class="mu-shot">
 <a class="mu-zoom" href="{feature['photo']}" aria-label="{feature['alt']}を拡大"><img src="{feature['photo']}" width="1280" height="720" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" alt="{feature['alt']}"></a>
 <figcaption>{feature['caption']} {link(raw['source'],'画像引用元　Minecraft公式')} <small>© Mojang AB</small></figcaption>
@@ -122,7 +150,7 @@ def render(data):
 <h2 id="mc-news-heading"><a href="{ROUTE}">最新アップデート情報</a></h2>
 <div class="mu-releases">{badges}</div>
 <p>{feature["lead"]}</p>
-<a class="mu-primary" href="{ROUTE}">変更点と攻略を見る <span aria-hidden="true">→</span></a>
+<a class="mu-primary" href="{ROUTE}">配信日と変更点を見る <span aria-hidden="true">→</span></a>
 </div>{photo}
 <div class="mu-testing-strip"><span class="mu-lab">テスト版</span><span class="mu-tracks">{testline}</span><a href="{ROUTE}#latest-builds">変更点を見る <span aria-hidden="true">→</span></a></div></section>'''
     hero = f'''<section class="mu-lead" aria-labelledby="mu-title">
@@ -158,13 +186,13 @@ def render(data):
     others = [r for r in data["releases"] if r not in latest.values()]
     others.sort(key=lambda r:r.get("japan",r["date"]),reverse=True)
     history = "\n".join(entry(r,True) for r in others)
-    return {"head":head, "brief":preview, "hero":hero, "stable":stable, "testing":tests, "history":history}
+    return {"guide-head":guide_head, "head":head, "brief":preview, "hero":hero, "stable":stable, "testing":tests, "history":history}
 
 
 def outputs(data):
     blocks = render(data)
     files = {}
-    for path, names in ((BASE/"index.html",["brief"]),(BASE/"updates/index.html",["head","hero","stable","testing","history"])):
+    for path, names in ((BASE/"index.html",["guide-head","brief"]),(BASE/"updates/index.html",["head","hero","stable","testing","history"])):
         text = path.read_text(encoding="utf-8")
         for name in names:
             begin, end = f"<!-- mc:{name} -->", f"<!-- /mc:{name} -->"
@@ -174,14 +202,27 @@ def outputs(data):
     return files
 
 
+def sitemap_dates(xml, reviewed):
+    """Advance just the two guide entries, preserving any newer editorial dates."""
+    day = reviewed[:10]
+    for url in (GUIDE_URL, URL):
+        tag = rf'(<loc>{re.escape(url)}</loc>\s*<lastmod>)(\d{{4}}-\d{{2}}-\d{{2}})(</lastmod>)'
+        xml, count = re.subn(tag, lambda m: m[1] + max(m[2], day) + m[3], xml)
+        require(count == 1, "Expected one sitemap date for " + url)
+    return xml
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     check=parser.parse_args().check
-    rendered=outputs(json.loads(DATA.read_text(encoding="utf-8")))
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    rendered = outputs(data)
+    if SITEMAP.exists():
+        rendered[SITEMAP] = sitemap_dates(SITEMAP.read_text(encoding="utf-8"), data["reviewed"])
     changed=[p for p,text in rendered.items() if p.read_text(encoding="utf-8")!=text]
     if check and changed:
-        raise SystemExit("Rebuild update pages: "+", ".join(map(str,changed)))
+        raise SystemExit("Rebuild update files: "+", ".join(map(str,changed)))
     for path in changed:
         path.write_text(rendered[path], encoding="utf-8")
-    print(f"{len(rendered)} pages checked, {len(changed)} rebuilt.")
+    print(f"{len(rendered)} files checked, {len(changed)} rebuilt.")
