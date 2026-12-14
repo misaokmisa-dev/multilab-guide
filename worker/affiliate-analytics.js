@@ -1,3 +1,4 @@
+import { guideApi } from './guide-api.js';
 /*
   MULTI LAB GUIDE: first-party, cookie-free affiliate-event collection.
   Secret MLG_ADMIN_TOKEN is required for private reporting.
@@ -21,6 +22,7 @@ async function auth(request,env) {
 export default {
  async fetch(request,env,ctx) {
   const url=new URL(request.url);
+  if(url.pathname==='/api/guide-feedback'||url.pathname==='/api/guide-years')return guideApi(request,env,url);
   // Keep the former root-level gaming-PC URL working after the guide moved under /devices/.
   // A permanent redirect preserves old bookmarks and external links without duplicating content.
   if(url.pathname==='/gaming-pc.html' && (request.method==='GET'||request.method==='HEAD'))

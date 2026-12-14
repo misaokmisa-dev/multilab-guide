@@ -29,6 +29,22 @@
 <div class="kpi"><span>サイトPV</span><strong id="kpi-pageviews">—</strong><small>計測開始後の表示回数</small></div>
 <div class="kpi"><span>サイト内リンクCTR</span><strong id="kpi-ctr">—</strong><small>リンククリック ÷ リンク表示</small></div>
 </section>
+<section class="panel" aria-labelledby="goal-title">
+<h2 id="goal-title">表示広告で月5万円まで</h2>
+<p class="muted">上で選んだ期間と同じ日数のサイト全体のPVと表示広告の確定額を入力します。AmazonやA8.netの成果報酬は含めません。空欄なら取り込んだPVと忍者AdMax・Adsterraの確定額を使います。未入力の媒体は集計外です。</p>
+<div class="inline"><label class="field">期間のサイトPV<input id="display-pv" type="number" min="1" step="1" inputmode="numeric" placeholder="PVを入力"></label><label class="field">期間の表示広告収益（円）<input id="display-yen" type="number" min="0" step="any" inputmode="decimal" placeholder="確定額を入力"></label></div>
+<p id="goal-progress" role="status" class="hint"></p>
+<div class="kpis">
+<div class="kpi"><span>1,000PVあたりの収益</span><strong id="display-rpm">—</strong></div>
+<div class="kpi"><span>目標に必要な月間PV</span><strong id="display-target">—</strong></div>
+<div class="kpi"><span>30日換算の収益</span><strong id="display-month">—</strong></div>
+<div class="kpi"><span>あと何PV必要か（30日換算）</span><strong id="display-gap">—</strong></div>
+</div>
+<p class="muted">同じ単価が続くと仮定した試算です。入力値はページを離れると消えます。</p>
+</section>
+<section class="panel"><h2>新しいツールの利用状況</h2><p class="muted">管理用データ読み込み後、記録された操作回数を集計します。1人での複数回の利用を含みます。数値は概算です。</p>
+<div class="scroll"><table><thead><tr><th>ツール</th><th>利用</th><th>共有操作</th><th>発見・成功</th><th>別候補・失敗</th><th>候補なし</th></tr></thead><tbody id="guide-rows"></tbody></table></div></section>
+
 <div class="split">
 <section class="panel"><h2>媒体別の実績</h2><p class="muted">リンク表示・サイト内クリック・収益を比較。クリック数がない欄を0として扱いません。</p><div class="scroll"><table><thead><tr><th>広告媒体</th><th>リンク表示</th><th>クリック</th><th>CTR</th><th>発生報酬</th><th>確定報酬</th></tr></thead><tbody id="provider-rows"></tbody></table></div></section>
 <section class="panel"><h2>発生報酬の推移</h2><div id="chart" class="chart"><p class="muted">レポートを読み込むと日別の報酬を表示します。</p></div></section></div>
@@ -52,4 +68,4 @@
 </section>
 <section class="panel guidance"><h2>計測範囲・注意点</h2><p>サイト内リンクのCTRは、アフィリエイトリンクが画面に表示された回数を分母とします。Amazon・A8.netへのクリックはサイト側で計測できますが、購入や承認結果は把握できません。</p><p>Adsterra・忍者AdMaxの広告枠は第三者配信のため、実際の広告表示・クリック・報酬は各事業者のレポートで確認してください。サイト側の数字と広告会社の数字は集計方法が異なります。</p><p>読み込んだ収益データはページを閉じると消えます。保存には「集計CSVを書き出す」を使ってください。共用PCでは管理トークンを入力しないでください。</p></section>
 <footer>© MULTI LAB GUIDE · 広告実績の管理用ツール · <a href="/">サイトTOP</a></footer>
-</main><script src="/admin/affiliate-report.js" defer></script></body></html>
+</main><script src="/admin/affiliate-report.js?v=20261214" defer></script></body></html>

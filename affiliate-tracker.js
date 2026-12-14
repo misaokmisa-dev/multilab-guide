@@ -1,6 +1,7 @@
 /* Cookie-free, first-party link engagement: no identity or query strings. */
 (() => {
  'use strict';
+ if(!/^(www\.)?mlabg\.com$/.test(location.hostname))return;
  if(location.pathname.startsWith('/admin/'))return;
  const API='/api/affiliate-event';
  const monitored=new WeakSet(),seen=new WeakSet();
@@ -103,13 +104,14 @@
 /* Google Analytics 4 pageview measurement. */
 (() => {
  'use strict';
+ if(!/^(www\.)?mlabg\.com$/.test(location.hostname))return;
  const id='G-XHNKY16YHE';
  if(location.pathname.startsWith('/admin/')||window.__mlgGa4Installed)return;
  window.__mlgGa4Installed=true;
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
  window.gtag('js',new Date());
- window.gtag('config',id);
+ window.gtag('config',id,{page_location:location.origin+location.pathname});
  const s=document.createElement('script');
  s.async=true;
  s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);

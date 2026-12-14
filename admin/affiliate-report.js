@@ -56,6 +56,21 @@ function fromCsv(txt,platform){
  return imported;
 }
 function addCell(row,value,numeric=false){const td=document.createElement('td');td.textContent=value;if(numeric)td.className='num';row.appendChild(td);}
+let autoViews=null,autoAds=null;
+function goal(){
+ const pv=el('display-pv'),ad=el('display-yen');
+ const x=pv.value===''?autoViews:pv.valueAsNumber,y=ad.value===''?autoAds:ad.valueAsNumber;
+ const ready=x>0&&Number.isInteger(x)&&Number.isFinite(y)&&y>=0&&pv.validity.valid&&ad.validity.valid;
+ const rpm=ready?y*1000/x:0,target=rpm>0?Math.ceil(50000000/rpm):0;
+ const rate=30/duration();
+ el('display-rpm').textContent=ready?'¥'+rpm.toLocaleString('ja-JP',{maximumFractionDigits:2}):'—';
+ el('display-target').textContent=target?fmt(target):'—';
+ el('display-gap').textContent=target?fmt(Math.max(0,target-Math.floor(x*rate))):'—';
+ el('display-month').textContent=ready?yen(y*rate):'—';
+ el('goal-progress').textContent=ready?'直近'+duration()+'日　'+fmt(x)+' PV ・ 表示広告 '+yen(y)+'　'+(rpm>0?'30日換算で目標の '+(y*rate/500).toFixed(2)+'%':'収益が0円のため必要PVは算出できません。'):'PVと表示広告収益がそろうと計算できます。';
+}
+for(const id of ['display-pv','display-yen'])el(id).addEventListener('input',goal);
+el('days').addEventListener('change',()=>{el('display-pv').value='';el('display-yen').value='';goal()});
 function render(){
  const records=state.imports.filter(r=>inRange(r.date)),events=state.events?.filter(r=>inRange(r.day))||[];
  const has=(a,key)=>a.some(x=>x[key]!==null&&x[key]!==undefined);
@@ -64,6 +79,15 @@ function render(){
  el('kpi-gross').textContent=money(gross);el('kpi-confirmed').textContent=money(confirmed);
  const views=state.events?sum(events.filter(r=>r.event==='pageview'),'hits'):null;
  el('kpi-pageviews').textContent=none(views);
+ const ads=records.filter(r=>['ninja','adsterra'].includes(r.provider));
+ autoViews=views;autoAds=has(ads,'confirmed')?sum(ads,'confirmed'):null;goal();
+ const usage=el('guide-rows');usage.replaceChildren();
+ for(const [key,label] of Object.entries({replay:'動画の再現検索',materials:'材料チェック',quests:'今日のクエスト',fix:'自動装置の診断',build:'3D建築設計',afk:'同時稼働マップ',remember:'うろ覚え検索',party:'みんなの投票',desk:'マイページ'})){
+  const row=document.createElement('tr'),data=events.filter(x=>x.event==='guide'&&x.platform===key);
+  addCell(row,label);
+  for(const kinds of [['use'],['share'],['found','worked'],['different','failed'],['miss']])addCell(row,state.events?fmt(sum(data.filter(x=>kinds.includes(x.page)),'hits')):'—',true);
+  usage.appendChild(row)
+ }
  const groups=[];
  for(const [key,title] of platforms){
   const local=events.filter(x=>x.platform===key),remote=records.filter(r=>r.provider===key);

@@ -210,6 +210,13 @@ function render(){
   isNarrowed()?labels[category]+"：条件に一致 "+total+"件｜"+(total?first+1:0)+"〜"+Math.min(first+pageSize,total)+"件を表示（元の順位のまま）":
   labels[category]+"：100位まで｜"+(first+1)+"〜"+Math.min(first+pageSize,total)+"位を表示";
  if(filterClear)filterClear.hidden=!isNarrowed();
+ if(filterStatus){
+  const wrap=filterStatus.closest("details");
+  if(wrap){
+    const active=[versionSelect?.value,loaderSelect?.value].filter(Boolean).join(" ・ ");
+    wrap.querySelector("summary").textContent=active?"絞り込み中  "+active:"バージョン・ローダーで絞り込む";
+  }
+ }
  if(filterStatus)filterStatus.textContent=waiting?"Modrinthの公開ローダー・対応バージョン情報を確認しています。":
   problem?"互換性情報を取得できませんでした。通信状況を確認して「再試行」を押してください。":
   version&&getLoader()?"Modrinthの公開対応バージョンとローダー情報で絞り込み中。配布ファイル・前提MODは各公式ページで確認してください。":
@@ -238,6 +245,12 @@ function render(){
  if(!current.length){
   const box=el("li","md-no-results",waiting?"対応バージョンを読み込み中です…":problem?"Modrinthに接続できません。条件を変えるか再試行してください。":"一致するMODがありません。条件を変えてお試しください。");
   if(problem){const retry=button("再試行","md-retry-button",false,()=>{compatErrors.delete(category);render();});box.append(retry);}
+  if(!waiting&&!problem&&search.value.trim()){
+   const more=el('a','md-alt-finder','動画の特徴や画像から探す');
+   more.href='/minecraft/tools/video-finder';
+   more.addEventListener('click',()=>{try{sessionStorage.setItem('mlg6.next',search.value.slice(0,160))}catch{}});
+   box.append(document.createElement('br'),more);
+  }
   list.append(box);return;
  }
  current.forEach(({item:p,rank})=>{
@@ -264,7 +277,13 @@ function render(){
   const link=el("a","md-mod-link","公式MODページを見る ↗");
   link.href="https://modrinth.com/mod/"+encodeURIComponent(p.slug);
   link.target="_blank";link.rel="noopener noreferrer";
-  row.append(dl,link);content.append(row);
+  row.append(dl,link);
+  const pin=el('button','lab-star','☆ 保存');pin.type='button';
+  const k='mod-'+p.slug;
+  const pins=()=>{try{return JSON.parse(localStorage.getItem('mlg6.pins')||'{}')}catch{return {}}};
+  function showPin(){const on=!!pins()[k];pin.textContent=on?'★ 保存済み':'☆ 保存';pin.setAttribute('aria-pressed',String(on));pin.setAttribute('aria-label',p.title+' をお気に入り'+(on?'から解除':'に追加'))}
+  pin.addEventListener('click',()=>{const data=pins();if(data[k])delete data[k];else data[k]=[p.title,link.href];try{localStorage.setItem('mlg6.pins',JSON.stringify(data));showPin()}catch{pin.textContent='保存できません'}});showPin();
+  row.append(pin);content.append(row);
   li.append(rankTag,icon,content);
   list.append(li);
  });

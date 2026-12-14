@@ -282,7 +282,7 @@
   if(!document.body?.classList.contains("mlg-playroom"))return;
   if(!headerReady)header();
   if(!launcherReady){symbols();launcher();}
-  sectionIndex();
+  if(!document.body.dataset.lab&&!document.body.dataset.fastRank)sectionIndex();
  }
  if(document.readyState==="loading"){
   let observer;

@@ -144,7 +144,7 @@ if(!legal&&!client&&(campaigns.length||video)){
   function setup() {
     if (document.documentElement.dataset.mlgNinjaFallback === "1") return;
     const main = document.querySelector("main");
-    if (!main || /\/(?:about|privacy|sitemap)\.html$/.test(location.pathname) ||
+    if (!main || document.body.dataset.compactAds==="1" || /\/(?:about|privacy|sitemap)\.html$/.test(location.pathname) ||
       /^\/admin\//.test(location.pathname) ||
       new URLSearchParams(location.search).has("ads-preview")) return;
     document.documentElement.dataset.mlgNinjaFallback = "1";

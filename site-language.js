@@ -9,7 +9,7 @@
  // Website analytics: existing connected Metricool brand. One anonymous
  // visit per document load; no cookies or URL query strings stored locally.
  // Keeps the tracker on every content page, including item detail pages.
- if(!location.pathname.startsWith('/admin/')&&!window.__mlgMetricoolLoaded){
+ if(/^(www\.)?mlabg\.com$/.test(location.hostname)&&!location.pathname.startsWith('/admin/')&&!window.__mlgMetricoolLoaded){
    window.__mlgMetricoolLoaded=true;
    const metricool=document.createElement('script');
    metricool.async=true;
