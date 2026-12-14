@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-14T21:19:58+09:00",
+  "reviewed": "2026-12-15T02:27:04+09:00",
   "feature": {
     "name": "ディープ・フリーズ",
     "english": "Deep Freeze",
@@ -12,6 +12,17 @@
     "announcement": "https://www.minecraft.net/ja-jp/article/play-deep-freeze-jp"
   },
   "releases": [
+    {
+      "channel": "java-test",
+      "date": "2026-12-14",
+      "version": "26.4.1 Release Candidate 2",
+      "summary": "旧バージョンで生成したチャンクで敵対モブが自然発生しない問題や、ワールド更新後に洞窟内で雨が降る問題を修正したリリース候補です。",
+      "source": "https://feedback.minecraft.net/hc/en-us/articles/51146885695757-Minecraft-Java-Edition-26-4-1-Release-Candidate-2",
+      "details": [
+        "旧バージョンで生成した地形が地図上で灰色に表示される問題を修正。",
+        "一部の環境でエンティティが見えなくなる、描画がちらつく、特定のグラフィック機器でゲームがクラッシュするといった問題にも対処。"
+      ]
+    },
     {
       "channel": "java-test",
       "date": "2026-12-10",
