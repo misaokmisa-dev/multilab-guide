@@ -1,4 +1,4 @@
-/* MULTI LAB GUIDE: eight-question PC buying guide, 2026-10.
+/* MULTI LAB GUIDE: eight-question PC buying guide, 2026-12.
  * Advisory comparison (not measured FPS or official per-title certification).
  */
 (() => {
@@ -111,16 +111,23 @@
   ];
 
   const tiers = [
-    { gpu:"GeForce RTX 4060 クラス", short:"RTX 4060",vram:"8GB級",cpu:"Ryzen 5 7500F / Core i5級",ram:16,ssd:"500GB〜1TB NVMe SSD",range:"約13万〜19万円台を想定",games:["VALORANT","Minecraft（バニラ）","原神","ストリートファイター6"],links:[["MXZ R5 7500F RTX4060","B0D1GLY4QL"]]},
-    { gpu:"GeForce RTX 5060 クラス",short:"RTX 5060",vram:"8GB級",cpu:"Ryzen 5 / Core Ultra 5級",ram:16,ssd:"1TB NVMe SSD",range:"約15万〜22万円台を想定",games:["Apex Legends","Fortnite","原神","FINAL FANTASY XIV"],links:[["VIPRTECH Striker 4.0","B0FM4M66T8"]]},
-    { gpu:"GeForce RTX 5060 Ti 16GB クラス",short:"RTX 5060 Ti 16GB",vram:"16GB版を優先",cpu:"Ryzen 5〜7 / Core Ultra 5〜7級",ram:32,ssd:"1TB NVMe SSD",range:"約20万〜30万円台を想定",games:["モンスターハンターワイルズ","ホグワーツ・レガシー","Apex Legends","Minecraft（影MOD）"],links:[["Thermaltake LCGS View u2660T","B0F97GH66Q"],["Thermaltake LCGS View 8760TS","B0FD54CDC6"]]},
-    { gpu:"GeForce RTX 5070 クラス",short:"RTX 5070",vram:"12GB級",cpu:"Ryzen 7 / Core Ultra 7級",ram:32,ssd:"1〜2TB NVMe SSD",range:"約25万〜40万円台を想定",games:["Cyberpunk 2077","モンスターハンターワイルズ","ARC Raiders","FINAL FANTASY XIV"],links:[["Cooler Master NR2 Pro","B0H3Q8GJHX"],["Thermaltake LCGS View u2770S","B0GXWVB1QY"]]},
-    { gpu:"GeForce RTX 5070 Ti クラス",short:"RTX 5070 Ti",vram:"16GB級",cpu:"Ryzen 7 / Core Ultra 7級",ram:32,ssd:"2TB NVMe SSD推奨",range:"約32万〜47万円台を想定",games:["Cyberpunk 2077","Microsoft Flight Simulator","黒神話：悟空","ARK: Survival Ascended"],links:[]},
-    { gpu:"GeForce RTX 5080 クラス",short:"RTX 5080",vram:"16GB級",cpu:"Ryzen 7 X3D系 / Core Ultra 7級",ram:32,ssd:"2TB NVMe SSD推奨",range:"約42万円以上を想定",games:["Cyberpunk 2077","Microsoft Flight Simulator","黒神話：悟空","ARK: Survival Ascended"],links:[["Cooler Master TD5 Pro","B0H34QD7G8"]]}
+    { gpu:"GeForce RTX 4060 クラス", short:"RTX 4060",vram:"8GB級",cpu:"Ryzen 5 7500F / Core i5級",ram:16,ssd:"500GB〜1TB NVMe SSD",range:"約13万〜19万円台を想定",games:["VALORANT","Minecraft（バニラ）","原神","ストリートファイター6"]},
+    { gpu:"GeForce RTX 5060 クラス",short:"RTX 5060",vram:"8GB級",cpu:"Ryzen 5 / Core Ultra 5級",ram:16,ssd:"1TB NVMe SSD",range:"約15万〜22万円台を想定",games:["Apex Legends","Fortnite","原神","FINAL FANTASY XIV"]},
+    { gpu:"GeForce RTX 5060 Ti 16GB クラス",short:"RTX 5060 Ti 16GB",vram:"16GB版を優先",cpu:"Ryzen 5〜7 / Core Ultra 5〜7級",ram:32,ssd:"1TB NVMe SSD",range:"約20万〜30万円台を想定",games:["モンスターハンターワイルズ","ホグワーツ・レガシー","Apex Legends","Minecraft（影MOD）"]},
+    { gpu:"GeForce RTX 5070 クラス",short:"RTX 5070",vram:"12GB級",cpu:"Ryzen 7 / Core Ultra 7級",ram:32,ssd:"1〜2TB NVMe SSD",range:"約25万〜40万円台を想定",games:["Cyberpunk 2077","モンスターハンターワイルズ","ARC Raiders","FINAL FANTASY XIV"]},
+    { gpu:"GeForce RTX 5070 Ti クラス",short:"RTX 5070 Ti",vram:"16GB級",cpu:"Ryzen 7 / Core Ultra 7級",ram:32,ssd:"2TB NVMe SSD推奨",range:"約32万〜47万円台を想定",games:["Cyberpunk 2077","Microsoft Flight Simulator","黒神話：悟空","ARK: Survival Ascended"]},
+    { gpu:"GeForce RTX 5080 クラス",short:"RTX 5080",vram:"16GB級",cpu:"Ryzen 7 X3D系 / Core Ultra 7級",ram:32,ssd:"2TB NVMe SSD推奨",range:"約42万円以上を想定",games:["Cyberpunk 2077","Microsoft Flight Simulator","黒神話：悟空","ARK: Survival Ascended"]}
   ];
   const genreLabels = {fps:"対戦FPS",aaa:"大型アクション",rpg:"RPG",sandbox:"Minecraft・サバイバル",casual:"カジュアルゲーム",sim:"シミュレーション"};
-  const budgetLimits = {"under12":0,"12-18":1,"18-25":2,"25-35":3,"35plus":5,"unknown":5};
+  const budgetLimits = {"under12":-1,"12-18":1,"18-25":2,"25-35":3,"35plus":5,"unknown":5};
   const budgetText = {"under12":"12万円未満","12-18":"12万〜18万円","18-25":"18万〜25万円","25-35":"25万〜35万円","35plus":"35万円以上","unknown":"未定"};
+  let preset=null;
+  try{
+    const cached=JSON.parse(sessionStorage.getItem('mlg:quiz-band')||'null');
+    sessionStorage.removeItem('mlg:quiz-band');
+    if(cached && location.hash==='#diagnosis' && Date.now()-cached.at<600000 &&
+       Object.hasOwn(budgetLimits,cached.band)) preset=answers[6]=cached.band;
+  }catch {}
   const gameSuggestions = {
     fps:["VALORANT","Fortnite","Apex Legends","Counter-Strike 2","ARC Raiders"],
     aaa:["ELDEN RING","モンスターハンターワイルズ","Cyberpunk 2077","黒神話：悟空","バイオハザード RE:4"],
@@ -142,6 +149,8 @@
     const q = questions[step];
     title.textContent = q.title;
     help.textContent = q.help;
+    if(preset && step===0)help.textContent+=" 本体予算は「"+budgetText[preset]+"」で仮選択しました。7問目で変更できます。";
+    if(preset && step===6 && answers[6]===preset)help.textContent+=" 予算計算の結果を仮選択しています。";
     number.textContent = "質問 " + (step+1) + " / 8";
     progress.style.width = ((step+1)/8*100) + "%";
     progressBar.setAttribute("aria-valuenow", String(Math.round((step+1)/8*100)));
@@ -221,61 +230,76 @@
     const list=Array.from(new Set([...relevant,...tiers[tierIndex].games]));
     return list.slice(0,5);
   }
-  function amazonSearch(gpu,ram) {
-    const q="ゲーミングPC " + gpu + " メモリ" + ram + "GB デスクトップ";
+  // Search the chosen configuration instead of linking to a similarly named ASIN
+  // whose RAM, SSD or laptop GPU may differ from the result.
+  function amazonSearch(gpu,spec) {
+    const disk = spec.ssd.startsWith("2TB") ? " SSD 2TB" : "";
+    const q="ゲーミングPC デスクトップ " + gpu + " メモリ" + spec.ram + "GB" + disk;
     return "https://www.amazon.co.jp/s?k="+encodeURIComponent(q)+"&tag="+amazonTag;
   }
-  function productFor(tier,ram) {
-    // Offer a verified existing ranking ASIN only if the model's stated GPU
-    // matches the recommendation and RAM is not understated.
-    const matches=tier.links.filter(([name]) => {
-      // Existing ranking's RTX 5060 Ti pages do not specify GPU VRAM;
-      // a 16GB-class result must search for the exact variant instead.
-      if(tier.short==="RTX 5060 Ti 16GB")return false;
-      if(ram<=16)return true;
-      return /Thermaltake|Cooler Master/.test(name);
-    });
-    if(matches.length){
-      const [name,asin] = matches[0];
-      return {name,url:"https://www.amazon.co.jp/dp/"+asin+"?tag="+amazonTag,direct:true};
-    }
-    return {name:"Amazonでこの構成を検索",url:amazonSearch(tier.short,ram),direct:false};
+  function choose(need,cap) {
+    if(cap<0)return {focus:-1,indices:[0,1,Math.max(2,need)]};
+    const focus=Math.min(need,cap);
+    if (cap<need)return {focus,indices:[focus-1,focus,need]};
+    const low=Math.max(0,Math.min(3,need-1));
+    return {focus,indices:[low,low+1,low+2]};
   }
+  const configText=document.getElementById("gear-config");
+  const copyStatus=document.getElementById("copy-info");
+  document.getElementById("copy-spec").addEventListener("click",async()=>{
+    try{
+      await navigator.clipboard.writeText(configText.textContent);
+      copyStatus.textContent="構成をコピーしました。";
+    }catch{
+      const range=document.createRange();
+      range.selectNodeContents(configText);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      copyStatus.textContent="構成を選択しました。端末のコピー機能をお使いください。";
+    }
+  });
   function showResults(){
     const a=answers.slice();
     const need=getRequirement(a);
     const cap=budgetLimits[a[6]];
-    const constrained=cap<need;
-    // Three distinct GPU classes in every result, including strict budgets.
-    // When need exceeds budget, show the realistic upgrade path explicitly.
-    let indices;
-    if(constrained){
-      indices = cap===0 ? [0,1,Math.max(2,need)]
-        : [Math.max(0,cap-1),cap,Math.max(cap+1,need)];
-    }else if(need===0){
-      indices=[0,1,2];
-    }else if(need===5){
-      indices=[3,4,5];
-    }else{
-      indices=[need-1,need,need+1];
-    }
-    const labels=["コスト重視","総合おすすめ","性能・将来性重視"];
-    const kinds=["budget","recommended","premium"];
-    const ranks=["2位","1位","3位"];
-    const subtitles=["出費を抑えて始める","迷ったらこのバランス","高画質と長く使う余裕"];
+    const {focus,indices}=choose(need,cap);
+    const target=focus<0 ? need : focus;
+    const first=tiers[target], hardware=createSpecs(target,a);
+    copyStatus.textContent="";
+    configText.textContent=(focus<0?"希望条件の構成例（予算外）　":"見積もり用の構成例　")+
+      [first.short, first.cpu, "メモリ "+hardware.ram+"GB", hardware.ssd].join(" ／ ");
     summary.replaceChildren();
     summary.append(el("strong","",genreLabels[a[0]]+" × "+budgetText[a[6]]+" の診断結果"));
-    summary.append(el("p","pc-summary-muted","8問の回答から、グラフィックボード・CPU・メモリ・SSDを比較して3つの候補を選びました。金色の1位が今回の総合おすすめです。"));
-    if(constrained)summary.append(el("p","pc-diag-warning","希望条件に対して予算が低めです。予算内候補では解像度・画質・fpsなどの調整が必要な場合があります。右側の上位案は予算を超える可能性があります。"));
-    if(a[6]==="under12")summary.append(el("p","pc-diag-warning","12万円未満では新品の独立GPU搭載デスクトップが予算を超える場合があります。中古品や予算の引き上げも比較してください。"));
+    const warning=msg=>summary.append(el("p","pc-diag-warning",msg));
+    if(focus<0) {
+      warning("12万円未満に収まる新品構成はこの3案にはありません。中古を検討する場合も、遊ぶゲームの推奨GPUと保証期間を照合してください。");
+    } else {
+      summary.append(el("p","pc-summary-muted","第一候補は "+first.short+"、メモリ"+hardware.ram+"GB。"+first.range+"。構成や送料で予算を超える場合があります。"));
+      if(cap<need)warning("希望の画質や用途では"+tiers[need].short+"クラスが目安です。予算を優先した第一候補では、画質や目標fpsを下げる必要があります。");
+    }
+    const routes=results.querySelector(".gear-result-routes");
+    routes.querySelector("h3").textContent=focus<0?"中古の条件と新品の見積もりを比べる":"第一候補の構成で購入先を探す";
+    routes.classList.toggle("gear-used-first",focus<0);
+    const offer=document.getElementById("gear-quiz-offer");
+    offer.replaceChildren();
+    if(focus>=0){
+      const link=el("a","gear-amz","Amazonで"+first.short+"・メモリ"+hardware.ram+"GBを探す ↗");
+      link.href=amazonSearch(first.short,hardware);
+      link.dataset.deviceItem="quiz-focus-tier"+focus;
+      link.target="_blank";link.rel="nofollow sponsored noopener noreferrer";
+      offer.append(link);
+    }
+    if(typeof window.gtag==="function")window.gtag("event","mlg_device_action",{device_action:"quiz_complete",device_page:"pc-diagnosis",page_path:location.pathname});
     cards.replaceChildren();
     indices.forEach((idx,n)=>{
-      const t=tiers[idx],spec=createSpecs(idx,a),product=productFor(t,spec.ram);
-      const card=el("article","pc-result is-"+kinds[n]);
+      const t=tiers[idx],spec=createSpecs(idx,a);
+      const kind=idx===focus?"recommended":idx<target?"budget":"premium";
+      const card=el("article","pc-result is-"+kind);
       const rankHead=el("div","pc-rank-head");
-      rankHead.append(el("span","pc-rank-medal",ranks[n]),el("span","pc-result-kicker",labels[n]));
+      const label=idx>cap?"予算を上げる場合":idx===focus?"第一候補":idx<focus?"費用を抑える案":"性能を重視する案";
+      rankHead.append(el("span","pc-rank-medal",idx===focus?"1位":"案 "+(n+1)),el("span","pc-result-kicker",label));
       card.append(rankHead);
-      card.append(el("div","pc-result-subtitle",subtitles[n]));
+      if(idx>cap)card.append(el("p","pc-diag-warning","想定する価格帯が予算を超えています。"));
       const heading=el("h3","",t.gpu);
       heading.append(el("span","",t.range));
       card.append(heading);
@@ -288,37 +312,36 @@
       });
       card.append(dl);
       card.append(el("div","pc-result-detail-label","この構成を選ぶ理由"));
-      card.append(el("p","pc-result-reason",reasons(idx,a,kinds[n])));
-      card.append(el("strong","pc-result-games-title","この構成におすすめのゲーム例"));
+      card.append(el("p","pc-result-reason",reasons(idx,a,kind)));
+      card.append(el("strong","pc-result-games-title","検討できるゲームの例"));
       const badges=el("div","pc-example-games");
       gameExamples(a,idx).forEach(game=>badges.append(el("span","",game)));
       card.append(badges);
-      const action=el("a","pc-action",product.direct?"Amazonで掲載PCを見る →":"Amazonでこのスペックを探す →");
-      action.href=product.url;
+      const action=el("a","pc-action","Amazonでこの構成を探す ↗");
+      action.href=amazonSearch(t.short,spec);
+      action.dataset.deviceItem="quiz-"+kind+"-tier"+idx;
       action.target="_blank";action.rel="nofollow sponsored noopener noreferrer";
-      card.append(action);
-      card.append(el("p","pc-shopnote",product.direct?
-        "掲載商品例："+product.name+"。リンク先でGPU・メモリ・CPUの構成を確認してください。":
-        "完全一致する掲載商品がないため、構成で検索します。商品や在庫は検索結果で確認してください。"));
+      card.append(action,el("p","pc-shopnote","PR　GPUとメモリを指定した検索です。CPU・SSD・保証と、検索結果の構成を照合してください。"));
       cards.append(card);
     });
     form.closest(".pc-quiz-card").hidden=true;
     results.hidden=false;
-    results.scrollIntoView({behavior:"smooth",block:"start"});
+    results.tabIndex=-1;results.focus({preventScroll:true});
+    results.scrollIntoView({block:"start"});
   }
 
   options.addEventListener("change",()=>{error.textContent="";next.disabled=!selected();});
-  back.addEventListener("click",()=>{if(step===0)return;step--;render();});
+  back.addEventListener("click",()=>{if(step===0)return;step--;render();title.tabIndex=-1;title.focus();});
   form.addEventListener("submit",ev=>{
     ev.preventDefault();
     const choice=selected();
     if(!choice){error.textContent="回答を1つ選んでください。";return;}
+    if(step===0 && answers[0]!==choice.value)answers[1]=null;
     answers[step]=choice.value;
-    if(step===0){answers[1]=null;}
-    if(step<7){step++;render();}else showResults();
+    if(step<7){step++;render();title.tabIndex=-1;title.focus();}else showResults();
   });
   redo.addEventListener("click",()=>{
-    step=0;answers.fill(null);results.hidden=true;
+    step=0;preset=null;answers.fill(null);results.hidden=true;
     form.closest(".pc-quiz-card").hidden=false;render();
     document.getElementById("diagnosis").scrollIntoView({behavior:"smooth",block:"start"});
   });

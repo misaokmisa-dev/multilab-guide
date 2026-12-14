@@ -1,16 +1,19 @@
-/* MULTI LAB GUIDE — device discovery + comparison, 2026-11-02.
+/* MULTI LAB GUIDE — device discovery + comparison, 2026-12-14.
    Enhances already published ranking data; no live prices or test results are inferred. */
 (() => {
   'use strict';
-  const page = location.pathname.split('/').filter(Boolean).pop() || 'index.html';
-  const isHub = location.pathname.endsWith('/devices/') || page === 'index.html';
+  // Cloudflare serves extensionless URLs, GitHub Pages also accepts .html.
+  const slug = document.querySelector('main[data-device-guide]')?.dataset.deviceGuide ||
+    location.pathname.replace(/\.html$|\/$/,'').split('/').pop();
+  const isHub = slug === 'index' || slug === 'devices';
+  const page = slug+'.html';
   const meta = {
-    'gaming-pc.html': {name:'ゲーミングPC',fields:['CPU','GPU','メモリ']},
-    'gaming-laptop.html': {name:'ゲーミングノートPC',fields:['CPU','GPU','メモリ','画面Hz']},
+    'gaming-pc.html': {name:'ゲーミングPC',fields:['GPU','メモリ','CPU','SSD']},
+    'gaming-laptop.html': {name:'ゲーミングノートPC',fields:['GPU','メモリ','画面Hz','重量','SSD','CPU']},
     'monitors.html': {name:'ゲーミングモニター',fields:['サイズ','解像度','Hz','タイプ']},
     'mice.html': {name:'ゲーミングマウス',fields:['重量','接続','特長']},
     'keyboards.html': {name:'ゲーミングキーボード',fields:['配列','サイズ','スイッチ','機能','タイプ']},
-    'audio.html': {name:'ヘッドセット・イヤホン',fields:['接続','特長','マイク']}
+    'audio.html': {name:'ヘッドセット・イヤホン',fields:['接続','特長','マイク','機能','用途']}
   };
   const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const funnel = (name,href,label,cls='') => '<a class="'+esc(cls)+'" href="'+esc(href)+'" data-mlg-funnel="'+esc(name)+'">'+esc(label)+'</a>';
@@ -71,103 +74,141 @@
     });
     return values;
   }
-  function suited(file,sp){
-    const field=n=>sp[n]||'';
-    const gpu=field('GPU').toUpperCase(),mem=parseInt(field('メモリ'),10)||0;
-    if(file==='gaming-pc.html'){
-      if(/RTX\s*(5090|5080|5070|4090|4080|4070)/.test(gpu)&&mem>=32)return '高性能GPUと32GB以上のメモリを候補にし、ゲーム以外の作業や配信も考えている人。';
-      if(/RTX\s*(5090|5080|5070|4090|4080|4070)/.test(gpu))return 'GPU性能を重視し、遊ぶゲームの推奨環境と予算を照らし合わせたい人。';
-      if(/RTX\s*(3050|3060|4050)/.test(gpu))return '画質設定や予算のバランスを考えながら、初めてのゲーミングPCを選びたい人。';
-      if(mem>=32)return 'メモリ容量も重視し、複数のアプリを使う予定がある人。';
-      return 'CPU・GPU・メモリの構成を比べ、用途に合うデスクトップPCを選びたい人。';
-    }
-    if(file==='gaming-laptop.html'){
-      if(mem>=32)return 'ゲームと複数アプリの併用を想定し、メモリ容量にも余裕を求める人。';
-      const hz=parseInt(field('画面Hz'),10)||0;
-      if(hz>=165)return '持ち運びやすさに加えて、高リフレッシュレートの画面を重視する人。';
-      if(gpu)return '専用GPU搭載のノートPCを、CPUや画面仕様も合わせて比較したい人。';
-      return '設置スペースと性能のバランスを考えてノートPCを選びたい人。';
-    }
-    if(file==='monitors.html'){
-      const type=field('タイプ'),hz=parseInt(field('Hz'),10)||0,res=field('解像度').toUpperCase();
-      if(/モバイル/.test(type))return 'サブ画面や持ち運べるディスプレイを探している人。';
-      if(hz>=240)return '対戦ゲームなどで高リフレッシュレートを優先したい人。';
-      if(/QHD|WQHD|4K|UHD/.test(res))return 'フルHDより広い作業領域や高解像度を重視したい人。';
-      if(hz>=120)return '標準的な60Hzより滑らかな表示を求め、画面サイズと価格も比べたい人。';
-      return '解像度・サイズ・接続端子のバランスを重視する人。';
-    }
-    if(file==='mice.html'){
-      const w=parseFloat(field('重量'))||0,conn=field('接続'),feature=field('特長');
-      if(w>0&&w<=65)return '軽量さを優先し、手の動かしやすさを重視する人。';
-      if(/エルゴ|人間工学/.test(feature))return '手になじむ形状を優先し、握りやすさを比較したい人。';
-      if(/ワイヤレス|無線/.test(conn))return 'ケーブルを気にせず、デスクまわりをすっきり使いたい人。';
-      return '重量・形状・接続方式を見比べてマウスを選びたい人。';
-    }
-    if(file==='keyboards.html'){
-      const f=Object.values(sp).join(' ');
-      if(/ラピッドトリガー/.test(f))return 'ラピッドトリガー対応を優先して検討したい人。';
-      if(/テンキーレス|75%|60%|65%/.test(f))return 'テンキーなしの配置で、マウス操作のスペースを確保したい人。';
-      if(/左手用/.test(f))return 'ゲーム操作向けの左手用入力デバイスを探している人。';
-      if(/日本語/.test(f))return '日本語配列の使いやすさを重視したい人。';
-      return 'キー配列やスイッチの特徴を比べて選びたい人。';
-    }
-    if(file==='audio.html'){
-      const f=Object.values(sp).join(' ');
-      if(/低遅延/.test(f))return 'ゲーム中の音の遅れを抑える接続方式を重視したい人。';
-      if(/完全ワイヤレス|ワイヤレス|無線/.test(f))return 'ケーブルを減らしてゲームや通話を楽しみたい人。';
-      if(/マイク.*あり/.test(f)||field('マイク')==='あり')return 'ボイスチャット用にマイク付きモデルを比較したい人。';
-      if(/有線/.test(f))return '充電を気にせず使える有線タイプを探している人。';
-      return '装着感・接続・マイクなどを比べて音響機器を選びたい人。';
-    }
-    return '掲載されている仕様を確認して、自分の使い方と比較したい人。';
-  }
-  function compare(file,cards){
-    const config=meta[file],section=document.createElement('section');
-    section.className='mlg-compare';
-    section.id='mlg-compare';
-    section.setAttribute('aria-labelledby','mlg-compare-title');
-    const rows=cards.map((card,i)=>{
-      const name=card.querySelector('.rank-product-title')?.textContent.trim()||'商品 '+(i+1);
-      const sp=specs(card);
-      const rawPrice=card.querySelector('.rank-price-number')?.textContent.trim()||'掲載なし';
-      const price=card.querySelector('[data-price-kind="comparison"]') ? rawPrice+'（国内別モデル）' : rawPrice;
-      const cells=config.fields.map(field=>'<td>'+esc(sp[field]||'—')+'</td>').join('');
-      return '<tr'+(i>=5?' hidden':'')+'><th scope="row" class="mlg-compare-item"><small>'+esc(i+1)+'位</small>'+esc(name)+'</th>'+cells+'<td class="mlg-compare-price">'+esc(price)+'</td><td><a class="mlg-compare-detail" href="#mlg-product-'+(i+1)+'" data-mlg-funnel="compare-to-product-'+(i+1)+'">詳細を見る ↓</a></td></tr>';
-    }).join('');
-    section.innerHTML='<div class="mlg-compare-head"><div><span class="mlg-guide-kicker">SPEC COMPARISON / '+esc(config.name)+'</span><h2 id="mlg-compare-title">人気TOP10をスペックでまとめて比較</h2></div><a href="#ranking">商品の詳細・画像は下のランキングへ ↓</a></div><div class="mlg-compare-scroll" role="region" aria-label="'+esc(config.name)+'の商品比較表" tabindex="0"><table class="mlg-compare-table"><caption>'+esc(config.name)+'のランキング掲載10商品比較</caption><thead><tr><th scope="col">順位・商品</th>'+config.fields.map(f=>'<th scope="col">'+esc(f)+'</th>').join('')+'<th scope="col">掲載価格・国内参考例</th><th scope="col">詳細</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(cards.length>5?'<button type="button" class="mlg-compare-more" aria-expanded="false">残り'+(cards.length-5)+'商品も比較する ↓</button>':'')+'<p class="mlg-compare-note">価格はサイト掲載の参考価格です。ゲーミングPC欄の「国内別モデル」はランキング掲載商品ではなく、CPU・GPUなどの近い別商品を使った価格の参考例です。Amazonの現在価格・在庫ではありません。購入前にリンク先の商品名・仕様を必ずご確認ください。</p>';
-    const btn=section.querySelector('.mlg-compare-more');
-    if(btn)btn.addEventListener('click',()=>{
-      const expanded=btn.getAttribute('aria-expanded')==='true';
-      section.querySelectorAll('tbody tr:nth-child(n+6)').forEach(row=>row.hidden=expanded);
-      btn.setAttribute('aria-expanded',String(!expanded));
-      btn.textContent=expanded?'残り'+(cards.length-5)+'商品も比較する ↓':'上位5商品の表示に戻す ↑';
-    });
-    return section;
-  }
+  const groups = {
+    'gaming-pc':[
+      ['メモリ32GB以上',s=>parseInt(s['メモリ'])>=32],
+      ['RTX 5060系',s=>/5060/.test(s.GPU)],
+      ['RTX 5070・5080',s=>/50[78]0/.test(s.GPU)]
+    ],
+    'gaming-laptop':[
+      ['2kg未満',s=>parseFloat((s['重量']||'').replace('約',''))<2],
+      ['SSD 1TB',s=>/1TB/.test(s.SSD)],
+      ['メモリ32GB以上',s=>parseInt(s['メモリ'])>=32],
+      ['165Hz以上',s=>parseInt(s['画面Hz'])>=165]
+    ],
+    monitors:[
+      ['24型前後のFHD',s=>s['解像度']==='FHD' && parseFloat(s['サイズ'])<25],
+      ['27型 WQHD',s=>s['解像度']==='WQHD' && parseFloat(s['サイズ'])===27],
+      ['240Hz以上',s=>parseInt(s.Hz)>=240]
+    ],
+    mice:[
+      ['60g以下',s=>parseFloat(s['重量'])<=60],
+      ['有線',s=>s['接続']==='有線'],
+      ['ワイヤレス',s=>s['接続']==='ワイヤレス'],
+      ['80g以上',s=>parseFloat(s['重量'])>=80]
+    ],
+    keyboards:[
+      ['日本語配列あり',(s,n)=>/JIS|日本語/.test([s['配列'],n].join(' '))],
+      ['テンキーレス',(s,n)=>/TKL|テンキーレス/.test([s['サイズ'],n].join(' '))],
+      ['ラピッドトリガー',s=>/ラピッドトリガー|RT /.test(s['機能'])],
+      ['無線',s=>s['接続']==='ワイヤレス']
+    ],
+    audio:[
+      ['有線',s=>s['接続']==='有線'],['ワイヤレス',s=>/ワイヤレス/.test(s['接続'])],
+      ['マイクの記載あり',s=>s['マイク']==='あり'],['ノイズ低減',s=>s['機能']==='ANC']
+    ]
+  };
   function rank(){
-    const heading=document.querySelector('.ranking-content #ranking');
-    const cards=[...document.querySelectorAll('.rank-list > article.rank-item')];
-    if(!heading||cards.length===0||!meta[page]||document.querySelector('#mlg-compare'))return;
-    cards.forEach((card,i)=>{
-      if(!card.id)card.id='mlg-product-'+(i+1);
-      if(card.querySelector('.mlg-suited'))return;
-      const p=document.createElement('div');
-      p.className='mlg-suited';
-      const reason=suited(page,specs(card));
-      p.innerHTML='<strong>こんな人におすすめ</strong><p>'+esc(reason)+'</p>';
-      const detail=card.querySelector('.rank-details');
-      const features=detail?.querySelector('.rank-feature-list');
-      if(features)features.after(p);else if(detail)detail.append(p);
+    const box=document.getElementById('mlg-compare');
+    const config=meta[page];
+    if (!box || !config || !groups[slug]) return;
+    const records=[...document.querySelectorAll('.rank-list > article.rank-item')].map(card=>({
+      id:card.dataset.gearAsin, card, anchor:card.id, name:card.querySelector('.rank-product-title').textContent.trim(),
+      spec:specs(card), note:card.querySelector('.gear-advice').textContent.trim(),
+      url:card.querySelector('.amazon-cta').getAttribute('href')
+    }));
+    if(!records.length)return;
+    const storageKey='mlg:device-compare:'+slug;
+    let chosen=new Set();
+    try {
+      const ids=JSON.parse(sessionStorage.getItem(storageKey)||'[]');
+      chosen=new Set(ids.filter(id=>records.some(r=>r.id===id)).slice(0,3));
+    } catch { /* Stay usable with browser storage disabled. */ }
+    const fields=[...new Set([...config.fields,...records.flatMap(r=>Object.keys(r.spec))])]
+      .filter(f=>records.some(r=>r.spec[f]));
+    const toStore=(r,place)=>'<a class="gear-amz" data-device-item="'+place+'-'+esc(r.id)+'" href="'+esc(r.url)+'" rel="sponsored nofollow noopener noreferrer" target="_blank" aria-label="'+esc(r.name)+'の価格をAmazonで確認">Amazonで確認 ↗</a>';
+    const toggler=r=>'<button type="button" class="gear-toggle" data-choose="'+esc(r.id)+'" aria-pressed="false" aria-label="'+esc(r.name)+'を比較候補にする">＋ 比較</button>';
+    const filters=[['すべて',()=>true],...groups[slug]];
+    const rows=records.map((r,i)=>{
+      const points=fields.filter(k=>r.spec[k]).slice(0,4)
+        .map(f=>'<span>'+esc(r.spec[f])+'</span>').join('');
+      return '<li class="gear-row"><div><a class="gear-name" href="#'+esc(r.anchor)+'" data-mlg-funnel="compare-to-product-'+(i+1)+'">'+esc(r.name)+' <span>詳細 ↓</span></a><div class="gear-facts">'+points+'</div></div><div class="gear-row-actions">'+toggler(r)+toStore(r,'table')+'</div><button type="button" hidden data-compare-open data-gear-event="compare"></button></li>';
+    }).join('');
+    box.innerHTML='<div class="gear-head"><h2 id="mlg-compare-title">'+esc(config.name)+'を絞り込む</h2><a href="#ranking">詳しい仕様へ ↓</a></div>'+
+      '<p>掲載仕様が条件に合う商品を表示します。2〜3件を選ぶと、違いだけを並べて比べられます。</p>'+
+      '<div role="group" class="gear-presets" aria-label="絞り込み条件">'+filters.map(([label],i)=>'<button type="button" data-gear-event="filter" data-filter="'+i+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</div>'+
+      '<div class="gear-counter"><span role="status"></span><button type="button" data-compare-open data-gear-event="compare" disabled>選んだ商品を比較</button><button type="button" data-clear>選択解除</button></div>'+
+      '<p class="gear-disclosure"><b>PR</b> Amazonへのリンクを含みます。販売価格・在庫はリンク先でご確認ください。</p>'+
+      '<ul class="gear-rows">'+rows+'</ul><div class="gear-bottom"><button type="button" data-compare-open data-gear-event="compare" disabled>選んだ商品を比較</button></div>';
+    box.setAttribute('role','region');
+    box.setAttribute('aria-labelledby','mlg-compare-title');
+    const list=[...box.querySelectorAll('.gear-row')];
+    const buttons=[...box.querySelectorAll('[data-filter]')];
+    const status=box.querySelector('[role=status]');
+    const clear=box.querySelector('[data-clear]');
+    const dialog=document.createElement('dialog');
+    dialog.className='gear gear-dialog';
+    dialog.setAttribute('aria-labelledby','gear-dialog-title');
+    dialog.innerHTML='<div class="gear-head"><h2 id="gear-dialog-title">選んだ商品の比較</h2><button type="button" data-close autofocus>閉じる ×</button></div><label class="gear-diff"><input type="checkbox" checked> 異なる項目だけ表示</label><p class="gear-disclosure"><b>PR</b> 「—」は掲載情報なし。価格・在庫はAmazonで確認してください。</p><p class="gear-swipe">横にスクロールして3件を比較 →</p><div class="gear-grid-scroll" tabindex="0" role="region" aria-label="選択した商品の仕様比較"></div>';
+    document.body.append(dialog);
+    function openCompare(){
+      if (chosen.size<2) return;
+      const selected=records.filter(r=>chosen.has(r.id));
+      const row=(name,fn)=>'<tr><th scope="row">'+esc(name)+'</th>'+selected.map(r=>'<td>'+fn(r)+'</td>').join('')+'</tr>';
+      const visible=fields.filter(f=>selected.some(r=>r.spec[f]) &&
+        (!dialog.querySelector('input').checked || new Set(selected.map(r=>r.spec[f])).size>1));
+      const body=visible.map(f=>row(f,r=>esc(r.spec[f]||'—'))).join('');
+      const grid=dialog.querySelector('.gear-grid-scroll');
+      grid.innerHTML='<table><thead><tr><th scope="col">商品</th>'+selected.map(r=>'<th scope="col">'+esc(r.name)+'</th>').join('')+'</tr></thead><tbody>'+
+        (body || '<tr><td colspan="'+(selected.length+1)+'">掲載仕様に違いはありません。</td></tr>')+
+        row('選ぶ目安',r=>esc(r.note))+row('購入先',r=>toStore(r,'shortlist'))+'</tbody></table>';
+      if(!dialog.open){grid.scrollLeft=0;dialog.showModal();}
+    }
+    dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
+    dialog.querySelector('input').addEventListener('change',openCompare);
+    const reset=()=>{chosen.clear();refresh();};
+    clear.addEventListener('click',reset);
+    for(const r of records){
+      const tray=document.createElement('div');
+      tray.className='gear gear-tray';
+      tray.innerHTML=toggler(r)+'<button type="button" data-compare-open data-gear-event="compare"></button><a href="#mlg-compare">比較表に戻る ↑</a>';
+      r.card.querySelector('.rank-details').append(tray);
+    }
+    const toggles=[...document.querySelectorAll('[data-choose]')], opens=[...document.querySelectorAll('[data-compare-open]')];
+    function refresh(){
+      status.textContent=list.filter(li=>!li.hidden).length+'件表示 ・ '+chosen.size+'/3件選択'+(chosen.size===3?'（入れ替えは選択を解除）':'');
+      for(const b of toggles){
+        const on=chosen.has(b.dataset.choose);
+        b.setAttribute('aria-pressed',String(on));
+        b.textContent=on?'✓ 選択中':'＋ 比較';
+        b.disabled=!on && chosen.size===3;
+      }
+      for(const b of opens){
+        b.textContent='選んだ'+chosen.size+'件を比較';
+        b.disabled=chosen.size<2;
+        const row=b.closest('.gear-row');
+        b.hidden=row ? chosen.size<2 || !chosen.has(row.querySelector('[data-choose]').dataset.choose) :
+          !!b.closest('.gear-tray') && chosen.size<2;
+      }
+      clear.disabled=!chosen.size;
+      try {sessionStorage.setItem(storageKey,JSON.stringify([...chosen]));}catch {}
+    }
+    for(const b of toggles)b.addEventListener('click',()=>{
+      const id=b.dataset.choose;
+      if(chosen.has(id))chosen.delete(id);else if(chosen.size<3)chosen.add(id);
+      refresh();
     });
-    if(page==='gaming-pc.html'||page==='gaming-laptop.html')heading.before(diagnosisBanner(false));
-    heading.before(compare(page,cards));
-  }
-  const run=()=>{
-    if(isHub)hub();else rank();
-    // Anchors generated after DOM parsing need an explicit initial scroll.
+    for(const b of opens)b.addEventListener('click',openCompare);
+    buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+      buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      records.forEach((r,j)=>{list[j].hidden=!filters[i][1](r.spec,r.name);});
+      refresh();
+    }));
+    refresh();
     if(/^#mlg-(?:compare|product-\d+)$/.test(location.hash)){
       requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}));
     }
-  };
+  }
+  const run=()=>isHub?hub():rank();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();

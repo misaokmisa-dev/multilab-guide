@@ -4,6 +4,7 @@
  if(!/^(www\.)?mlabg\.com$/.test(location.hostname))return;
  if(location.pathname.startsWith('/admin/'))return;
  const API='/api/affiliate-event';
+ const devices=location.pathname.startsWith('/devices/');
  const monitored=new WeakSet(),seen=new WeakSet();
  const detect=a=>{
    let u;try{u=new URL(a.href,location.href)}catch{return null}
@@ -15,6 +16,9 @@
    return null;
  };
  const label=a=>{
+   // Short, stable placement and product keys, independent of translated CTA text.
+   const key=a.closest('[data-device-item]')?.dataset.deviceItem;
+   if(key && /^[a-zA-Z0-9-]{1,75}$/.test(key))return 'device:'+key;
    let t=(a.getAttribute('aria-label')||a.innerText||a.textContent||'affiliate-link').trim();
    return t.replace(/\s+/g,' ').slice(0,120);
  };
@@ -27,7 +31,7 @@
  };
  send('pageview','site','page');
  const io='IntersectionObserver'in window?new IntersectionObserver(entries=>{
-   for(const e of entries)if(e.isIntersecting&&!seen.has(e.target)){
+   for(const e of entries)if(e.isIntersecting&&(!devices||e.intersectionRatio>=0.5)&&!seen.has(e.target)){
      seen.add(e.target);
      send('impression',detect(e.target)||'other',label(e.target));
      io.unobserve(e.target);
@@ -64,7 +68,7 @@
  const funnelSeen=new WeakSet();
  const funnelObserver='IntersectionObserver'in window?new IntersectionObserver(entries=>{
   for(const entry of entries){
-   if(!entry.isIntersecting||funnelSeen.has(entry.target))continue;
+   if(!entry.isIntersecting||(devices&&entry.intersectionRatio<0.5)||funnelSeen.has(entry.target))continue;
    const a=entry.target,key=a.dataset.mlgFunnel;
    if(!/^[a-z0-9-]{1,60}$/.test(key||''))continue;
    funnelSeen.add(a);

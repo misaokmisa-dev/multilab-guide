@@ -13,6 +13,9 @@ ROUTES=[
  ("/","home"),("/minecraft/","minecraft"),("/roblox/","roblox"),("/devices/","devices"),
  ("/minecraft/strategy/items/","items"),("/minecraft/strategy/items/detail/abandoned_camp_map.html","item"),
  ("/minecraft/strategy/rare-mobs/","mobs"),("/minecraft/tools/material-planner.html","materials"),
+ ("/devices/pc-diagnosis.html","pc-diagnosis"),("/devices/shop-guide.html","shop-guide"),("/devices/extras.html","extras"),
+ ("/devices/gaming-pc.html","gaming-pc"),("/devices/gaming-laptop.html","gaming-laptop"),("/devices/monitors.html","monitors"),
+ ("/devices/keyboards.html","keyboards"),("/devices/audio.html","audio"),
  ("/roblox/horror-games.html","horror"),("/devices/mice.html","mouse"),("/sitemap.html","search")
 ]
 OUT=Path("playroom-qa");OUT.mkdir(exist_ok=True)
@@ -94,6 +97,50 @@ with sync_playwright() as p:
     })""")
     assert len(bounds)==7 and all(b["x"]>=0 and b["right"]<=size[0]+1 and b["width"]>=230 and 60<b["height"]<600 for b in bounds),bounds
     data["categoryWidths"]=[round(b["width"]) for b in bounds]
+   if route.startswith("/devices/"):
+    assert not data["overflow"], (route,data["overflow"])
+    assert page.locator("main h1").evaluate("x=>getComputedStyle(x).color!=='rgb(255, 255, 255)'"),route
+    if name=="devices":
+     page.locator("[data-plan]").first.click()
+     assert page.locator("#gear-remain").inner_text()=="120,000円"
+     page.locator("#set-budget input[name=total]").fill("25000")
+     assert "5,000円 超過" in page.locator("#gear-remain").inner_text()
+    if name=="shop-guide":
+     for field,amount in (("Abase",150000),("Apost",5000),("Bbase",151000),("Boptions",1000)):
+      page.locator(f".gear-quotes [name={field}]").fill(str(amount))
+     assert "Bが 3,000円" in page.locator("#quote-diff").inner_text()
+     page.locator(".gear-quotes [type=reset]").click()
+     page.locator("#quote-diff").filter(has_text="入力すると").wait_for()
+    if name=="pc-diagnosis":
+     for budget in (0,3):
+      for step in range(8):
+       page.locator(".pc-choice-inner").nth(budget if step==6 else 0).click()
+       page.locator("#pc-next").click()
+      assert page.locator(".pc-result").count()==3
+      assert page.locator(".pc-result.is-recommended").count()==int(budget!=0)
+      assert page.locator("#gear-quiz-offer a").count()==int(budget!=0)
+      page.locator("#pc-redo").click()
+    if name in ("gaming-pc","gaming-laptop","monitors","keyboards","audio","mouse"):
+     assert page.locator(".gear-pick").count()==3
+     assert page.locator(".gear-row").count()==page.locator("[data-gear-asin]").count()==10
+     page.locator("[data-filter='1']").click()
+     assert 0<page.locator(".gear-row:visible").count()<10
+     page.locator("[data-filter='0']").click()
+     choose=page.locator("#mlg-compare [data-choose]")
+     for i in range(3):
+      choose.nth(i).click()
+     assert choose.nth(3).is_disabled()
+     page.locator(".gear-counter [data-compare-open]").click()
+     links=page.locator("dialog[open] .gear-amz")
+     assert links.count()==3
+     # Match destinations without navigating to affiliate links.
+     for i in range(3):
+      assert links.nth(i).get_attribute("href")==page.locator(".rank-item .amazon-cta").nth(i).get_attribute("href")
+     page.keyboard.press("Escape")
+     page.locator("[data-clear]").click()
+     assert not page.locator(".gear-toggle[aria-pressed=true]").count()
+    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+    data["deviceControls"]="passed"
    if name in ("strategy","updates"):
     assert page.locator(".mc-news .mu-ver").count()==2, (route,"both stable releases")
     assert page.locator(".mc-news").evaluate("(e)=>e.scrollWidth<=e.clientWidth+1"), (route,"news overflow")
