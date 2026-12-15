@@ -126,7 +126,7 @@
   .gear-counter [role=status]{margin-right:auto;font-size:.91rem;font-weight:740}
   .gear-bottom{justify-content:flex-end}
   .gear-rows{list-style:none!important;display:grid;padding:0!important;margin:0!important;gap:0}
-  .gear-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);min-width:0}
+  .gear-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(185px,25%) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);min-width:0}
   .gear-row:first-child{padding-top:0}
   .gear-row::before{content:none!important}
   .gear-name{min-height:44px;padding-block:10px!important;font-size:1rem!important;font-weight:800!important;color:var(--navy)!important;text-decoration:none!important;line-height:1.5;display:inline-block;padding:5px 0}
@@ -154,8 +154,39 @@
   .ranking-page #main .rank-feature-row{grid-template-columns:minmax(56px,26%) minmax(0,1fr);gap:7px;padding:6px 9px}
   .ranking-page #main .rank-feature-row :is(dt,dd){font-size:.84rem!important;line-height:1.55!important;white-space:normal!important;overflow-wrap:anywhere}
   .ranking-page #main .rank-advice,.ranking-page .rank-details .gear-advice{order:1;margin:0 0 12px!important;font-size:.9rem!important}
-  .ranking-page .gear-details{order:4;margin-bottom:12px}
-  .ranking-page .gear-details summary{font-weight:700;color:#395a86;padding:10px 0;cursor:pointer;font-size:.9rem}
+  /* The same dated quote appears in the card, picks, filtered list and comparison. */
+  .ranking-page #main .gear-cost,.gear-dialog .gear-cost{
+    min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+    font-variant-numeric:tabular-nums;text-align:left;overflow-wrap:anywhere;white-space:normal
+  }
+  .ranking-page #main .rank-details>.gear-cost{
+    order:0;background:#f5f8fc!important;border:1px solid #dde6f1;border-radius:12px;
+    padding:12px;margin:5px 0 12px
+  }
+  .gear-cost .gear-price-line{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:100%}
+  .gear-cost .gear-kind{
+    display:inline-block;max-width:100%;font-size:.78rem!important;font-weight:780!important;line-height:1.5;
+    color:#204577!important;background:#e9f1fe!important;border-radius:5px;padding:2px 6px
+  }
+  .gear-cost.gear-caution .gear-kind{background:#fff0ce!important;color:#744004!important}
+  .ranking-page #main .gear-cost .rank-price-number,.gear-dialog .gear-cost .rank-price-number{
+    font:850 1.55rem/1.16 system-ui,sans-serif!important;letter-spacing:-.025em!important;
+    color:#c51b2b!important;text-shadow:none!important;white-space:normal!important;
+    font-variant-numeric:tabular-nums!important;overflow-wrap:anywhere
+  }
+  .ranking-page #main .rank-details .gear-cost .rank-price-number{font-size:1.86rem!important}
+  .gear-cost :is(.gear-byline,.gear-dollars,.gear-price-note,time){
+    color:#415771!important;font-size:.79rem!important;line-height:1.5!important;font-weight:500!important
+  }
+  .gear-cost .gear-byline time{white-space:nowrap}
+  .gear-cost .gear-dollars{font-weight:700!important}
+  .gear-cost .gear-byline a,.gear .gear-fx a{color:#074d9b!important;text-decoration:underline!important;text-underline-offset:3px}
+  .gear-cost .gear-byline a{display:inline-block;padding:4px 0;font-size:inherit!important}
+  .gear .gear-fx{margin:-6px 0 15px!important;font-size:.82rem!important}
+  .gear-pick-actions .gear-cost{grid-column:1/-1;margin-bottom:7px}
+  .gear-pick-actions .gear-price-line{flex-flow:row wrap;align-items:center;gap:4px 9px}
+  .gear-dialog .gear-cost .rank-price-number{font-size:1.28rem!important}
+  .gear-dialog .gear-cost :is(.gear-byline,.gear-dollars,time,.gear-kind){font-size:.75rem!important}
   .ranking-page .gear-pixio-direct{order:4;margin:0 0 15px;font-size:.85rem}
   .ranking-page #main .rank-details>.amazon-cta{order:5;margin-top:auto!important;white-space:normal;width:100%!important}
   .ranking-page #main .dv-rank-heading h2.rank-list-title{position:static!important;font-size:clamp(1.2rem,2vw,1.55rem)!important;line-height:1.5!important;height:auto!important;clip-path:none!important}
@@ -172,11 +203,14 @@
     .gear-pick .gear-piece{grid-template-columns:90px minmax(0,1fr);padding:9px;min-height:0}
     .gear-piece img{height:64px}
     .gear-pick-actions{grid-column:2;grid-row:1/4;margin:auto 0}
-    .gear-row{grid-template-columns:minmax(0,1fr);gap:9px}
+    .gear-row{grid-template-columns:minmax(0,1fr) minmax(185px,32%);gap:9px}
+    .gear-row-actions{grid-column:1/-1}
     .gear-row-actions>*{flex:auto}
     .ranking-page #main .rank-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   }
   @media(max-width:700px){
+    .gear-row{grid-template-columns:minmax(0,1fr)}
+    .gear-row .gear-price-line{flex-flow:row wrap;align-items:center;gap:4px 9px}
     .gear-routes,.gear-extras,.ranking-page #main .rank-list{grid-template-columns:minmax(0,1fr)!important}
     .gear-sale{grid-template-columns:1fr}
     .gear-presets{gap:8px}
@@ -189,7 +223,7 @@
     .gear-dialog table:has(th:nth-child(4)){min-width:495px}
     .gear-dialog:has(th:nth-child(4)) .gear-swipe{display:block;font-size:.82rem!important;color:#0754cb!important}
     .gear-row [data-compare-open]{justify-self:stretch}
-    .gear-dialog table{min-width:320px}
+    .gear-dialog table{min-width:0}
     .gear :is(.gear-links,.gear-extra-actions)>a,.gear .gear-line .gear-merchant{flex:auto}
     .gear .gear-line .gear-merchant{width:100%}
     .gear-counter [role=status]{width:100%}
@@ -208,5 +242,11 @@
     .gear .gear-row-actions>*{padding:8px!important;font-size:.86rem!important}
     .gear-dialog .gear-head h2{font-size:1rem!important}
     .gear-dialog .gear-head button{min-height:40px;padding:7px 9px!important}
+  }
+  @media(max-width:380px){
+    .gear-dialog tr>*:first-child{width:59px}
+    .gear-dialog th,.gear-dialog td{padding:7px 5px}
+    .gear-dialog .gear-cost .rank-price-number{font-size:1.12rem!important}
+    .gear-dialog .gear-cost time{white-space:normal}
   }
 }

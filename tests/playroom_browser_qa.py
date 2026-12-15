@@ -123,6 +123,16 @@ with sync_playwright() as p:
     if name in ("gaming-pc","gaming-laptop","monitors","keyboards","audio","mouse"):
      assert page.locator(".gear-pick").count()==3
      assert page.locator(".gear-row").count()==page.locator("[data-gear-asin]").count()==10
+     # Prices are dated examples. Keep the source and price basis with the amount.
+     cards=page.locator(".rank-item .gear-cost")
+     assert cards.count()==10 and cards.locator('.gear-byline a[href^="https://"]').count()==10
+     assert cards.locator("time[datetime]").count()==cards.locator(".gear-kind").count()==10
+     amounts=cards.locator(".rank-price-number:visible").all_text_contents()
+     assert len(amounts)==10 and all(any(c.isdigit() for c in s) for s in amounts)
+     assert page.locator(".gear-row .rank-price-number:visible").all_text_contents()==amounts
+     for pick in page.locator(".gear-pick").all():
+      ref=pick.locator('a[href^="#mlg-product-"]').get_attribute("href")
+      assert pick.locator(".rank-price-number:visible").text_content()==page.locator(ref+" .rank-price-number").text_content()
      page.locator("[data-filter='1']").click()
      assert 0<page.locator(".gear-row:visible").count()<10
      page.locator("[data-filter='0']").click()
@@ -133,6 +143,8 @@ with sync_playwright() as p:
      page.locator(".gear-counter [data-compare-open]").click()
      links=page.locator("dialog[open] .gear-amz")
      assert links.count()==3
+     assert page.locator("dialog[open] .rank-price-number").all_text_contents()==amounts[:3]
+     assert page.locator("dialog[open] .gear-kind").all_text_contents()==cards.locator(".gear-kind").all_text_contents()[:3]
      # Match destinations without navigating to affiliate links.
      for i in range(3):
       assert links.nth(i).get_attribute("href")==page.locator(".rank-item .amazon-cta").nth(i).get_attribute("href")

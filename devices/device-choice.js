@@ -1,5 +1,5 @@
-/* MULTI LAB GUIDE — device discovery + comparison, 2026-12-14.
-   Enhances already published ranking data; no live prices or test results are inferred. */
+/* MULTI LAB GUIDE — device discovery + comparison.
+   Product cards are the source of the dated reference prices. */
 (() => {
   'use strict';
   // Cloudflare serves extensionless URLs, GitHub Pages also accepts .html.
@@ -118,6 +118,22 @@
       url:card.querySelector('.amazon-cta').getAttribute('href')
     }));
     if(!records.length)return;
+    // Keep the price type, currency, source and date together, even in the narrow table.
+    // Only the full product card contains the outbound citation.
+    function compactPrice(card){
+      const price=card.querySelector('.gear-cost')?.cloneNode(true);
+      if(!price)return '';
+      price.querySelector('.gear-price-note')?.remove();
+      const source=price.querySelector('.gear-byline a');
+      if(source)source.replaceWith(source.textContent.replace(' ↗',''));
+      return price.outerHTML;
+    }
+    for(const r of records)r.price=compactPrice(r.card);
+    for(const pick of document.querySelectorAll('.gear-pick')){
+      const id=pick.querySelector('a[href^="#mlg-product-"]')?.hash.slice(1);
+      const record=records.find(r=>r.anchor===id);
+      if(record?.price)pick.querySelector('.gear-pick-actions')?.insertAdjacentHTML('afterbegin',record.price);
+    }
     const storageKey='mlg:device-compare:'+slug;
     let chosen=new Set();
     try {
@@ -132,13 +148,13 @@
     const rows=records.map((r,i)=>{
       const points=fields.filter(k=>r.spec[k]).slice(0,4)
         .map(f=>'<span>'+esc(r.spec[f])+'</span>').join('');
-      return '<li class="gear-row"><div><a class="gear-name" href="#'+esc(r.anchor)+'" data-mlg-funnel="compare-to-product-'+(i+1)+'">'+esc(r.name)+' <span>詳細 ↓</span></a><div class="gear-facts">'+points+'</div></div><div class="gear-row-actions">'+toggler(r)+toStore(r,'table')+'</div><button type="button" hidden data-compare-open data-gear-event="compare"></button></li>';
+      return '<li class="gear-row"><div><a class="gear-name" href="#'+esc(r.anchor)+'" data-mlg-funnel="compare-to-product-'+(i+1)+'">'+esc(r.name)+' <span>詳細 ↓</span></a><div class="gear-facts">'+points+'</div></div>'+r.price+'<div class="gear-row-actions">'+toggler(r)+toStore(r,'table')+'</div><button type="button" hidden data-compare-open data-gear-event="compare"></button></li>';
     }).join('');
     box.innerHTML='<div class="gear-head"><h2 id="mlg-compare-title">'+esc(config.name)+'を絞り込む</h2><a href="#ranking">詳しい仕様へ ↓</a></div>'+
       '<p>掲載仕様が条件に合う商品を表示します。2〜3件を選ぶと、違いだけを並べて比べられます。</p>'+
       '<div role="group" class="gear-presets" aria-label="絞り込み条件">'+filters.map(([label],i)=>'<button type="button" data-gear-event="filter" data-filter="'+i+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</div>'+
       '<div class="gear-counter"><span role="status"></span><button type="button" data-compare-open data-gear-event="compare" disabled>選んだ商品を比較</button><button type="button" data-clear>選択解除</button></div>'+
-      '<p class="gear-disclosure"><b>PR</b> Amazonへのリンクを含みます。販売価格・在庫はリンク先でご確認ください。</p>'+
+      '<p class="gear-disclosure"><b>PR</b> 赤字は各出典の参考価格です。「詳細」で条件と出典を確認できます。Amazonの価格・在庫はリンク先でご確認ください。</p>'+
       '<ul class="gear-rows">'+rows+'</ul><div class="gear-bottom"><button type="button" data-compare-open data-gear-event="compare" disabled>選んだ商品を比較</button></div>';
     box.setAttribute('role','region');
     box.setAttribute('aria-labelledby','mlg-compare-title');
@@ -149,7 +165,7 @@
     const dialog=document.createElement('dialog');
     dialog.className='gear gear-dialog';
     dialog.setAttribute('aria-labelledby','gear-dialog-title');
-    dialog.innerHTML='<div class="gear-head"><h2 id="gear-dialog-title">選んだ商品の比較</h2><button type="button" data-close autofocus>閉じる ×</button></div><label class="gear-diff"><input type="checkbox" checked> 異なる項目だけ表示</label><p class="gear-disclosure"><b>PR</b> 「—」は掲載情報なし。価格・在庫はAmazonで確認してください。</p><p class="gear-swipe">横にスクロールして3件を比較 →</p><div class="gear-grid-scroll" tabindex="0" role="region" aria-label="選択した商品の仕様比較"></div>';
+    dialog.innerHTML='<div class="gear-head"><h2 id="gear-dialog-title">選んだ商品の比較</h2><button type="button" data-close autofocus>閉じる ×</button></div><label class="gear-diff"><input type="checkbox" checked> 異なる項目だけ表示</label><p class="gear-disclosure"><b>PR</b> 赤字は各出典の参考価格です。Amazonの価格・在庫は購入先でご確認ください。「—」は掲載情報なし。</p><p class="gear-swipe">横にスクロールして比較 →</p><div class="gear-grid-scroll" tabindex="0" role="region" aria-label="選択した商品の仕様比較"></div>';
     document.body.append(dialog);
     function openCompare(){
       if (chosen.size<2) return;
@@ -160,6 +176,7 @@
       const body=visible.map(f=>row(f,r=>esc(r.spec[f]||'—'))).join('');
       const grid=dialog.querySelector('.gear-grid-scroll');
       grid.innerHTML='<table><thead><tr><th scope="col">商品</th>'+selected.map(r=>'<th scope="col">'+esc(r.name)+'</th>').join('')+'</tr></thead><tbody>'+
+        row('参考価格',r=>r.price||'—')+
         (body || '<tr><td colspan="'+(selected.length+1)+'">掲載仕様に違いはありません。</td></tr>')+
         row('選ぶ目安',r=>esc(r.note))+row('購入先',r=>toStore(r,'shortlist'))+'</tbody></table>';
       if(!dialog.open){grid.scrollLeft=0;dialog.showModal();}
