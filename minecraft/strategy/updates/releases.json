@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-16T01:26:52+09:00",
+  "reviewed": "2026-12-16T02:26:36+09:00",
   "feature": {
     "name": "ディープ・フリーズ",
     "english": "Deep Freeze",
@@ -12,6 +12,20 @@
     "announcement": "https://www.minecraft.net/ja-jp/article/play-deep-freeze-jp"
   },
   "releases": [
+    {
+      "channel": "bedrock",
+      "date": "2026-12-15",
+      "version": "26.71",
+      "summary": "コンポスターが満杯になっても骨粉ができない不具合と、Nintendo Switchで歩くときにカメラの動きが遅れる問題を修正。機種ごとに承認され次第、順次配信されます。",
+      "source": "https://feedback.minecraft.net/hc/en-us/articles/51139845580557-Minecraft-Bedrock-Edition-26-71-Hotfix-Changelog",
+      "details": [
+        "エンドポータルでオーバーワールドに戻ると、ラージチェストが小さなチェストに見えたままになる問題を修正。",
+        "Nintendo Switchでフレンド情報の取得時に画面が一瞬カクつく問題を修正。",
+        "ワールドやサーバーへの参加に失敗したり接続が切れたりした後、メニューに戻るとゲームが落ちることがある問題を修正。",
+        "マーケットプレイスのテンプレートからワールドを作った際にリソースパックが有効にならない問題と、アカウント連携時に「Podzol」エラーでオフラインサインインに失敗する問題を修正。",
+        "プレイしていたワールドに戻りやすくなる新しいメインメニューは段階的に導入されるため、更新直後は従来の表示のままの場合があります。"
+      ]
+    },
     {
       "channel": "java-test",
       "date": "2026-12-15",
