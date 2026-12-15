@@ -1,14 +1,12 @@
 const fs=require('node:fs');
 const path=require('node:path');
-const vm=require('node:vm');
 const assert=require('node:assert/strict');
 const root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const code=read('worker/affiliate-analytics.js');
 assert.ok(code.includes('export default {'),'Worker export missing');
-const context=vm.createContext({Request,Response,Headers,URL,URLSearchParams,TextEncoder,crypto:require('node:crypto').webcrypto,console});
-vm.runInContext(code.replace('export default {','globalThis.__worker = {'),context,{timeout:3000});
-const handler=context.__worker;
+// Load the same ES module graph as Workers, including imported route handlers.
+let handler;
 const env={ASSETS:{fetch:async()=>new Response('public page asset',{status:200,headers:{'content-type':'text/plain'}})}};
 async function test(pathname,expectedStatus){
  const r=await handler.fetch(new Request('https://mlabg.com'+pathname),env,{});
@@ -16,6 +14,9 @@ async function test(pathname,expectedStatus){
  assert.ok(!r.headers.get('location')?.includes('/items/view'),'Old links should not redirect to viewer');
 }
 (async()=>{
+ handler=(await import('../worker/affiliate-analytics.js')).default;
+ assert.equal(typeof handler.fetch,'function');
+ await test('/api/guide-years?ids=invalid',400);
  await test('/minecraft/strategy/items/detail/stone',200);
  await test('/minecraft/strategy/items/detail/stone.html',200);
  await test('/minecraft/strategy/items/detail/diamond_sword',200);
