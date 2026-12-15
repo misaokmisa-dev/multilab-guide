@@ -1,0 +1,197 @@
+{
+  "name": "MLG｜マイクラ更新通知",
+  "nodes": [
+    {
+      "name": "まずは手動で試す",
+      "id": "0801ea1f-66b3-5bc8-a2be-dfef0c180f67",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "練習データ",
+      "id": "1474a8b4-8ca4-5bcd-9681-51bab176e8d7",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const data = [\n  {\n    \"channel\": \"java\",\n    \"version\": \"サンプル\",\n    \"source\": \"https://www.minecraft.net/ja-jp/\"\n  },\n  {\n    \"channel\": \"java-test\",\n    \"version\": \"RC\",\n    \"source\": \"https://www.minecraft.net/ja-jp/\"\n  }\n];\nreturn [{json:{releases:data,_practice:true}}];"
+      }
+    },
+    {
+      "name": "定期実行",
+      "id": "b16d383b-c074-5c4f-8ccd-076fe0d46c25",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        230
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "取得先を設定",
+      "id": "bd0f1d52-17bf-5c75-9e73-d8744a8052c8",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        230
+      ],
+      "parameters": {
+        "url": "https://mlabg.com/minecraft/strategy/updates/releases.json",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "name": "集計と条件設定",
+      "id": "92733d44-54ae-5dbc-b38b-81f8b229ec54",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        80
+      ],
+      "parameters": {
+        "jsCode": "const rows=$input.all().map(i=>i.json);\nconst practice=rows[0]?._practice===true;\nconst line=v=>String(v??'').replace(/[\\r\\n\\t]+/g,' ').replace(/@/g,'＠').trim().slice(0,180);\nconst result=x=>[{json:{...x,practice}}];\n\nconst channels=['java','bedrock'],releases=rows[0].releases;\nif(!Array.isArray(releases))throw Error('配信データの形式を確認してください');\nconst entries=releases.filter(r=>channels.includes(r.channel)&&r.version&&/^https:\\/\\/(?:www\\.minecraft\\.net|feedback\\.minecraft\\.net)\\//.test(r.source));\nif(!entries.length)throw Error('対象版が見つかりません');\nconst key=r=>r.channel+'-'+r.version,cache=practice?{seen:[]}:$getWorkflowStaticData('global');\nconst delta=cache.seen?entries.slice(0,200).filter(r=>!cache.seen.includes(key(r))):[];\ncache.seen=entries.map(key).slice(0,200);\nif(!delta.length)return result({baseline:true});\nreturn result({message:delta.slice(0,6).map(r=>(r.channel==='java'?'Java版 ':'統合版 ')+line(r.version)+' '+line(r.source)).join('\\n')+'\\nhttps://mlabg.com/minecraft/strategy/updates/'});\n"
+      }
+    },
+    {
+      "name": "練習時は送らない",
+      "id": "527e360e-c12d-5455-bb81-eb558be46027",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        80
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().filter(i=>i.json.practice===false && i.json.message).map(i=>({json:{message:String(i.json.message).replace(/@/g,'＠').slice(0,1800)}}));"
+      }
+    },
+    {
+      "name": "Discord通知を設定",
+      "id": "5fc85fe4-91ff-523c-a0c9-88f3650ffbb0",
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        1090,
+        80
+      ],
+      "parameters": {
+        "authentication": "webhook",
+        "content": "={{ $json.message }}",
+        "options": {}
+      },
+      "disabled": true
+    },
+    {
+      "name": "使い方",
+      "id": "cbf09f73-53bc-568a-8e30-52befc2f943a",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -10,
+        -345
+      ],
+      "parameters": {
+        "width": 970,
+        "height": 280,
+        "content": "## マイクラ更新通知\n取得先は当サイトの更新履歴です。Java版だけなら channels を ['java'] に、統合版だけなら ['bedrock'] に変更します。\n\n当サイトの掲載後に反映されます。同一バージョンへの追記は通知対象外です。配信日と対応機種はリンク先の公式記事で確認してください。\n\n通知は初期状態で無効。接続先の認証情報を設定し、内容を確認してから有効にしてください。\n\n[手順を見る](https://mlabg.com/ai/automation/minecraft/)"
+      }
+    }
+  ],
+  "connections": {
+    "定期実行": {
+      "main": [
+        [
+          {
+            "node": "取得先を設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "まずは手動で試す": {
+      "main": [
+        [
+          {
+            "node": "練習データ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "練習データ": {
+      "main": [
+        [
+          {
+            "node": "集計と条件設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "取得先を設定": {
+      "main": [
+        [
+          {
+            "node": "集計と条件設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "集計と条件設定": {
+      "main": [
+        [
+          {
+            "node": "練習時は送らない",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "練習時は送らない": {
+      "main": [
+        [
+          {
+            "node": "Discord通知を設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Tokyo",
+    "saveDataSuccessExecution": "all"
+  }
+}

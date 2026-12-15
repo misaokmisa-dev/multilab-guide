@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>広告クリックと承認報酬の比較｜MULTI LAB GUIDE</title>
+<link rel="stylesheet" href="/ai/lab.css?v=1"><script src="/admin/lab-report.js?v=1" defer></script></head>
+<body class="workbench"><div role="main" class="ailab"><h1>広告クリックと承認報酬</h1>
+<p>月の目標は承認報酬50,000円。ASP管理画面の同じ期間の数字を入力してください。30日間の目安は各分野100クリックです。</p>
+<section class="paper stack"><h2>1クリック当たりの承認報酬を比較</h2>
+<p class="note">各社で区別できる範囲だけ集計します。通常の公式リンク、サイト内の移動、自己購入は除きます。報酬は円換算して入力してください。集計が重なる案件はどちらか一方に含めます。</p>
+<div class="stack" id="segments"></div><div id="totals" class="result-ai stack" role="status"></div>
+<button class="btn" id="save">集計をCSVで保存</button>
+<p>入力金額はブラウザ内のみで計算し、再読み込みすると消去されます。承認待ちが多い段階で順位を決めないでください。</p></section>
+<section class="paper stack"><h2>参考値　サイト側の過去30日間</h2>
+<p>任意です。サイトの管理用トークンを設定済みの場合に使えます。トークンはこのサイトの集計APIへの認証にのみ使用し、保存しません。ASPのパスワードは入力しないでください。</p>
+<label>サイトの管理用トークン<input id="key" type="password" autocomplete="off" spellcheck="false"></label>
+<button class="btn white" id="load">アクセス・クリックを取得</button><p id="state" role="status"></p>
+<div id="traffic" class="stack"></div><p class="note">推計サンプルの上位5,000行が対象です。閲覧・クリックは延べ回数で、ASPの成果や承認を示すものではありません。PC比較ページなどへ移動した後の収益は元のページに自動帰属しません。</p>
+</section></div></body></html>

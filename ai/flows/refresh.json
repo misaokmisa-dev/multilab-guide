@@ -1,0 +1,145 @@
+{
+  "name": "MLG｜記事の見直しリスト",
+  "nodes": [
+    {
+      "name": "まずは手動で試す",
+      "id": "aab24825-82e8-5de0-b043-e6af775d1ff9",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "練習データ",
+      "id": "da7fb870-096c-560a-94e6-676abeb09932",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const data = [\n  {\n    \"title\": \"料金ガイド\",\n    \"link\": \"https://example.org/post/1\",\n    \"pubDate\": \"2024-01-01T09:00:00Z\"\n  },\n  {\n    \"title\": \"設定手順\",\n    \"link\": \"https://example.org/post/2\",\n    \"pubDate\": \"2024-01-01T09:00:00Z\"\n  }\n];\nreturn data.map(json=>({json:{...json,_practice:true}}));"
+      }
+    },
+    {
+      "name": "定期実行",
+      "id": "4c9975f6-36d1-56f2-afa9-953017815d0d",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        230
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "配信元を設定",
+      "id": "21cf331d-c4b4-5d51-8c8c-a7ee68fdba52",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        260,
+        230
+      ],
+      "parameters": {
+        "url": "https://example.invalid/blog.xml",
+        "options": {}
+      }
+    },
+    {
+      "name": "集計と条件設定",
+      "id": "25fa3bbc-dd4d-5250-83c5-a7e4b01758d2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        80
+      ],
+      "parameters": {
+        "jsCode": "const rows=$input.all().map(i=>i.json);\nconst practice=rows[0]?._practice===true;\nconst line=v=>String(v??'').replace(/[\\r\\n\\t]+/g,' ').replace(/@/g,'＠').trim().slice(0,180);\nconst result=x=>[{json:{...x,practice}}];\n\nconst after=90;\nconst items=rows.map(r=>({title:line(r.title),url:line(r.link),age:Math.floor((Date.now()-Date.parse(r.isoDate||r.pubDate||r.published))/86400000)})).filter(r=>r.age>=after).sort((a,b)=>b.age-a.age);\nreturn result({count:items.length,items});\n"
+      }
+    },
+    {
+      "name": "使い方",
+      "id": "76936162-cbb0-5541-a172-4f9661fc35ca",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -10,
+        -345
+      ],
+      "parameters": {
+        "width": 970,
+        "height": 280,
+        "content": "## 記事の見直しリスト\n「配信元を設定」に自分のブログのRSSを指定。after を見直しまでの日数に変更します。実行後に一覧の古い順から開き、元の情報と照合します。\n\n対象はフィードに含まれる記事のみ。最終更新日や記載内容の真偽は判定しません。最新記事だけ配信するブログでは対象が0件になる場合があります。\n\n\n\n[手順を見る](https://mlabg.com/ai/automation/refresh/)"
+      }
+    }
+  ],
+  "connections": {
+    "定期実行": {
+      "main": [
+        [
+          {
+            "node": "配信元を設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "まずは手動で試す": {
+      "main": [
+        [
+          {
+            "node": "練習データ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "練習データ": {
+      "main": [
+        [
+          {
+            "node": "集計と条件設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "配信元を設定": {
+      "main": [
+        [
+          {
+            "node": "集計と条件設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Tokyo",
+    "saveDataSuccessExecution": "all"
+  }
+}

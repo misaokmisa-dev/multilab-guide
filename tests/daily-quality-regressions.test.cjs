@@ -365,10 +365,13 @@ test("Minecraft tool directory labels all seven tools and numbers the six core t
 
 test("Minecraft MOD server availability note is checked against the current official status",()=>{
  const page=read("minecraft/mods/index.html");
- assert.ok(page.includes("2026年12月9日確認"));
- assert.ok(page.includes("ConoHa for GAMEは新規受付を一時停止中"));
- assert.ok(page.includes("空きが非常に少ない状況です"));
- assert.ok(page.includes("新規申込みを受け付けられない場合"));
+ const guide=read("minecraft/server-guide/index.html");
+ assert.ok(page.includes("2026年12月15日確認"));
+ assert.ok(page.includes("ConoHa for GAMEとXServer VPS for Gameは新規受付を一時停止"));
+ assert.ok(page.includes('href="/minecraft/server-guide/"'));
+ assert.ok(guide.includes("https://game.conoha.jp/ems/")&&guide.includes("view_id=20182"));
+ assert.ok(guide.includes("既存契約者はサーバーの追加が可能"));
+ assert.ok(!page.includes("空きが非常に少ない状況です"));
  assert.ok(!page.includes("2026年11月6日確認"));
 });
 

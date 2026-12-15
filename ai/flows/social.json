@@ -1,0 +1,196 @@
+{
+  "name": "MLG｜SNSの企画メモ",
+  "nodes": [
+    {
+      "name": "まずは手動で試す",
+      "id": "a565be91-ff54-5374-aa26-79fb8e30698b",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "練習データ",
+      "id": "a1e6664a-603e-55fe-905c-62b39feabaa9",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const data = [\n  {\n    \"title\": \"新しい配信機能\",\n    \"link\": \"https://example.org/post/1\",\n    \"pubDate\": \"2024-01-01T09:00:00Z\"\n  },\n  {\n    \"title\": \"予約投稿の変更\",\n    \"link\": \"https://example.org/post/2\",\n    \"pubDate\": \"2024-01-01T09:00:00Z\"\n  }\n];\nreturn data.map(json=>({json:{...json,_practice:true}}));"
+      }
+    },
+    {
+      "name": "定期実行",
+      "id": "42ad99d4-b311-545c-84f5-75727453d0da",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        230
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "配信元を設定",
+      "id": "e05f967d-930d-5eb2-beaf-90e8e929818a",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        260,
+        230
+      ],
+      "parameters": {
+        "url": "https://example.invalid/news.xml",
+        "options": {}
+      }
+    },
+    {
+      "name": "集計と条件設定",
+      "id": "b17884f2-7376-51b6-aaab-479155029da8",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        80
+      ],
+      "parameters": {
+        "jsCode": "const rows=$input.all().map(i=>i.json);\nconst practice=rows[0]?._practice===true;\nconst line=v=>String(v??'').replace(/[\\r\\n\\t]+/g,' ').replace(/@/g,'＠').trim().slice(0,180);\nconst result=x=>[{json:{...x,practice}}];\n\nconst ideas=rows.filter(r=>r.title&&r.link).slice(0,5).map((r,i)=>({source:line(r.link),title:line(r.title),question:['初めて使う人が最初に確認することは？','以前と比べて変わった点は？','試す前に知りたい注意点は？'][i%3]}));\nreturn ideas.length?result({ideas,message:ideas.map(x=>x.title+'｜'+x.question+' '+x.source).join('\\n')}):[];\n"
+      }
+    },
+    {
+      "name": "練習時は送らない",
+      "id": "cb2a59aa-2ccf-51b2-a330-a4b310d960bd",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        80
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().filter(i=>i.json.practice===false && i.json.message).map(i=>({json:{message:String(i.json.message).replace(/@/g,'＠').slice(0,1800)}}));"
+      }
+    },
+    {
+      "name": "Discord通知を設定",
+      "id": "b61187d9-ec13-5798-bb1a-22c0b52c3386",
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        1090,
+        80
+      ],
+      "parameters": {
+        "authentication": "webhook",
+        "content": "={{ $json.message }}",
+        "options": {}
+      },
+      "disabled": true
+    },
+    {
+      "name": "使い方",
+      "id": "a55cc734-9596-567f-a0b8-b169b6b88feb",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -10,
+        -345
+      ],
+      "parameters": {
+        "width": 970,
+        "height": 280,
+        "content": "## SNSの企画メモ\n「配信元を設定」に購読したいブログのRSS URLを入力。「集計と条件設定」の質問文を自分の発信ジャンルに合わせて編集します。\n\n原文は引用せず、自分で一次情報を確認してから投稿してください。自動投稿や生成AIへの送信はありません。\n\n通知は初期状態で無効。接続先の認証情報を設定し、内容を確認してから有効にしてください。\n\n[手順を見る](https://mlabg.com/ai/automation/social/)"
+      }
+    }
+  ],
+  "connections": {
+    "定期実行": {
+      "main": [
+        [
+          {
+            "node": "配信元を設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "まずは手動で試す": {
+      "main": [
+        [
+          {
+            "node": "練習データ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "練習データ": {
+      "main": [
+        [
+          {
+            "node": "集計と条件設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "配信元を設定": {
+      "main": [
+        [
+          {
+            "node": "集計と条件設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "集計と条件設定": {
+      "main": [
+        [
+          {
+            "node": "練習時は送らない",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "練習時は送らない": {
+      "main": [
+        [
+          {
+            "node": "Discord通知を設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Tokyo",
+    "saveDataSuccessExecution": "all"
+  }
+}

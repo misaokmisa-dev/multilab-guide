@@ -13,9 +13,6 @@
   const stepLabel = document.getElementById('step-label');
   const restart = document.getElementById('restart');
   const offer = document.getElementById('offer-link');
-  const fallbackUrl = 'https://game.conoha.jp/function/minecraft/';
-  const affiliateUrl = typeof window.AFFILIATE_URL === 'string' ? window.AFFILIATE_URL.trim() : '';
-  const hasAffiliate = /^https:\/\//i.test(affiliateUrl);
   const linkState = document.getElementById('link-state');
   let current = 0;
   let started = false;
@@ -69,16 +66,11 @@
       long: '3か月以上なら長期割引パスも候補。ただし前払いと途中解約の条件を確認してください。'
     };
     document.getElementById('result-duration').textContent = durationInfo[duration];
-    if (hasAffiliate) {
-      offer.href = affiliateUrl;
-      offer.rel = 'noopener noreferrer sponsored';
-      linkState.textContent = 'PR：このリンクから申し込むと当サイトが報酬を受け取る場合があります。最新料金・条件はリンク先でご確認ください。';
-      document.getElementById('ad-notice').hidden = false;
-    } else {
-      offer.href = fallbackUrl;
-      offer.rel = 'noopener noreferrer';
-      linkState.textContent = '現在は公式サイトへの通常リンクです。広告提携後に必要な表示とともに切り替えます。';
-    }
+    const filters = new URLSearchParams({
+      edition, addons: mods === 'none' ? 'none' : 'mod'
+    });
+    offer.href = '/minecraft/server-guide/?' + filters;
+    linkState.textContent = '診断したエディションと追加要素の条件を引き継いで、無料の方法や各社の候補を確認できます。';
     quiz.hidden = true;
     result.hidden = false;
     setProgress(100, '診断完了');
@@ -101,7 +93,7 @@
   restart.addEventListener('click', () => {
     quiz.reset(); result.hidden = true; quiz.hidden = false; started = false; showStep(0, true); metric('diagnosis_restart');
   });
-  offer.addEventListener('click', () => metric('offer_click', { sponsored: hasAffiliate }));
+  offer.addEventListener('click', () => metric('server_options_click', { sponsored: false }));
   const sticky = document.getElementById('mobile-action');
   const hero = document.getElementById('diagnosis');
   if (sticky && hero && 'IntersectionObserver' in window) {

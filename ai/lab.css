@@ -1,0 +1,112 @@
+:root{--navy:#112545;--cobalt:#144dda;--mist:#eef4ff;--sky:#70dfff;--lemon:#d8ff61;--border:#d7e0ef;--gap:clamp(16px,2.6vw,30px)}
+.ailab,.ailab *,.ai-promo,.ai-promo *{box-sizing:border-box}
+body.ai-page.mlg-playroom{background-color:#f4f6fa!important}
+.ailab,.ai-promo{font:500 16px/1.78 system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;color:var(--navy);overflow-wrap:anywhere;text-align:left}
+.ailab{width:min(1080px,92%);margin:0 auto;padding-bottom:52px}
+.ailab :is(h1,h2,h3,p,ul,ol,figure,dl,dd,pre){margin:0}
+.ailab :is(h1,h2,h3){font-weight:840;line-height:1.4;letter-spacing:-.035em;text-wrap:pretty;color:inherit}
+.ailab h1{font-size:clamp(1.65rem,3.1vw,2.65rem)}
+.ailab h2{font-size:clamp(1.25rem,2.4vw,1.7rem)}
+.ailab h3{font-size:1.12rem}
+.ailab a{color:#114cbf;text-underline-offset:3px;font-weight:700}
+.ailab li+li{margin-top:.5em}
+.ailab :is(ol,ul){padding-left:1.45em}
+.ailab :is(input,select,textarea,button){font:inherit;max-width:100%;color:inherit}
+.ailab :is(input,select,textarea){display:block;border:1.5px solid #99abc6;border-radius:10px;padding:10px 12px;width:100%;background:#fff;min-height:48px}
+.ailab :is(textarea,pre){white-space:pre-wrap;overflow:auto;font-size:.93rem;line-height:1.65;word-break:break-word}
+.ailab textarea{resize:vertical}
+.ailab pre{background:#132843;color:#f6fbff;padding:18px;border-radius:12px;max-height:340px}
+.ailab button{cursor:pointer}
+.ailab [hidden]{display:none!important}
+.ailab :focus-visible,.ai-promo:focus-visible{outline:3px solid #006ee9;outline-offset:4px;box-shadow:0 0 0 4px white}
+.ailab label{display:block;font-weight:720;min-width:0;font-size:.92rem}
+.ailab label :is(input,select,textarea){font-size:1rem;font-weight:500;margin-top:5px}
+.ailab input[type=file]{border:1.5px dashed #6395dc;background:#f3f8ff;padding:14px;cursor:pointer;font-weight:550}
+.ailab input::file-selector-button{cursor:pointer;color:#0645c0;font:inherit;font-weight:750;background:white;padding:7px 11px;border-radius:7px;border:1px solid #9bb6d7;margin-right:10px}
+.ailab .crumb,.ailab .row,.ailab .filter,.ailab .links,.ai-promo{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ailab .crumb{margin:20px 0;font-size:.86rem;line-height:1.4;color:#526078}
+.ailab .crumb a{color:#384964;text-decoration:none}
+.ailab .crumb a:hover{text-decoration:underline}
+.ailab .hero-ai{display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;background:linear-gradient(110deg,#09295f,#124ebf 75%,#1263ea);padding:clamp(22px,4vw,48px);border-radius:26px;color:white;overflow:hidden;gap:1rem;box-shadow:0 5px 0 #0c2b60}
+.ailab .hero-ai:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffffff40 1px,transparent 1.5px) 0 0/18px 18px;mask-image:linear-gradient(90deg,transparent 30%,black);z-index:-1}
+.ailab .hero-ai>div{max-width:650px}
+.ailab .hero-ai h1{color:white;letter-spacing:-.035em;margin:.15em 0 .28em}
+.ailab .hero-ai p{color:#ecf6ff;line-height:1.7;font-weight:550;max-width:36em}
+.ailab .hero-ai img{width:35%;max-width:342px;flex:none;align-self:center;height:auto;margin:-28px -16px -28px 0}
+.ailab .hero-ai.big h1{font-size:clamp(2rem,4.6vw,3.55rem)}
+.ailab .flag{font-size:.8rem;color:var(--lemon);font-weight:820;letter-spacing:.1em}
+.ailab .hero-ai .row{margin-top:20px}
+.ailab .chip,.ailab .btn,.ai-promo .open-ai{display:inline-flex;align-items:center;justify-content:center;text-align:center;font:inherit;font-size:.96rem;line-height:1.5;text-decoration:none;font-weight:750;padding:11px 18px;border-radius:12px;min-height:46px;background:var(--cobalt);color:white;border:0;box-shadow:0 3px 0 #082779;transition:transform .16s}
+.ailab .btn.lime,.ai-promo .open-ai{color:#122c44;background:var(--lemon);box-shadow:0 3px 0 #87ad23}
+.ailab .btn.white,.ailab .chip{background:white;color:#1444a7;border:1px solid #b3c6e7;box-shadow:none}
+.ailab .chip{border-radius:30px;padding:8px 16px;min-height:42px}
+.ailab .chip[aria-pressed=true]{color:white;background:#112a56;border-color:#112a56}
+.ailab :is(.chip,.btn):hover{transform:translateY(-2px);filter:brightness(1.06)}
+.ailab :is(.part,.paper,.banner){margin-top:var(--gap)}
+.ailab .part>h2{margin-bottom:15px}
+.ailab :is(.paper,.tile,.banner){background:#fff;border-radius:20px;border:1px solid var(--border);box-shadow:0 3px 0 #152f630b;padding:clamp(18px,2.5vw,28px)}
+.ailab .paper :is(p,h3,ul,ol,.row,.links,textarea,.filter,pre):not(:first-child),.ailab .stack>*+*{margin-top:14px}
+.ailab .note,.ailab small{font-size:.89rem;color:#52627c;line-height:1.65}
+.ailab .status{font-size:.86rem;background:#e9faf5;color:#065a46;padding:8px 14px;border-radius:12px}
+.ailab .notice{background:#fff7df;padding:14px 18px;border-radius:14px;color:#70470c}
+.ailab .grid,.ailab .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ailab .grid.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ailab .tile{display:flex;flex-direction:column;gap:11px;position:relative;text-decoration:none;color:var(--navy);font-weight:500;transition:transform .17s,box-shadow .17s}
+.ailab .tile:hover{transform:translateY(-3px);border-color:#6c91de;box-shadow:0 7px 18px #26479015}
+.ailab .tile p{color:#475975;font-size:.95rem}
+.ailab .tile .go{margin-top:auto;color:#124ac8;font-size:.93rem;font-weight:780}
+.ailab .marker{width:50px;height:49px;border-radius:15px;color:#093e98;background:#dbe9ff;display:grid;place-items:center}
+.ailab .marker svg{width:28px;height:28px;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke:currentColor}
+.ailab .tile:nth-child(3n+2) .marker{background:#cdf7e7;color:#006b50}
+.ailab .tile:nth-child(3n+3) .marker{background:#ffeabf;color:#914112}
+.ailab .tag{display:inline-block;padding:4px 10px;border-radius:7px;background:#eaf2ff;color:#214ba3;font-weight:720;font-size:.81rem;align-self:flex-start}
+.ailab .banner{display:flex;gap:20px;align-items:center;justify-content:space-between;background:#e6f0ff}
+.ailab .banner .btn{flex:none}
+.ailab .banner p{font-size:.93rem;max-width:46em;margin-top:6px}
+.ailab .filter{margin-bottom:18px}
+.ailab .filter input{width:260px;max-width:100%}
+.ailab iframe{border:0;display:block;width:100%;height:640px;min-width:0}
+.ailab .frame-wrap{margin:var(--gap) auto 0;border-radius:20px;overflow:hidden;box-shadow:0 2px 0 var(--border);border:1px solid var(--border);background:white}
+body.workbench{margin:0;background:white}
+.workbench .ailab{width:auto;padding:clamp(16px,2.6vw,32px);min-width:0}
+.ailab .result-ai{background:#edf4ff;border:1px solid #c7dafb;padding:clamp(16px,2vw,26px);border-radius:16px}
+.ailab .result-ai strong.big{display:block;font-size:clamp(1.35rem,3vw,2rem);line-height:1.45;color:#1046b4}
+.ailab .result-ai p{line-height:1.75}
+.ailab .result-ai p+p{margin-top:9px}
+.ailab .stat{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(176px,100%),1fr))}
+.ailab .stat div{padding:13px;border:1px solid #d4e1f6;background:white;border-radius:13px;font-size:.85rem}
+.ailab .stat b{display:block;font-size:1.3rem}
+.ailab .result-ai:focus{outline:none}
+.ailab .error{color:#9c2415;background:#fff0e9;padding:10px;border-radius:10px}
+.ailab .row .chip{min-height:42px}
+.ailab .links a{margin-right:8px;font-size:.95rem}
+.ailab .links a[target=_blank]:after{content:" ↗";font-size:.86em}
+.ailab .steps{list-style:none;padding:0;counter-reset:step}
+.ailab .steps li{position:relative;padding:7px 0 8px 46px;counter-increment:step}
+.ailab .steps li:before{content:counter(step);position:absolute;top:6px;left:0;display:grid;place-items:center;border-radius:12px;width:34px;height:34px;font-weight:800;background:#e4edff;color:#1343a4}
+.ailab .as-slot{margin-top:32px}
+.ai-foot{text-align:center;padding:28px 3% 44px;background:#fff}
+.ai-foot a{margin:0 10px;color:#253956;text-decoration:underline;display:inline-block;padding:6px}
+.ai-promo{margin:24px auto;width:min(1080px,92%);padding:17px 22px;background:linear-gradient(110deg,#0d2b60,#114fc5);color:white!important;border-radius:18px;text-decoration:none!important;gap:12px 22px;justify-content:space-between;box-shadow:0 4px 0 #0b2756}
+.ai-promo strong{color:white;font-size:1.15rem;font-weight:820}
+.ai-promo small{display:block;color:#e0edff;font-size:.92rem}
+.ai-promo:hover .open-ai{transform:translateY(-2px)}
+@media(max-width:900px){.ailab .grid.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+.ailab .grid,.ailab .grid.wide,.ailab .fields{grid-template-columns:minmax(0,1fr);gap:13px}
+.ailab .hero-ai{border-radius:19px;display:block;padding:21px}
+.ailab .hero-ai img{display:none}
+.ailab .hero-ai.big img{display:block;position:absolute;top:19px;right:13px;width:22%;margin:0}
+.ailab .hero-ai.big h1{max-width:78%;font-size:clamp(1.45rem,6.3vw,2.1rem)}
+.ailab .hero-ai p{font-size:.94rem}
+.ailab .banner{align-items:flex-start;flex-direction:column}
+.ailab .tile{gap:7px}
+.ailab .filter input{width:100%}
+.ailab .filter,.ailab .row{gap:8px}
+.ailab .chip{padding:8px 12px;font-size:.9rem}
+.ailab .crumb{margin:14px 0}
+.ai-promo{padding:16px;gap:10px}
+.ailab :is(.row,.banner) .btn{max-width:100%;padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){.ailab *{transition:none!important}}
+.ailab.stack>*+*,.ailab .stack>*+*{margin-top:16px}.ailab .fields+label,.ailab label+button,.ailab .paper>label,.ailab #choice{margin-top:16px}.ailab .fields>label{margin:0}.ailab .fields p[role=status]:empty{display:none}.ailab .fields>label:has(input[type=file]){grid-row:1}.ailab .fields>p[role=status]{grid-column:1/-1}.ailab iframe:focus{outline-offset:-3px}.ai-page .skip:focus{position:fixed!important;clip-path:none!important;width:auto!important;height:auto!important;padding:8px!important}@media(max-width:680px){.ailab .fields>label:has(input[type=file]){grid-row:auto}.hero-ai.big .row .btn{font-size:.88rem;padding:10px}}

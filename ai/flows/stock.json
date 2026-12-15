@@ -1,0 +1,197 @@
+{
+  "name": "MLG｜価格・在庫の変化",
+  "nodes": [
+    {
+      "name": "まずは手動で試す",
+      "id": "eca232e9-6ec2-5d5c-8ee9-62675bb28cfb",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "練習データ",
+      "id": "58c86674-4db8-5280-a46c-4fd1b846349d",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const data = [\n  {\n    \"id\": \"bag-1\",\n    \"price\": 3200,\n    \"inStock\": true\n  }\n];\nreturn data.map(json=>({json:{...json,_practice:true}}));"
+      }
+    },
+    {
+      "name": "定期実行",
+      "id": "a3a094fe-2317-5dbc-9bdf-bacefedd532a",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        230
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "取得先を設定",
+      "id": "7901eb3a-c84a-5c82-be23-32b51b369d91",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        230
+      ],
+      "parameters": {
+        "url": "https://example.invalid/product.json",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "name": "集計と条件設定",
+      "id": "f7277d1d-a728-507b-a9c4-9c6f95785a4e",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        80
+      ],
+      "parameters": {
+        "jsCode": "const rows=$input.all().map(i=>i.json);\nconst practice=rows[0]?._practice===true;\nconst line=v=>String(v??'').replace(/[\\r\\n\\t]+/g,' ').replace(/@/g,'＠').trim().slice(0,180);\nconst result=x=>[{json:{...x,practice}}];\n\nconst p=rows[0],id=line(p.id);\nif(!id||typeof p.price!=='number'||!Number.isFinite(p.price)||p.price<0||typeof p.inStock!=='boolean')throw Error('id / price（数値） / inStock（真偽値）を確認してください');\nconst cache=practice?{product:{id,price:3600,inStock:false}}:$getWorkflowStaticData('global');\nconst prev=cache.product;\ncache.product={id,price:p.price,inStock:p.inStock};\nif(!prev||prev.id!==id)return result({baseline:true,product:cache.product});\nconst msgs=[];\nif(prev.price!==p.price)msgs.push(prev.price+'円 → '+p.price+'円');\nif(prev.inStock!==p.inStock)msgs.push(p.inStock?'再入荷':'在庫切れ');\nreturn msgs.length?result({message:id+' '+msgs.join(' / ')}):[];\n"
+      }
+    },
+    {
+      "name": "練習時は送らない",
+      "id": "421dce15-e5dc-5dcf-8468-7d334fb82734",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        80
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().filter(i=>i.json.practice===false && i.json.message).map(i=>({json:{message:String(i.json.message).replace(/@/g,'＠').slice(0,1800)}}));"
+      }
+    },
+    {
+      "name": "Discord通知を設定",
+      "id": "6a67bca1-f9b2-5226-91a7-88d7c5651a45",
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        1090,
+        80
+      ],
+      "parameters": {
+        "authentication": "webhook",
+        "content": "={{ $json.message }}",
+        "options": {}
+      },
+      "disabled": true
+    },
+    {
+      "name": "使い方",
+      "id": "788a85af-75de-5d64-9b3b-1d2f7e5c74e2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -10,
+        -345
+      ],
+      "parameters": {
+        "width": 970,
+        "height": 280,
+        "content": "## 価格・在庫の変化\n「取得先を設定」に1商品分のJSONを返す許諾済みのURLを指定。形式は {\"id\":\"bag-1\",\"price\":3200,\"inStock\":true} です。価格は円、在庫は真偽値にします。\n\nHTMLページやAmazon商品URLは対象外。APIの利用条件とリクエスト上限を確認してください。自動購入は行いません。\n\n通知は初期状態で無効。接続先の認証情報を設定し、内容を確認してから有効にしてください。\n\n[手順を見る](https://mlabg.com/ai/automation/stock/)"
+      }
+    }
+  ],
+  "connections": {
+    "定期実行": {
+      "main": [
+        [
+          {
+            "node": "取得先を設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "まずは手動で試す": {
+      "main": [
+        [
+          {
+            "node": "練習データ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "練習データ": {
+      "main": [
+        [
+          {
+            "node": "集計と条件設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "取得先を設定": {
+      "main": [
+        [
+          {
+            "node": "集計と条件設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "集計と条件設定": {
+      "main": [
+        [
+          {
+            "node": "練習時は送らない",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "練習時は送らない": {
+      "main": [
+        [
+          {
+            "node": "Discord通知を設定",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Tokyo",
+    "saveDataSuccessExecution": "all"
+  }
+}

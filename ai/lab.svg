@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" fill="none" stroke="#0b2755" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="f" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a3ddff"/></linearGradient>
+<linearGradient id="m" x2=".3" y2="1"><stop stop-color="#efffa3"/><stop offset="1" stop-color="#9feb36"/></linearGradient>
+<g id="stack"><path fill="#56aaff" d="M76 144l121-58 122 58v29L197 233 76 173Z"/><path fill="url(#f)" d="M76 144l121-58 122 58-122 60Z"/><path d="M197 204v29M92 161l45 22"/><path d="M267 181l32-15" stroke="#daff65" stroke-width="7"/></g>
+<path id="spark" d="M0-18Q2-2 16 0 2 3 0 18-3 3-16 0-3-2 0-18Z" fill="#dcff64" stroke-width="3"/>
+</defs>
+<ellipse cx="208" cy="242" rx="140" ry="31" fill="#0d337e" opacity=".57" stroke="none"/>
+<path d="M51 146v67l62 32 78-37M298 233l66-35v-45" stroke-width="14"/><path d="M51 146v67l62 32 78-37M298 233l66-35v-45" stroke="#88f2ff" stroke-width="5"/>
+<use href="#stack" y="32"/><use href="#stack" y="-10"/>
+<path fill="url(#m)" d="m121 122 76-37 76 37-76 38Z"/>
+<g transform="translate(67 28) rotate(-6 66 44)"><rect y="9" width="125" height="89" rx="17" fill="#526afd"/><rect width="125" height="89" rx="17" fill="url(#f)"/><path d="M2 23h121"/><path d="M14 13h2m9 0h2m9 0h2" stroke="#1757dd"/><path d="m47 42-16 14 16 13m32-27 16 14-16 13m-12-33-9 39" stroke="#0e42ae" stroke-width="7"/></g>
+<g transform="translate(222 45) rotate(8 64 46)"><rect y="10" width="104" height="91" rx="20" fill="#149ba9"/><rect width="104" height="91" rx="20" fill="url(#m)"/><path d="M27 30h12l22 30h14M27 60h13l21-30h14"/><g fill="#fff"><circle cx="25" cy="30" r="9"/><circle cx="27" cy="60" r="9"/><circle cx="78" cy="30" r="9"/><circle cx="78" cy="60" r="9"/></g></g>
+<g fill="url(#f)"><rect x="26" y="133" width="51" height="40" rx="11"/><rect x="337" y="124" width="54" height="46" rx="12"/></g>
+<path d="M40 153h22m-11-11v22m302-17 9 8 13-16" stroke-width="6"/>
+<use href="#spark" x="360" y="66"/><use href="#spark" x="32" y="87"/><use href="#spark" x="304" y="254"/><circle cx="385" cy="216" r="7" fill="#94efff"/><circle cx="213" cy="20" r="6" fill="#fff"/>
+</svg>

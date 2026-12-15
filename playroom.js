@@ -2,6 +2,7 @@
 (() => {
  "use strict";
  const paths={
+  ai:"M12 2c-1 6-4 9-10 10 6 1 9 4 10 10 1-6 4-9 10-10-6-1-9-4-10-10ZM20 2v5m-2.5-2.5h5",
   home:"M3 10 12 3l9 7v10h-6v-6H9v6H3Z",
   minecraft:"M3 7 12 2l9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5",
   roblox:"M6 2 22 6l-4 16L2 18z M10.5 9.5l4 1-1 4-4-1z",
@@ -54,6 +55,11 @@
  function header(){
   const top=one(".mlg-site-topline"),nav=one(".mlg-site-primary",top||document);
   if(!top||!nav)return;
+  if(!one('[data-nav="ai"]',nav)){
+   const ai=el('a','mlg-site-link','AIツール');
+   ai.href='/ai/';ai.dataset.nav='ai';ai.dataset.mlgFunnel='open-ai';
+   nav.insertBefore(ai,one('[data-nav="articles"]',nav));
+  }
   for(const a of all("[data-nav]",nav))a.prepend(icon(a.dataset.nav));
   const search=el("a","pr-search-link");search.href="/sitemap.html#mlg-sitemap-query";
   search.append(icon("search"),el("span","mlg-sr","ページを探す"));
