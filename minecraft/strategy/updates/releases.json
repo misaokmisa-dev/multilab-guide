@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-16T02:26:36+09:00",
+  "reviewed": "2026-12-17T00:28:31+09:00",
   "feature": {
     "name": "ディープ・フリーズ",
     "english": "Deep Freeze",
@@ -12,6 +12,13 @@
     "announcement": "https://www.minecraft.net/ja-jp/article/play-deep-freeze-jp"
   },
   "releases": [
+    {
+      "channel": "java-test",
+      "date": "2026-12-16",
+      "version": "26.4.1 Release Candidate 4",
+      "summary": "Java版のRealmsで、ワールドのリセットが正しく行われない不具合を修正したリリース候補です。",
+      "source": "https://feedback.minecraft.net/hc/en-us/articles/51212521576973-Minecraft-Java-Edition-26-4-1-Release-Candidate-4"
+    },
     {
       "channel": "bedrock",
       "date": "2026-12-15",
