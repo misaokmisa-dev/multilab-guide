@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-17T00:28:31+09:00",
+  "reviewed": "2026-12-18T02:27:33+09:00",
   "feature": {
     "name": "ディープ・フリーズ",
     "english": "Deep Freeze",
@@ -12,6 +12,19 @@
     "announcement": "https://www.minecraft.net/ja-jp/article/play-deep-freeze-jp"
   },
   "releases": [
+    {
+      "channel": "java",
+      "date": "2026-12-17",
+      "version": "26.4.1",
+      "summary": "5GBを超えるワールドをRealmsにアップロードできるようになりました。旧バージョンで生成した地域で敵が自然に湧かない問題や、洞窟内に雨が降る不具合も修正されました。",
+      "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4-1",
+      "details": [
+        "Realmsのワールドを正しくリセットできない問題を修正。",
+        "以前のバージョンで生成した地形が地図上で灰色になる問題を修正。",
+        "一部の環境でゲームが落ちたり、エンティティが見えなくなったり、画面がちらついたりする問題を修正。",
+        "効果適用後の視野角の上限は135です。ソウルスピードのブーツで壁際のソウルソイルをダッシュしたときに、広い視野角で窒息時の表示が出る問題も修正されました。"
+      ]
+    },
     {
       "channel": "java-test",
       "date": "2026-12-16",
