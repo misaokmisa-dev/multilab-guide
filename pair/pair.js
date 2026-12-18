@@ -130,7 +130,7 @@
    ctx.fillStyle='#1d2133';ctx.textAlign='center';
    function line(s,y,size){ctx.font='bold '+size+'px sans-serif';ctx.fillText(s,540,y,860)}
    line('ふたりで、せーの！',166,54);
-   const art=$('.hero img');if(art.naturalWidth)ctx.drawImage(art,220,206,640,331);
+   const art=$('.pair-cover img');if(art.naturalWidth)ctx.drawImage(art,220,206,640,331);
    line(solo?'今日のプラン':'ふたりが選んだプラン',630,40);
    line(label(id),770,100);
    const chars=Array.from(idea(id));
