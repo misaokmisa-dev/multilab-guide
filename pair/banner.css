@@ -1,0 +1,7 @@
+.home-menu a.pair-banner{background:#ffdf61;color:#1d2133!important;border:2px solid #1d2133;box-shadow:0 4px #1d2133;display:flex;align-items:center;gap:20px;padding:8px 24px;border-radius:20px;margin:26px 0 10px;text-align:left;text-decoration:none!important;line-height:1.55}
+.pair-banner img{width:126px;height:auto}
+.pair-banner strong{font-size:20px;font-weight:900}
+.pair-banner small{font-size:14px;display:block}
+.pair-banner b{margin-left:auto;background:#1d2133;color:white;border-radius:99px;padding:10px 22px;white-space:nowrap}
+.home-menu a.pair-banner:hover b{background:#334697}
+@media(max-width:760px){.home-menu a.pair-banner{padding:10px 12px;gap:10px;margin:18px 0 6px;border-radius:14px}.pair-banner img{width:21%}.pair-banner strong{font-size:16px}.pair-banner strong:after{content:" →"}.pair-banner b{display:none}.pair-banner small{font-size:12px}}

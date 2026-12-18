@@ -2,6 +2,7 @@
 (() => {
  "use strict";
  const paths={
+  pair:"M10 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM20 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM2 19a5 5 0 0 1 10 0 5 5 0 0 1 10 0",
   ai:"M12 2c-1 6-4 9-10 10 6 1 9 4 10 10 1-6 4-9 10-10-6-1-9-4-10-10ZM20 2v5m-2.5-2.5h5",
   home:"M3 10 12 3l9 7v10h-6v-6H9v6H3Z",
   minecraft:"M3 7 12 2l9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5",
@@ -59,6 +60,11 @@
    const ai=el('a','mlg-site-link','AIツール');
    ai.href='/ai/';ai.dataset.nav='ai';ai.dataset.mlgFunnel='open-ai';
    nav.insertBefore(ai,one('[data-nav="articles"]',nav));
+  }
+  if(!one('[data-nav="pair"]',nav)){
+   const pair=el('a','mlg-site-link','ふたりで');
+   pair.href='/pair/';pair.dataset.nav='pair';pair.dataset.mlgFunnel='open-pair';
+   nav.insertBefore(pair,one('[data-nav="articles"]',nav));
   }
   for(const a of all("[data-nav]",nav))a.prepend(icon(a.dataset.nav));
   const search=el("a","pr-search-link");search.href="/sitemap.html#mlg-sitemap-query";

@@ -710,3 +710,15 @@ body.mlg-playroom.mlg-minecraft :is(main,#main) #ency-detail .ency-detail-joined
   .device-hub.guide-home #categories .dv-topic-image-tag{text-wrap:balance}
  }
 }
+
+/* Keep the additional category clear of the brand and search controls. */
+@layer guide {
+ @media(min-width:921px) and (max-width:1390px){
+  .mlg-site-header .mlg-site-primary:has([data-nav="pair"]) .mlg-site-link{padding-inline:8px!important;font-size:14px!important}
+  .mlg-site-header .mlg-site-primary:has([data-nav="pair"]) .mlg-symbol{display:none!important}
+ }
+ @media(min-width:921px) and (max-width:1040px){
+  .mlg-site-header .mlg-site-primary:has([data-nav="pair"]) .mlg-site-link{padding-inline:5px!important;font-size:13px!important}
+  .mlg-site-header .mlg-site-topline:has([data-nav="pair"]) .mlg-site-brand-guide{display:none!important}
+ }
+}
