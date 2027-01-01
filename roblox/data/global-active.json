@@ -1,7 +1,7 @@
 {
   "source": "Roblox public Explore API / top-playing-now, all countries and devices",
   "sourceUrl": "https://www.roblox.com/ja/charts/top-playing-now",
-  "updatedAt": "2026-12-31T23:53:09Z",
+  "updatedAt": "2027-01-01T07:36:41Z",
   "totalSourceEntries": 97,
   "games": [
     {
@@ -9,25 +9,16 @@
       "universeId": "10774764208",
       "name": "アニメピクセルレジェンド",
       "officialName": "Anime Pixel Legends",
-      "playing": 1017350,
+      "playing": 1054086,
       "rating": 92.5,
       "icon": "https://tr.rbxcdn.com/180DAY-ea13ff46baf800c8dd436b5a1ad4e252/512/512/Image/Png/noFilter"
-    },
-    {
-      "placeId": "142823291",
-      "universeId": "66654135",
-      "name": "殺人ミステリー2（Murder Mystery 2）",
-      "officialName": "Murder Mystery 2",
-      "playing": 560981,
-      "rating": 90.8,
-      "icon": "https://tr.rbxcdn.com/180DAY-3ac5af325970a745b0156a5358174169/512/512/Image/Png/noFilter"
     },
     {
       "placeId": "2753915549",
       "universeId": "994732206",
       "name": "ブロックスフルーツ",
       "officialName": "[FREE 🎁] Blox Fruits",
-      "playing": 559450,
+      "playing": 792066,
       "rating": 92.4,
       "icon": "https://tr.rbxcdn.com/180DAY-fe9d424e4ee9e6c60a6e9d81decaf758/512/512/Image/Png/noFilter"
     },
@@ -36,7 +27,7 @@
       "universeId": "10563114921",
       "name": "卵を盗む",
       "officialName": "Steal An Egg",
-      "playing": 487646,
+      "playing": 679945,
       "rating": 91.1,
       "icon": "https://tr.rbxcdn.com/180DAY-7b7563bcfaa4958daf9ffe7bec50ae10/512/512/Image/Png/noFilter"
     },
@@ -45,16 +36,43 @@
       "universeId": "1686885941",
       "name": "ブルックヘイブン 🏡RP",
       "officialName": "Brookhaven 🎁RP",
-      "playing": 381530,
+      "playing": 351547,
       "rating": 85.9,
       "icon": "https://tr.rbxcdn.com/180DAY-ab43030cbcb4fd303de0626792acc93f/512/512/Image/Png/noFilter"
+    },
+    {
+      "placeId": "142823291",
+      "universeId": "66654135",
+      "name": "殺人ミステリー2（Murder Mystery 2）",
+      "officialName": "Murder Mystery 2",
+      "playing": 239232,
+      "rating": 90.8,
+      "icon": "https://tr.rbxcdn.com/180DAY-3ac5af325970a745b0156a5358174169/512/512/Image/Png/noFilter"
+    },
+    {
+      "placeId": "79546208627805",
+      "universeId": "7326934954",
+      "name": "森で99の夜 🔦",
+      "officialName": "99 Nights in the Forest 🔦",
+      "playing": 220682,
+      "rating": 90.6,
+      "icon": "https://tr.rbxcdn.com/180DAY-19e3aaa1ae731446d75fee81a6a987fb/512/512/Image/Png/noFilter"
+    },
+    {
+      "placeId": "17625359962",
+      "universeId": "6035872082",
+      "name": "ライバル",
+      "officialName": "RIVALS",
+      "playing": 203331,
+      "rating": 93.5,
+      "icon": "https://tr.rbxcdn.com/180DAY-14ed4e2a2c6a39a7e1adeb6e150e1391/512/512/Image/Png/noFilter"
     },
     {
       "placeId": "1537690962",
       "universeId": "601130232",
       "name": "ビースウォームシミュレータ（Bee Swarm Simulator）",
       "officialName": "Bee Swarm Simulator",
-      "playing": 208180,
+      "playing": 201523,
       "rating": 95.7,
       "icon": "https://tr.rbxcdn.com/180DAY-27876377608cefbf097299b332601ae6/512/512/Image/Png/noFilter"
     },
@@ -63,115 +81,88 @@
       "universeId": "383310974",
       "name": "Adopt Me!（アドプトミー）",
       "officialName": "[🎄] Adopt Me!",
-      "playing": 189524,
+      "playing": 190311,
       "rating": 86.5,
       "icon": "https://tr.rbxcdn.com/180DAY-36b8b0ef2dc6037a4698801cc7ce4896/512/512/Image/Png/noFilter"
-    },
-    {
-      "placeId": "109983668079237",
-      "universeId": "7709344486",
-      "name": "ブレインロットを盗む",
-      "officialName": "Steal a Brainrot",
-      "playing": 185888,
-      "rating": 85.1,
-      "icon": "https://tr.rbxcdn.com/180DAY-83f8ac1dc3b7b0692e7618ac1c0725fa/512/512/Image/Png/noFilter"
-    },
-    {
-      "placeId": "17625359962",
-      "universeId": "6035872082",
-      "name": "ライバル",
-      "officialName": "RIVALS",
-      "playing": 181009,
-      "rating": 93.5,
-      "icon": "https://tr.rbxcdn.com/180DAY-14ed4e2a2c6a39a7e1adeb6e150e1391/512/512/Image/Png/noFilter"
-    },
-    {
-      "placeId": "16732694052",
-      "universeId": "5750914919",
-      "name": "フィッシュ",
-      "officialName": "Fisch🎄[🎆NEW YEARS]",
-      "playing": 173747,
-      "rating": 91.2,
-      "icon": "https://tr.rbxcdn.com/180DAY-ae448d2f3cf2799b55aa07056d286fed/512/512/Image/Png/noFilter"
-    },
-    {
-      "placeId": "9391468976",
-      "universeId": "3508322461",
-      "name": "呪術の大混乱",
-      "officialName": "Jujutsu Shenanigans",
-      "playing": 170433,
-      "rating": 86.2,
-      "icon": "https://tr.rbxcdn.com/180DAY-e27277bbda2ba2efdb47a1863df2da3d/512/512/Image/Png/noFilter"
     },
     {
       "placeId": "86473586185495",
       "universeId": "10774649708",
       "name": "木を切り倒して卵を育てる",
       "officialName": " Chop a Tree and Grow an Egg [🎄]",
-      "playing": 147027,
+      "playing": 164637,
       "rating": 97.6,
       "icon": "https://tr.rbxcdn.com/180DAY-1e2ddabde32d4d0a0247d4bcd8cdc8be/512/512/Image/Png/noFilter"
+    },
+    {
+      "placeId": "16732694052",
+      "universeId": "5750914919",
+      "name": "フィッシュ",
+      "officialName": "Fisch🎄[🎆NEW YEARS]",
+      "playing": 163659,
+      "rating": 91.2,
+      "icon": "https://tr.rbxcdn.com/180DAY-ae448d2f3cf2799b55aa07056d286fed/512/512/Image/Png/noFilter"
+    },
+    {
+      "placeId": "109983668079237",
+      "universeId": "7709344486",
+      "name": "ブレインロットを盗む",
+      "officialName": "Steal a Brainrot",
+      "playing": 132556,
+      "rating": 85.1,
+      "icon": "https://tr.rbxcdn.com/180DAY-83f8ac1dc3b7b0692e7618ac1c0725fa/512/512/Image/Png/noFilter"
     },
     {
       "placeId": "113191753203169",
       "universeId": "10771959469",
       "name": "カタストロフィ[早期アクセス]",
       "officialName": "CALAMITY [RELEASE] ",
-      "playing": 145233,
-      "rating": 97.5,
+      "playing": 120040,
+      "rating": 97.7,
       "icon": "https://tr.rbxcdn.com/180DAY-cb6e45cf4e47a8803460b1c48e3fb38b/512/512/Image/Png/noFilter"
-    },
-    {
-      "placeId": "79546208627805",
-      "universeId": "7326934954",
-      "name": "森で99の夜 🔦",
-      "officialName": "99 Nights in the Forest 🔦",
-      "playing": 142592,
-      "rating": 90.6,
-      "icon": "https://tr.rbxcdn.com/180DAY-19e3aaa1ae731446d75fee81a6a987fb/512/512/Image/Png/noFilter"
     },
     {
       "placeId": "111608858745844",
       "universeId": "10779859122",
       "name": "Thrift Off!",
       "officialName": "Thrift Off!",
-      "playing": 124264,
+      "playing": 104386,
       "rating": 94.7,
       "icon": "https://tr.rbxcdn.com/180DAY-34b487725100fee75319d16372b3487a/512/512/Image/Png/noFilter"
-    },
-    {
-      "placeId": "73956553001240",
-      "universeId": "6931042565",
-      "name": "バレーボールレジェンド",
-      "officialName": "[🎉] Volleyball Legends",
-      "playing": 121482,
-      "rating": 95.0,
-      "icon": "https://tr.rbxcdn.com/180DAY-67cec2eea54eceadfbce62a8b1293392/512/512/Image/Png/noFilter"
-    },
-    {
-      "placeId": "8737899170",
-      "universeId": "3317771874",
-      "name": "✨ Pet Simulator 99! (日本語)",
-      "officialName": "🎉 [NEW YEAR] Pet Simulator 99! 🥳",
-      "playing": 102883,
-      "rating": 94.7,
-      "icon": "https://tr.rbxcdn.com/180DAY-dcbbe5583e99baf6d2d419c92621f39d/512/512/Image/Png/noFilter"
     },
     {
       "placeId": "16116270224",
       "universeId": "5569032992",
       "name": "ダンディの世界",
       "officialName": "🎁 Dandy's World [Christmas]",
-      "playing": 101286,
+      "playing": 102898,
       "rating": 89.6,
       "icon": "https://tr.rbxcdn.com/180DAY-6093dff343fbaf7149ff7ba465b5ee73/512/512/Image/Png/noFilter"
+    },
+    {
+      "placeId": "88188124447968",
+      "universeId": "10323282681",
+      "name": "[🩺] Roburbia [HOSPITAL UPDATE]",
+      "officialName": "[🩺] Roburbia [HOSPITAL UPDATE]",
+      "playing": 98379,
+      "rating": 92.2,
+      "icon": "https://tr.rbxcdn.com/180DAY-8edae2f1d1c58c2550d7ff9ccf0e650a/512/512/Image/Png/noFilter"
+    },
+    {
+      "placeId": "10449761463",
+      "universeId": "3808081382",
+      "name": "最強の戦場",
+      "officialName": "The Strongest Battlegrounds",
+      "playing": 98217,
+      "rating": 83.7,
+      "icon": "https://tr.rbxcdn.com/180DAY-626ff7dfa38ca3e268be77f44f70cef1/512/512/Image/Png/noFilter"
     },
     {
       "placeId": "121864768012064",
       "universeId": "6701277882",
       "name": "魚を捕まえよう！ 🐟",
       "officialName": "[❄️UPD] Fish It! 🐟",
-      "playing": 92638,
+      "playing": 93615,
       "rating": 82.8,
       "icon": "https://tr.rbxcdn.com/180DAY-5ed81f4fc0851a64f5a32ec24bf6d2d8/512/512/Image/Png/noFilter"
     },
@@ -180,99 +171,108 @@
       "universeId": "10773618503",
       "name": "超リアルなラグドール",
       "officialName": "Hyper Realistic Ragdoll",
-      "playing": 91561,
+      "playing": 88774,
       "rating": 91.6,
       "icon": "https://tr.rbxcdn.com/180DAY-34d9c5d1f40e1305c1fe78adb07a9b01/512/512/Image/Png/noFilter"
     },
     {
-      "placeId": "10449761463",
-      "universeId": "3808081382",
-      "name": "最強の戦場",
-      "officialName": "The Strongest Battlegrounds",
-      "playing": 83386,
-      "rating": 83.7,
-      "icon": "https://tr.rbxcdn.com/180DAY-626ff7dfa38ca3e268be77f44f70cef1/512/512/Image/Png/noFilter"
+      "placeId": "9391468976",
+      "universeId": "3508322461",
+      "name": "呪術の大混乱",
+      "officialName": "Jujutsu Shenanigans",
+      "playing": 86151,
+      "rating": 86.2,
+      "icon": "https://tr.rbxcdn.com/180DAY-e27277bbda2ba2efdb47a1863df2da3d/512/512/Image/Png/noFilter"
     },
     {
-      "placeId": "7041939546",
-      "universeId": "2711375305",
-      "name": "Catalog Avatar Creator",
-      "officialName": "Catalog Avatar Creator",
-      "playing": 76652,
-      "rating": 93.6,
-      "icon": "https://tr.rbxcdn.com/180DAY-4091747afd807e31c643fac0b3ad3448/512/512/Image/Png/noFilter"
-    },
-    {
-      "placeId": "135856908115931",
-      "universeId": "7219654364",
-      "name": "[X2🎃デュエル] 殺人者VS保安官",
-      "officialName": "❄️[DUELS] Murderers VS Sheriffs",
-      "playing": 76391,
-      "rating": 86.4,
-      "icon": "https://tr.rbxcdn.com/180DAY-e3ec01625d4eb72943a414fbfc6a4f02/512/512/Image/Png/noFilter"
+      "placeId": "73956553001240",
+      "universeId": "6931042565",
+      "name": "バレーボールレジェンド",
+      "officialName": "[🎉] Volleyball Legends",
+      "playing": 81399,
+      "rating": 95.0,
+      "icon": "https://tr.rbxcdn.com/180DAY-67cec2eea54eceadfbce62a8b1293392/512/512/Image/Png/noFilter"
     },
     {
       "placeId": "134649509355224",
       "universeId": "10776692342",
       "name": "動物のためのスナイプ",
       "officialName": "Snipe For Animals",
-      "playing": 76095,
+      "playing": 77727,
       "rating": 95.2,
       "icon": "https://tr.rbxcdn.com/180DAY-d1c8762b100cb744c2656a9e8eeacde7/512/512/Image/Png/noFilter"
-    },
-    {
-      "placeId": "98440368952605",
-      "universeId": "10786884968",
-      "name": "Phonk Chess[New Pieces!]",
-      "officialName": "Phonk Chess[New Pieces!]",
-      "playing": 72360,
-      "rating": 65.3,
-      "icon": "https://tr.rbxcdn.com/180DAY-fd3bdeaa86680d8556f3c9999087743a/512/512/Image/Png/noFilter"
-    },
-    {
-      "placeId": "133151378618377",
-      "universeId": "10701622575",
-      "name": "[❄️] アニメパックを盗む",
-      "officialName": "Steal an Anime Pack",
-      "playing": 71221,
-      "rating": 96.4,
-      "icon": "https://tr.rbxcdn.com/180DAY-d6a4785432f794f8ccf35ebb49e56fab/512/512/Image/Png/noFilter"
-    },
-    {
-      "placeId": "88188124447968",
-      "universeId": "10323282681",
-      "name": "[🩺] Roburbia [HOSPITAL UPDATE]",
-      "officialName": "[🩺] Roburbia [HOSPITAL UPDATE]",
-      "playing": 70551,
-      "rating": 92.2,
-      "icon": "https://tr.rbxcdn.com/180DAY-8edae2f1d1c58c2550d7ff9ccf0e650a/512/512/Image/Png/noFilter"
     },
     {
       "placeId": "126884695634066",
       "universeId": "7436755782",
       "name": "[🎃] 庭を育てよう 🌶️",
       "officialName": "[⛄] Grow a Garden 🌶️",
-      "playing": 66401,
+      "playing": 77125,
       "rating": 89.9,
       "icon": "https://tr.rbxcdn.com/180DAY-c90e6e633afc3945238edc507cce6f90/512/512/Image/Png/noFilter"
     },
     {
-      "placeId": "127962920034579",
-      "universeId": "10781882949",
-      "name": "THE BLEAK",
-      "officialName": "THE BLEAK",
-      "playing": 65564,
-      "rating": 92.7,
-      "icon": "https://tr.rbxcdn.com/180DAY-0f63fe35c99eac3e381f765560e75312/512/512/Image/Png/noFilter"
+      "placeId": "133151378618377",
+      "universeId": "10701622575",
+      "name": "[❄️] アニメパックを盗む",
+      "officialName": "Steal an Anime Pack",
+      "playing": 73769,
+      "rating": 96.4,
+      "icon": "https://tr.rbxcdn.com/180DAY-d6a4785432f794f8ccf35ebb49e56fab/512/512/Image/Png/noFilter"
     },
     {
-      "placeId": "115294138309655",
-      "universeId": "10779440287",
-      "name": "グーフ【ホラー】",
-      "officialName": "GOOF [CHAPTER 2]",
-      "playing": 61715,
-      "rating": 89.8,
-      "icon": "https://tr.rbxcdn.com/180DAY-75396a3db8d4ea6b8e414cf369d49789/512/512/Image/Png/noFilter"
+      "placeId": "7041939546",
+      "universeId": "2711375305",
+      "name": "Catalog Avatar Creator",
+      "officialName": "Catalog Avatar Creator",
+      "playing": 73552,
+      "rating": 93.6,
+      "icon": "https://tr.rbxcdn.com/180DAY-4091747afd807e31c643fac0b3ad3448/512/512/Image/Png/noFilter"
+    },
+    {
+      "placeId": "9872472334",
+      "universeId": "3647333358",
+      "name": "脱出",
+      "officialName": "[✨LIVE EVENT🎉]🎄Evade🎁",
+      "playing": 70262,
+      "rating": 93.9,
+      "icon": "https://tr.rbxcdn.com/180DAY-4db6adcdf7af90727082e20ce6e1c0bd/512/512/Image/Png/noFilter"
+    },
+    {
+      "placeId": "98440368952605",
+      "universeId": "10786884968",
+      "name": "Phonk Chess[New Pieces!]",
+      "officialName": "Phonk Chess[New Pieces!]",
+      "playing": 65945,
+      "rating": 65.1,
+      "icon": "https://tr.rbxcdn.com/180DAY-fd3bdeaa86680d8556f3c9999087743a/512/512/Image/Png/noFilter"
+    },
+    {
+      "placeId": "8737899170",
+      "universeId": "3317771874",
+      "name": "✨ Pet Simulator 99! (日本語)",
+      "officialName": "🎉 [NEW YEAR] Pet Simulator 99! 🥳",
+      "playing": 64891,
+      "rating": 94.7,
+      "icon": "https://tr.rbxcdn.com/180DAY-dcbbe5583e99baf6d2d419c92621f39d/512/512/Image/Png/noFilter"
+    },
+    {
+      "placeId": "80903798759215",
+      "universeId": "10780756298",
+      "name": "ジュラガンコストシミュレーター",
+      "officialName": "[NEW] Juragan Kost Simulator",
+      "playing": 61768,
+      "rating": 95.6,
+      "icon": "https://tr.rbxcdn.com/180DAY-6b989ccdd8f8d8e5b7aaadb497e7d81d/512/512/Image/Png/noFilter"
+    },
+    {
+      "placeId": "135856908115931",
+      "universeId": "7219654364",
+      "name": "[X2🎃デュエル] 殺人者VS保安官",
+      "officialName": "❄️[DUELS] Murderers VS Sheriffs",
+      "playing": 59583,
+      "rating": 86.4,
+      "icon": "https://tr.rbxcdn.com/180DAY-e3ec01625d4eb72943a414fbfc6a4f02/512/512/Image/Png/noFilter"
     }
   ]
 }
